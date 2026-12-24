@@ -19,7 +19,7 @@ label{display:inline-flex;gap:8px;align-items:center;font-size:15px}.soft{color:
 #keys{position:relative;height:110px;background:#000;border-top:5px solid #b3122d;touch-action:none;user-select:none}
 #keys i{position:absolute;top:0;display:block;cursor:pointer}
 #keys .w{height:100%;background:#fffaf2;border-right:1px solid #8d8180;border-radius:0 0 4px 4px}#keys .b{height:62%;background:#1c1718;z-index:1;border-radius:0 0 3px 3px}
-#keys s{position:absolute;bottom:5px;width:100%;text-align:center;text-decoration:none;font-style:normal;font-size:13px;color:#7a6d6c;pointer-events:none}.quiz #tempo{display:none}@media(max-width:600px){h1{font-size:28px}.nomidi #simple,.quiz #top{display:none}#stage{padding-top:14px}#rollbox{margin-top:10px}#keys{height:170px}#keys s{font-size:10px}.nomidi .cols>div:last-child{order:-1}}
+#keys s{position:absolute;bottom:5px;width:100%;text-align:center;text-decoration:none;font-style:normal;font-size:13px;color:#7a6d6c;pointer-events:none}.quiz #tempo,.quiz #sndrow,.play #sndrow{display:none}@media(max-width:600px){h1{font-size:28px}.nomidi #simple,.quiz #top{display:none}#stage{padding-top:14px}#rollbox{margin-top:10px}#keys{height:170px}#keys s{font-size:10px}.nomidi .cols>div:last-child{order:-1}}
 #keys .next{background:#f3a5af}#keys .b.next{background:#d8475d}#keys .on{background:#53b8a7}
 #msg{font-size:20px;font-weight:600;min-height:30px;margin:14px 0 4px}#detail{min-height:24px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px}
@@ -46,7 +46,7 @@ button,label,#keys{-webkit-tap-highlight-color:transparent;touch-action:manipula
 <label>Ölçü <input id="fa" type="number" min="1" aria-label="İlk ölçü"></label><label>– <input id="fb" type="number" min="1" aria-label="Son ölçü"></label><button id="all">Tamamı</button><button id="weak" class="go" hidden></button></div>
 <div class="row" id="sightrow" style="margin-top:10px" hidden><button id="snew" class="go">Yeni parça</button><button id="sback">Çık</button></div>
 <div id="rollbox"><canvas id="roll"></canvas></div><div id="keys" aria-label="Ekran klavyesi"></div>
-<div id="snd" class="soft" role="status"></div><div id="msg" role="status"></div><div id="detail" class="soft"></div><div id="touch" hidden></div>
+<div id="sndrow" class="row" style="margin-top:10px"><button id="stry">Sesi dene</button><label>Ses <select id="stype"><option value="salon">Salon</option><option value="yumusak">Yumuşak</option><option value="sade">Sade</option></select></label><label><input id="ring" type="checkbox"> Ses uzasın (pedal)</label></div><div id="snd" class="soft" role="status"></div><div id="msg" role="status"></div><div id="detail" class="soft"></div><div id="touch" hidden></div>
 <div class="row" style="margin-top:12px"><button id="run" class="go">Metronomla çal</button><button id="step">Adım adım</button><button id="hear">Örneği dinle</button><button id="stop" disabled>Durdur</button>
 <label id="lloop"><input id="loop" type="checkbox"> Durmadan tekrarla</label>
 <label id="ltol">Ritim toleransı <select id="tol"><option value="1.6">Rahat</option><option value="1" selected>Normal</option><option value=".65">Sıkı</option></select></label></div>
@@ -117,16 +117,21 @@ for(const x of D.items){const m=x.name.match(/^(\S+) (majör gam|armonik minör 
 let ctx,S=null,marks=null,lo=48,hi=84,deleted=null,again;
 const down=new Set();
 const SN={A:9,C:0,Ds:3,Fs:6},SF=['A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7'],bank=new Map();let loading;
-const VER=6,local=location.protocol==='file:';let sndErr='';
+const VER=7,local=location.protocol==='file:';let sndErr='';
 function loadPiano(){if(loading)return loading;$('snd').textContent='Piyano sesi yükleniyor…';sndErr='';return loading=(async()=>{const mid=n=>Math.abs(+n.slice(-1)-4),q=SF.filter(n=>!bank.has(key(n))).sort((a,b)=>mid(a)-mid(b));
  const dec=(c,a)=>new Promise((ok,no)=>{const z=c.decodeAudioData(a,ok,no);if(z&&z.catch)z.catch(no)});let off=null;try{off=new OfflineAudioContext(2,44100,44100)}catch{}
  const one=async()=>{while(q.length){const n=q.shift();for(let k=0;k<2;k++)try{const a=await fetch('piyano/'+n+'.mp3');if(!a.ok)throw Error('dosya '+a.status);const b=await a.arrayBuffer();let u;try{if(!off)throw 0;u=await dec(off,b.slice(0))}catch(e){if(!ctx)throw e;u=await dec(ctx,b)}bank.set(key(n),u);break}catch(e){sndErr=String(e&&(e.message||e.name)||e).slice(0,80)}}};
  await Promise.all([one(),one(),one()]);const full=bank.size===SF.length;$('snd').textContent=full?'Gerçek piyano sesi hazır (sürüm '+VER+')':local?'Gerçek piyano sesi yalnızca internet adresinde çalar.':'Piyano sesi yüklenemedi ('+bank.size+'/'+SF.length+', '+sndErr+', sürüm '+VER+'). Dokununca yeniden denenir.';if(!full&&!local)loading=null})()}
 const key=n=>12*(+n.slice(-1)+1)+SN[n.slice(0,-1)];
 function piano(p,t,d,v,out){let b=null,k=99;for(const m of bank.keys())if(Math.abs(m-p)<Math.abs(k-p))b=bank.get(k=m);if(!b||Math.abs(k-p)>14){if(local)tone(hz(p),t,d,v,out);return null}
- const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=2**((p-k)/12);g.gain.setValueAtTime(Math.min(1,v*3.4),t);const end=t+d;g.gain.setTargetAtTime(0,end,.09);s.connect(g).connect(out||master());s.start(t);s.stop(end+.8);
+ const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=2**((p-k)/12);g.gain.setValueAtTime(Math.min(1,v*3.4),t);const end=t+d;g.gain.setTargetAtTime(0,end,.16);s.connect(g).connect(out||master());s.start(t);s.stop(end+1.2);
  return{stop(){const n=ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,Math.max(n,t+.06),.07);try{s.stop(n+.7)}catch{}}}}
-let mst;const master=()=>{if(!mst){mst=ctx.createDynamicsCompressor();mst.threshold.value=-10;mst.connect(ctx.destination)}return mst};
+let mst;function master(){if(!mst){const c=ctx.createDynamicsCompressor();c.threshold.value=-8;c.ratio.value=4;c.connect(ctx.destination);mst=ctx.createGain();const lp=ctx.createBiquadFilter(),wet=ctx.createGain(),cv=ctx.createConvolver(),R=ctx.sampleRate,n=Math.floor(R*1.8),b=ctx.createBuffer(2,n,R);
+ for(let k=0;k<2;k++){const x=b.getChannelData(k);let y=0;for(let i=0;i<n;i++){const t=i/n;y+=(.45-.37*t)*(Math.random()*2-1-y);x[i]=i<R*.012?0:y*Math.exp(-6.5*t)}}
+ cv.buffer=b;lp.type='lowpass';lp.Q.value=.5;mst.connect(lp);lp.connect(c);lp.connect(cv);cv.connect(wet);wet.connect(c);mst.lp=lp;mst.wet=wet;voice()}return mst}
+function voice(){if(!mst)return;const k=D.snd||'salon';mst.lp.frequency.value=k==='yumusak'?2600:16000;mst.wet.gain.value=k==='sade'?0:k==='yumusak'?.4:.28}
+function click(t,hi,out){const n=Math.floor(ctx.sampleRate*.04),b=ctx.createBuffer(1,n,ctx.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.exp(-i/n*9);const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=hi?2300:1500;f.Q.value=5;g.gain.value=hi?2.2:1.4;s.connect(f).connect(g).connect(out);s.start(t)}
+const ringing=new Map();function press(p){const o=ringing.get(p);if(o)o.stop();const v=piano(p,ctx.currentTime,6.5,.25);if(v)ringing.set(p,v);return v}
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 function audio(){ctx=ctx||new AudioContext();const l=loadPiano();const w=bank.size||local?0:Promise.race([l,new Promise(r=>setTimeout(r,8000))]);return Promise.all([ctx.state!=='running'?ctx.resume():0,w])}
 function tone(f,t,d,v,out){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out||ctx.destination);o.start(t);o.stop(t+d)}
@@ -203,7 +208,7 @@ async function begin(mode,bpm,meter){halt();showTouch(null);await audio();halt()
  const t0=ctx.currentTime+.2,start=t0+meter*beat,x=act();$('weak').hidden=true;
  S={mode,bpm,beat,meter,out,played:[],k:0,start,at:performance.now()+(start-ctx.currentTime+(ctx.outputLatency||0))*1000};const me=S;
  const last=mode==='rec'?Infinity:meter+Math.ceil(len(x));
- const tick=()=>{while(me.k<last&&t0+me.k*beat<ctx.currentTime+.15){tone(me.k%meter?900:1350,Math.max(ctx.currentTime,t0+me.k*beat),.05,.35,out);me.k++}};tick();S.iv=setInterval(tick,25);
+ const tick=()=>{while(me.k<last&&t0+me.k*beat<ctx.currentTime+.15){click(Math.max(ctx.currentTime,t0+me.k*beat),!(me.k%meter),out);me.k++}};tick();S.iv=setInterval(tick,25);
  busy(true);const loop=()=>{if(S!==me)return;const b=(performance.now()-me.at)/1000/beat;
   if(b<0)say(String(Math.min(meter,Math.floor(b+meter)+1>0?Math.floor(b+meter)+1:1)),'Sayım bitince başla.');else if(mode==='rec')say('Kaydediyorum, '+me.played.length+' nota',"Bitince “Kaydı bitir”e ya da kumanda açıksa en soldaki La’ya bas.");else say('Dinliyorum');
   if(mode==='run')draw(b);if(mode==='run'&&b>len(x)+.4)return finish();me.raf=requestAnimationFrame(loop)};loop()}
@@ -266,15 +271,18 @@ async function connect(auto){if(!navigator.requestMIDIAccess){const ios=/iP(hone
  try{access=await navigator.requestMIDIAccess();access.onstatechange=inputs;inputs();D.midi=true;store();awake()}catch{if(!auto)$('midi').textContent='MIDI izni verilmedi. Tarayıcının site ayarlarından izin ver.'}}
 $('connect').onclick=()=>{audio();connect()};addEventListener('pointerdown',()=>{audio()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(access){awake();inputs()}}else{store();if(S&&(S.mode==='run'||S.mode==='rec')){halt();draw();say('Ekran kapandığı için durdu.')}}});
-if(D.remote===undefined)D.remote=true;
+if(D.remote===undefined)D.remote=true;if(D.ring===undefined)D.ring=true;
+$('ring').checked=D.ring;$('ring').onchange=()=>{D.ring=$('ring').checked;store()};$('stype').value=['salon','yumusak','sade'].includes(D.snd)?D.snd:'salon';
+const demo=async()=>{await audio();const out=ctx.createGain(),t=ctx.currentTime+.1;out.connect(master());[[0,48],[0,64],[.45,55],[.9,60],[1.35,67],[1.8,72],[2.6,53],[2.6,60],[2.6,65],[2.6,69],[3.8,48],[3.8,60],[3.8,64],[3.8,67],[3.8,72]].forEach(([a,p])=>piano(p,t+a,a<2.6?2.4-a*.5:a<3.8?1.15:3,.16,out))};
+$('stry').onclick=demo;$('stype').onchange=()=>{D.snd=$('stype').value;store();voice();demo()};
 $('simple').onclick=()=>{const v=document.body.classList.toggle('play');$('simple').textContent=v?'Tüm görünüm':'Sade görünüm';$('simple').setAttribute('aria-pressed',v);scrollTo(0,0);draw()};
 const held=new Map();
-$('keys').onpointerdown=async e=>{const p=+e.target.dataset.p;if(!p)return;const t=performance.now(),h={p,v:null,up:false};held.set(e.pointerId,h);try{e.target.releasePointerCapture(e.pointerId)}catch{}note(p,80,t);await audio();h.v=piano(p,ctx.currentTime,6,.25);if(h.up)setTimeout(()=>h.v&&h.v.stop(),180)};
-const lift=e=>{const h=held.get(e.pointerId);if(!h)return;held.delete(e.pointerId);h.up=true;off(h.p);if(h.v)h.v.stop()};addEventListener('pointerup',lift);addEventListener('pointercancel',lift);$('keys').oncontextmenu=e=>e.preventDefault();
+$('keys').onpointerdown=async e=>{const p=+e.target.dataset.p;if(!p)return;const t=performance.now(),h={p,v:null,up:false};held.set(e.pointerId,h);try{e.target.releasePointerCapture(e.pointerId)}catch{}note(p,80,t);await audio();h.v=press(p);if(h.up&&!D.ring)setTimeout(()=>h.v&&h.v.stop(),250)};
+const lift=e=>{const h=held.get(e.pointerId);if(!h)return;held.delete(e.pointerId);h.up=true;off(h.p);if(h.v&&!D.ring)h.v.stop()};addEventListener('pointerup',lift);addEventListener('pointercancel',lift);$('keys').oncontextmenu=e=>e.preventDefault();
 // ---- düğmeler
 $('run').onclick=()=>begin('run',st().cur,cur().meter);
 $('step').onclick=()=>{halt();marks=null;S={mode:'step',i:0,got:new Set(),wrong:0};busy(true);paint();draw();tellNext();$('detail').textContent='Doğru notaya basana kadar bekler.'};
-$('hear').onclick=async()=>{if(Q)return earPlay();halt();await audio();halt();marks=null;const x=act(),b=60/st().cur,out=ctx.createGain(),t=ctx.currentTime+.1;out.connect(ctx.destination);for(const s of x.steps)for(const p of s.n)piano(p,t+s.t*b,s.d?s.d[s.n.indexOf(p)]*b:Math.max(.3,b/(x.div||1)),.2,out);
+$('hear').onclick=async()=>{if(Q)return earPlay();halt();await audio();halt();marks=null;const x=act(),b=60/st().cur,out=ctx.createGain(),t=ctx.currentTime+.1;out.connect(master());for(const s of x.steps)for(const p of s.n)piano(p,t+s.t*b,s.d?s.d[s.n.indexOf(p)]*b:Math.max(.3,b/(x.div||1)),.2,out);
  S={mode:'hear',out};const me=S,p0=performance.now()+100;busy(true);say('Örnek çalıyor');const f=()=>{if(S!==me)return;const q=(performance.now()-p0)/1000/b;draw(q);if(q>len(x)+.3){halt();draw();return say('Sıra sende.')}me.raf=requestAnimationFrame(f)};f()};
 $('stop').onclick=()=>{halt();draw();say('Durduruldu.')};
 for(const[i,k]of[['bpm','cur'],['goal','goal']])$(i).onchange=()=>{const v=Math.round(+$(i).value);const z=k==='cur'?st():cur();if(v)z[k]=clamp(v,20,240);z.ok=z.bad=0;if(tmp)D[tmp.rhythm?'rbpm':'sbpm']=tmp.cur;halt();store();render()};
@@ -285,8 +293,8 @@ $('sgo').onclick=()=>{sight();$('stage').scrollIntoView()};$('snew').onclick=()=
 const KB=['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK'];
 const kheld={};
 const typing=e=>e.target.closest&&e.target.closest('input:not([type=checkbox]),select');
-addEventListener('keyup',e=>{const i=KB.indexOf(e.code);if(i>=0){off(60+i);const h=kheld[e.code];if(h){h.up=true;if(h.v)h.v.stop();delete kheld[e.code]}}if(e.code==='Space'&&S&&tmp&&tmp.rhythm)e.preventDefault()});
-addEventListener('keydown',e=>{const i=KB.indexOf(e.code);if(i>=0&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e)){const t=e.timeStamp;note(60+i,80,t);const h={v:null,up:false};kheld[e.code]=h;audio().then(()=>{h.v=piano(60+i,ctx.currentTime,6,.25);if(h.up&&h.v)h.v.stop()});return}
+addEventListener('keyup',e=>{const i=KB.indexOf(e.code);if(i>=0){off(60+i);const h=kheld[e.code];if(h){h.up=true;if(h.v&&!D.ring)h.v.stop();delete kheld[e.code]}}if(e.code==='Space'&&S&&tmp&&tmp.rhythm)e.preventDefault()});
+addEventListener('keydown',e=>{const i=KB.indexOf(e.code);if(i>=0&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e)){const t=e.timeStamp;note(60+i,80,t);const h={v:null,up:false};kheld[e.code]=h;audio().then(()=>{h.v=press(60+i);if(h.up&&h.v&&!D.ring)h.v.stop()});return}
  if(e.code==='Space'&&S&&S.mode==='run'&&tmp&&tmp.rhythm&&!typing(e)){e.preventDefault();if(!e.repeat){note(71,80,e.timeStamp);off(71)}return}
  if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,select')){e.preventDefault();if(Q){if(Q.type==='kulak')earPlay();return}(S||!$('stop').disabled?$('stop'):$('run')).click()}});
 // ---- MIDI dosyası

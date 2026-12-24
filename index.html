@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Piyano çalışma</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="simge.png"><link rel="icon" href="simge.png"><meta name="apple-mobile-web-app-title" content="Piyano"><meta name="theme-color" content="#151112">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171314);--ink:light-dark(#1a1415,#f6efee);--soft:light-dark(#6a5d5f,#b9abac);--line:light-dark(#ddd3d3,#41373a);--red:light-dark(#b3122d,#ff6b7f);--fill:#b3122d}
@@ -18,6 +19,7 @@ label{display:inline-flex;gap:8px;align-items:center;font-size:15px}.soft{color:
 #keys{position:relative;height:110px;background:#000;border-top:5px solid #b3122d;touch-action:none;user-select:none}
 #keys i{position:absolute;top:0;display:block;cursor:pointer}
 #keys .w{height:100%;background:#fffaf2;border-right:1px solid #8d8180;border-radius:0 0 4px 4px}#keys .b{height:62%;background:#1c1718;z-index:1;border-radius:0 0 3px 3px}
+#keys s{position:absolute;bottom:5px;width:100%;text-align:center;text-decoration:none;font-style:normal;font-size:13px;color:#7a6d6c;pointer-events:none}.quiz #tempo{display:none}@media(max-width:600px){h1{font-size:28px}.nomidi #simple,.quiz #top{display:none}#stage{padding-top:14px}#rollbox{margin-top:10px}#keys{height:170px}#keys s{font-size:10px}.nomidi .cols>div:last-child{order:-1}}
 #keys .next{background:#f3a5af}#keys .b.next{background:#d8475d}#keys .on{background:#53b8a7}
 #msg{font-size:20px;font-weight:600;min-height:30px;margin:14px 0 4px}#detail{min-height:24px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px}
@@ -37,14 +39,14 @@ button,label,#keys{-webkit-tap-highlight-color:transparent;touch-action:manipula
 @media(min-height:900px){.play #keys{height:190px}}@media(max-height:520px){.play #keys,.play #partrow{display:none}.play #msg{margin-top:8px}}
 </style></head><body>
 <section id="stage" class="band"><div class="in">
-<div class="row sp"><h1>Piyano çalışma</h1><div class="row"><span id="midi" class="soft" role="status">Piyano bağlı değil</span><button id="connect">Piyanoyu bağla</button><button id="simple" aria-pressed="false">Sade görünüm</button></div></div>
+<div class="row sp" id="top"><h1>Piyano çalışma</h1><div class="row"><span id="midi" class="soft" role="status">Piyano bağlı değil</span><button id="connect">Piyanoyu bağla</button><button id="simple" aria-pressed="false">Sade görünüm</button></div></div>
 <div class="row sp" style="margin-top:14px"><b id="title" style="font-size:20px"></b>
-<div class="row"><label>Hız <input id="bpm" type="number" min="20" max="240"></label><label>Hedef <input id="goal" type="number" min="20" max="240"></label></div></div>
+<div class="row" id="tempo"><label>Hız <input id="bpm" type="number" min="20" max="240"></label><label>Hedef <input id="goal" type="number" min="20" max="240"></label></div></div>
 <div class="row" id="partrow" style="margin-top:10px"><label>El <select id="fh"><option value="b">İki el</option><option value="r">Sağ el</option><option value="l">Sol el</option></select></label>
 <label>Ölçü <input id="fa" type="number" min="1" aria-label="İlk ölçü"></label><label>– <input id="fb" type="number" min="1" aria-label="Son ölçü"></label><button id="all">Tamamı</button><button id="weak" class="go" hidden></button></div>
 <div class="row" id="sightrow" style="margin-top:10px" hidden><button id="snew" class="go">Yeni parça</button><button id="sback">Çık</button></div>
 <div id="rollbox"><canvas id="roll"></canvas></div><div id="keys" aria-label="Ekran klavyesi"></div>
-<div id="msg" role="status"></div><div id="detail" class="soft"></div><div id="touch" hidden></div>
+<div id="snd" class="soft" role="status"></div><div id="msg" role="status"></div><div id="detail" class="soft"></div><div id="touch" hidden></div>
 <div class="row" style="margin-top:12px"><button id="run" class="go">Metronomla çal</button><button id="step">Adım adım</button><button id="hear">Örneği dinle</button><button id="stop" disabled>Durdur</button>
 <label id="lloop"><input id="loop" type="checkbox"> Durmadan tekrarla</label>
 <label id="ltol">Ritim toleransı <select id="tol"><option value="1.6">Rahat</option><option value="1" selected>Normal</option><option value=".65">Sıkı</option></select></label></div>
@@ -59,7 +61,7 @@ button,label,#keys{-webkit-tap-highlight-color:transparent;touch-action:manipula
 <section><h2>Bugünün programı</h2><div class="row sp"><div id="clock">30:00</div><select id="total" aria-label="Toplam süre"><option value="15">15 dakika</option><option value="30">30 dakika</option><option value="45">45 dakika</option><option value="60">60 dakika</option></select></div>
 <div class="row" style="margin:12px 0"><button id="tgo" class="go">Başlat</button><button id="tnext">Sonraki bölüm</button><button id="treset">Sıfırla</button></div><div id="segs"></div></section>
 <section><h2>İlerleme</h2><p class="soft" id="ptitle"></p><div id="prog"></div><p id="days" class="soft"></p>
-<div class="row"><button id="save">Yedek indir</button><button id="load">Yedekten yükle</button><input id="file" type="file" accept=".json" hidden></div><textarea id="btext" hidden aria-label="Yedek metni"></textarea><button id="bload" hidden>Metinden yükle</button><p id="fmsg" class="soft">Kayıtların yalnızca bu tarayıcıda durur.</p></section>
+<div class="row"><button id="save">Yedek indir</button><button id="load">Yedekten yükle</button><input id="file" type="file" accept=".json" hidden></div><textarea id="btext" hidden aria-label="Yedek metni"></textarea><button id="bload" hidden>Metinden yükle</button><p id="fmsg" class="soft">Kayıtların yalnızca bu tarayıcıda durur.</p><p class="soft">Piyano sesi: Salamander Grand Piano, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" style="color:inherit">CC BY 3.0</a>; kayıtlar kısaltıldı ve tek kanala indirildi.</p></section>
 </div><div><section><h2>Piyanosuz çalış</h2><p class="soft">Ekrandaki tuşlarla ya da bilgisayar klavyesiyle: A S D F G H J K beyaz, W E T Y U siyah tuşlar (Do4’ten başlar).</p>
 <div class="row" style="margin-bottom:10px"><button id="qn">Nota tanı</button><select id="qclef" aria-label="Anahtar"><option value="r">Sol anahtarı</option><option value="l">Fa anahtarı</option><option value="b">İkisi</option></select></div>
 <div class="row" style="margin-bottom:10px"><button id="qe">Kulak çalış</button><select id="qlev" aria-label="Kulak seviyesi"><option value="1">1: Do ile Sol arası</option><option value="2">2: bir oktav, beyaz tuşlar</option><option value="3">3: bir oktav, bütün tuşlar</option></select></div>
@@ -114,14 +116,22 @@ const st=()=>{const x=cur();if(!part())return x;x.parts=x.parts||{};const k=F.ha
 for(const x of D.items){const m=x.name.match(/^(\S+) (majör gam|armonik minör gam|majör arpej|minör arpej), (sağ el|sol el|iki el)(, 2 oktav)?$/);if(m&&!x.steps[0].f&&N.includes(m[1]))x.steps=scale(N.indexOf(m[1]),{'majör gam':'maj','armonik minör gam':'min','majör arpej':'amaj','minör arpej':'amin'}[m[2]],{'sağ el':'r','sol el':'l','iki el':'b'}[m[3]],m[4]?2:1,x.div).steps}
 let ctx,S=null,marks=null,lo=48,hi=84,deleted=null,again;
 const down=new Set();
-function audio(){ctx=ctx||new AudioContext();if(ctx.state!=='running')return ctx.resume();return Promise.resolve()}
+const SN={A:9,C:0,Ds:3,Fs:6},SF=['A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7'],bank=new Map();let loading;
+function loadPiano(){return loading=loading||(async()=>{const mid=n=>Math.abs(+n.slice(-1)-4),q=[...SF].sort((a,b)=>mid(a)-mid(b));let bad=0;const dec=new OfflineAudioContext(1,1,44100);$('snd').textContent='Piyano sesi yükleniyor…';const one=async()=>{while(q.length){const n=q.shift();try{const a=await fetch('ses/'+n+'.mp3');if(!a.ok)throw 0;bank.set(12*(+n.slice(-1)+1)+SN[n.slice(0,-1)],await dec.decodeAudioData(await a.arrayBuffer()))}catch{bad++}}};
+ await Promise.all([one(),one(),one(),one()]);if(bad>SF.length/2){$('snd').textContent='Gerçek piyano sesi yüklenemedi, basit ses çalıyor. İnternet varken sayfayı yenile.';if(!bank.size)loading=null}else $('snd').textContent=''})()}
+function piano(p,t,d,v,out){let b=null,k=99;for(const m of bank.keys())if(Math.abs(m-p)<Math.abs(k-p))b=bank.get(k=m);if(!b||Math.abs(k-p)>7)return tone(hz(p),t,d,v,out);
+ const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=2**((p-k)/12);g.gain.setValueAtTime(Math.min(1,v*3.2),t);const end=t+d;g.gain.setTargetAtTime(0,end,.09);s.connect(g).connect(out||master());s.start(t);s.stop(end+.8);
+ return{stop(){const n=ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,Math.max(n,t+.06),.07);try{s.stop(n+.7)}catch{}}}}
+let mst;const master=()=>{if(!mst){mst=ctx.createDynamicsCompressor();mst.threshold.value=-10;mst.connect(ctx.destination)}return mst};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+function audio(){ctx=ctx||new AudioContext();loadPiano();if(ctx.state!=='running')return ctx.resume();return Promise.resolve()}
 function tone(f,t,d,v,out){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out||ctx.destination);o.start(t);o.stop(t+d)}
 const hz=p=>440*2**((p-69)/12);
 // ---- görünüm
 function range(){if(tmp&&tmp.rng){[lo,hi]=tmp.rng;return}const a=act().steps.flatMap(s=>s.n);lo=Math.floor(Math.min(...a)/12)*12;hi=Math.ceil((Math.max(...a)+1)/12)*12;while(hi-lo<36){if(lo>=36)lo-=12;if(hi-lo<36)hi+=12}lo=Math.max(21,lo);hi=Math.min(108,hi)}
 const black=p=>[1,3,6,8,10].includes(p%12);
 function keys(){let w=[];for(let p=lo;p<=hi;p++)if(!black(p))w.push(p);const u=100/w.length;let h='',k=0;
- for(let p=lo;p<=hi;p++){if(black(p))h+=`<i class="b" data-p="${p}" style="left:${k*u-u*.3}%;width:${u*.6}%"></i>`;else h+=`<i class="w" data-p="${p}" style="left:${k++*u}%;width:${u}%"></i>`}
+ for(let p=lo;p<=hi;p++){if(black(p))h+=`<i class="b" data-p="${p}" style="left:${k*u-u*.3}%;width:${u*.6}%"></i>`;else h+=`<i class="w" data-p="${p}" style="left:${k++*u}%;width:${u}%">${p%12?'':'<s>Do</s>'}</i>`}
  $('keys').innerHTML=h;paint()}
 function paint(){const nx=S&&S.mode==='step'&&!tmp?act().steps[S.i].n:Q&&Q.tries>1?[Q.p]:[];for(const e of $('keys').children){const p=+e.dataset.p;e.classList.toggle('on',down.has(p));e.classList.toggle('next',nx.includes(p)&&!(S.got&&S.got.has(p)))}}
 const len=x=>tmp?x.steps.reduce((m,s)=>Math.max(m,s.t+Math.max(...s.d)),0):x.steps[x.steps.length-1].t+1/(x.div||1);
@@ -137,7 +147,7 @@ function draw(beat){if(tmp)return staff(beat);const c=$('roll'),x=act(),box=$('r
   if(w>22){g.fillStyle='#1a1415';g.font='bold '+Math.min(13,h-1)+'px sans-serif';g.fillText((q==='late'?'geç ':q==='early'?'erken ':'')+(s.f&&w<44&&(!q||q==='ok')?s.f[j]:N[p%12]+(s.f?' '+s.f[j]:'')),X(s.t)+5,Y(p)+h*.78,w-7);g.font='13px sans-serif'}})});
  if(marks)for(const e of marks.extra){g.strokeStyle='#ff5f75';g.lineWidth=3;const y=clamp(Y(e.p),24,216),q=X(e.b);g.beginPath();g.moveTo(q-6,y);g.lineTo(q+6,y+12);g.moveTo(q+6,y);g.lineTo(q-6,y+12);g.stroke()}
  if(beat!=null&&beat>-.3){g.fillStyle='#ff5f75';g.fillRect(X(beat),18,2,212);if(W>bw+1)box.scrollLeft=X(beat)*K-box.clientWidth*.35}}
-function staff(beat){const c=$('roll'),x=act(),box=$('rollbox'),L=x.L||16,ks=x.ks||0,K=zoom(620),bw=box.clientWidth/K,W=Math.max(bw,620),r=(devicePixelRatio||1)*K,g=c.getContext('2d');c.width=Math.round(W*r);c.height=Math.round(230*r);c.style.width=W*K+'px';c.style.height=230*K+'px';g.setTransform(r,0,0,r,0,0);
+function staff(beat){const c=$('roll'),x=act(),box=$('rollbox'),L=x.L||16,ks=x.ks||0,mw=x.quiz?280:620,K=zoom(mw),bw=box.clientWidth/K,W=Math.max(bw,mw),r=(devicePixelRatio||1)*K,g=c.getContext('2d');c.width=Math.round(W*r);c.height=Math.round(230*r);c.style.width=W*K+'px';c.style.height=230*K+'px';g.setTransform(r,0,0,r,0,0);
  g.fillStyle='#fffaf2';g.fillRect(0,0,W,230);const ink='#1a1415',x0=78+Math.abs(ks)*13,ppb=(W-x0-22)/L,X=b=>x0+b*ppb,deg=[0,0,1,1,2,3,3,4,4,5,5,6],di=p=>Math.floor(p/12)*7+deg[p%12],hs=[...new Set(x.steps.flatMap(s=>s.h))].sort().reverse(),base={r:hs.length>1?92:135,l:hs.length>1?190:135},low={r:37,l:25};
  g.lineCap='round';for(const h of hs){const y=base[h];g.fillStyle='#8a7d7c';for(let i=0;i<5;i++)g.fillRect(14,y-i*10,W-28,1);for(let m=1;m<=L/4;m++)g.fillRect(m<L/4?X(m*4)-ppb*.28:W-15,y-40,m<L/4?1:3,41);g.fillStyle=ink;g.font='24px "Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif';g.textBaseline='middle';(ks>0?[8,5]:[4,7]).slice(0,Math.abs(ks)).forEach((v,i)=>g.fillText(ks>0?'♯':'♭',62+i*12,y-(v-(h==='l'?2:0))*5-(ks>0?0:4)));g.textBaseline='alphabetic';
   g.strokeStyle=g.fillStyle=ink;g.lineWidth=2.6;g.beginPath();
@@ -166,16 +176,16 @@ function nextQ(){if(!Q)return;if(Q.no>=20){const n=Q.ok,t=Q.ms.reduce((a,b)=>a+b
  const ear=Q.type==='kulak',clef=$('qclef').value,wh=(a,b)=>{const o=[];for(let i=a;i<=b;i++)if(!black(i))o.push(i);return o},lv=+$('qlev').value,cl=ear?'r':clef==='b'?(Math.random()<.5?'r':'l'):clef,pool=(ear?[wh(60,67),wh(60,72),Array.from({length:13},(_,i)=>60+i)][lv-1].slice(1):cl==='r'?wh(60,81):wh(40,60)).filter(z=>z!==Q.p);
  D.qw=D.qw||{};const key=z=>(ear?'k':cl)+z,W=pool.map(z=>1+Math.min(6,D.qw[key(z)]||0));let u=Math.random()*W.reduce((a,b)=>a+b,0),i=0;while(i<pool.length-1&&(u-=W[i])>0)i++;
  Q.p=pool[i];Q.key=key(Q.p);Q.tries=0;Q.wait=false;Q.no++;marks=null;
- tmp={id:'quiz',quiz:1,L:4,name:(ear?'Kulak':'Nota tanıma')+', '+Q.no+' / 20',rng:ear?[48,83]:clef==='r'?[60,83]:clef==='l'?[36,60]:[36,83],steps:ear?[{t:.6,n:[60],h:['r'],d:[4]},{t:2.2,n:[Q.p],h:['r'],d:[4],hide:1}]:[{t:1.5,n:[Q.p],h:[cl],d:[4]}],div:1,meter:4,cur:60,goal:100,hist:[],ok:0,bad:0,due:day()};
+ tmp={id:'quiz',quiz:1,L:4,name:(ear?'Kulak':'Nota tanıma')+', '+Q.no+' / 20',rng:ear?[60,72]:clef==='r'?[60,83]:clef==='l'?[36,60]:[36,83],steps:ear?[{t:.6,n:[60],h:['r'],d:[4]},{t:2.2,n:[Q.p],h:['r'],d:[4],hide:1}]:[{t:1.5,n:[Q.p],h:[cl],d:[4]}],div:1,meter:4,cur:60,goal:100,hist:[],ok:0,bad:0,due:day()};
  F={hand:'b',a:0,b:0};range();keys();render();draw();$('snew').hidden=true;say(ear?'Önce Do, sonra hangi nota?':'Bu notanın tuşuna bas.',Q.no>1?'Şimdiye kadar '+Q.ok+' doğru.':'');if(ear)earPlay();Q.t0=performance.now()}
-async function earPlay(){await audio();if(!Q)return;const t=ctx.currentTime+.05;tone(hz(60),t,.8,.25);tone(hz(Q.p),t+.8,1.1,.25)}
+async function earPlay(){await audio();if(!Q)return;const t=ctx.currentTime+.05;piano(60,t,.85,.25);piano(Q.p,t+.95,1.8,.25)}
 function answer(p){if(!Q||Q.wait||Q.done)return;const s=tmp.steps[tmp.steps.length-1];if(p===Q.p){Q.wait=true;Q.ms.push(Math.min(30000,performance.now()-Q.t0));const good=!Q.tries;if(good)Q.ok++;D.qw[Q.key]=clamp((D.qw[Q.key]||0)+(good?-1:2),0,6);log(Q.type,good);memo={};delete s.hide;marks={notes:{[(tmp.steps.length-1)+'-0']:'ok'},extra:[]};Q.tries=0;draw();say('Doğru: '+nm(p));const me=Q;setTimeout(()=>{if(Q===me)nextQ()},850)}
  else{Q.tries++;say(nm(p)+' değil.',Q.tries>1?'Doğru tuş işaretli.':Q.p>p?'Daha tiz bir nota.':'Daha pes bir nota.')}}
 function log(k,ok){D.qlog=D.qlog||{};const d=D.qlog[day()]=D.qlog[day()]||{},c=d[k]=d[k]||[0,0];c[0]++;if(ok)c[1]++;store()}
 function setPart(h,a,b){halt();const x=cur(),n=bars(x)-1;a=clamp(a||0,0,n);b=clamp(b,a,n);const o=F;F={hand:two(x)?h:'b',a,b};if(!act().steps.length){F=o;say('O ölçülerde bu elin notası yok.');render();return}marks=null;$('weak').hidden=true;range();keys();render();draw();say(part()?'Yalnızca bu bölümü çalışıyorsun.':'Tamamını çalışıyorsun.',part()?'Hızı ayrı tutulur.':'')}
 function say(a,b=''){$('msg').textContent=a;$('detail').textContent=b}
 function due(x){const d=Math.round((new Date(x.due+'T12:00')-new Date(day()+'T12:00'))/864e5);return d<=0?'bugün çalış':d===1?'yarın tekrar':d+' gün sonra tekrar'}
-function render(){const x=cur();$('title').textContent=x.name;$('bpm').value=st().cur;$('goal').disabled=!!tmp;$('partrow').hidden=!!tmp;$('sightrow').hidden=!tmp;const qz=!!(tmp&&tmp.quiz);$('bpm').disabled=qz;for(const i of['run','stop','lloop','ltol'])$(i).hidden=qz;$('step').hidden=qz||!!(tmp&&tmp.rhythm);$('hear').hidden=qz&&Q.type!=='kulak';if(qz&&Q.type==='kulak')$('hear').disabled=false;$('hear').textContent=qz?'Tekrar dinle':'Örneği dinle';$('snew').hidden=false;$('snew').textContent=qz?'Yeni tur':tmp&&tmp.rhythm?'Yeni ritim':'Yeni parça';const ql=Object.entries((D.qlog||{})[day()]||{});$('qcount').textContent=ql.length?'Bugün: '+ql.map(([k,c])=>k+' '+c[1]+'/'+c[0]).join(', ')+' doğru.':'';$('fh').value=F.hand;$('fh').disabled=!two(x);$('fa').value=F.a+1+(x.m0||0);$('fb').value=F.b+1+(x.m0||0);$('all').disabled=!part();const sc=(D.sight||{})[day()]||[0,0];$('scount').textContent=sc[0]?'Bugün '+sc[0]+' parça, '+sc[1]+' tanesi temiz.':'';$('goal').value=x.goal;
+function render(){const x=cur();$('title').textContent=x.name;$('bpm').value=st().cur;$('goal').disabled=!!tmp;$('partrow').hidden=!!tmp;$('sightrow').hidden=!tmp;const qz=!!(tmp&&tmp.quiz);$('bpm').disabled=qz;document.body.classList.toggle('quiz',qz);for(const i of['run','stop','lloop','ltol'])$(i).hidden=qz;$('step').hidden=qz||!!(tmp&&tmp.rhythm);$('hear').hidden=qz&&Q.type!=='kulak';if(qz&&Q.type==='kulak')$('hear').disabled=false;$('hear').textContent=qz?'Tekrar dinle':'Örneği dinle';$('snew').hidden=false;$('snew').textContent=qz?'Yeni tur':tmp&&tmp.rhythm?'Yeni ritim':'Yeni parça';const ql=Object.entries((D.qlog||{})[day()]||{});$('qcount').textContent=ql.length?'Bugün: '+ql.map(([k,c])=>k+' '+c[1]+'/'+c[0]).join(', ')+' doğru.':'';$('fh').value=F.hand;$('fh').disabled=!two(x);$('fa').value=F.a+1+(x.m0||0);$('fb').value=F.b+1+(x.m0||0);$('all').disabled=!part();const sc=(D.sight||{})[day()]||[0,0];$('scount').textContent=sc[0]?'Bugün '+sc[0]+' parça, '+sc[1]+' tanesi temiz.':'';$('goal').value=x.goal;
  $('list').innerHTML=[...D.items].sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0).map(i=>`<div class="item" aria-current="${!tmp&&i.id===D.sel}"><div><b>${esc(i.name)}</b><div class="soft">Hız ${+i.cur}, hedef ${+i.goal}, ${due(i)}</div></div><div class="row"><button data-s="${esc(i.id)}">Seç</button><button data-d="${esc(i.id)}" aria-label="${esc(i.name)} sil">Sil</button></div></div>`).join('');
  const by={};for(const h of x.hist)if(h.ok)by[h.d]=Math.max(by[h.d]||0,h.b);const e=Object.entries(by).sort().slice(-10);
  $('ptitle').textContent=e.length?x.name+': gün gün en hızlı temiz çalış':'Temiz bir çalıştan sonra hızın burada gün gün görünür.';
@@ -254,12 +264,13 @@ $('connect').onclick=()=>{audio();connect()};addEventListener('pointerdown',()=>
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(access){awake();inputs()}}else{store();if(S&&(S.mode==='run'||S.mode==='rec')){halt();draw();say('Ekran kapandığı için durdu.')}}});
 if(D.remote===undefined)D.remote=true;
 $('simple').onclick=()=>{const v=document.body.classList.toggle('play');$('simple').textContent=v?'Tüm görünüm':'Sade görünüm';$('simple').setAttribute('aria-pressed',v);scrollTo(0,0);draw()};
-$('keys').onpointerdown=async e=>{const p=+e.target.dataset.p;if(!p)return;const t=performance.now();note(p,80,t);await audio();tone(hz(p),ctx.currentTime,.7,.25)};
-addEventListener('pointerup',()=>{if(down.size&&!access){down.clear();paint()}else if(access){for(const e of $('keys').querySelectorAll('.on:hover'))off(+e.dataset.p)}});
+const held=new Map();
+$('keys').onpointerdown=async e=>{const p=+e.target.dataset.p;if(!p)return;const t=performance.now(),h={p,v:null,up:false};held.set(e.pointerId,h);try{e.target.releasePointerCapture(e.pointerId)}catch{}note(p,80,t);await audio();h.v=piano(p,ctx.currentTime,6,.25);if(h.up)setTimeout(()=>h.v&&h.v.stop(),180)};
+const lift=e=>{const h=held.get(e.pointerId);if(!h)return;held.delete(e.pointerId);h.up=true;off(h.p);if(h.v)h.v.stop()};addEventListener('pointerup',lift);addEventListener('pointercancel',lift);$('keys').oncontextmenu=e=>e.preventDefault();
 // ---- düğmeler
 $('run').onclick=()=>begin('run',st().cur,cur().meter);
 $('step').onclick=()=>{halt();marks=null;S={mode:'step',i:0,got:new Set(),wrong:0};busy(true);paint();draw();tellNext();$('detail').textContent='Doğru notaya basana kadar bekler.'};
-$('hear').onclick=async()=>{if(Q)return earPlay();halt();await audio();halt();marks=null;const x=act(),b=60/st().cur,out=ctx.createGain(),t=ctx.currentTime+.1;out.connect(ctx.destination);for(const s of x.steps)for(const p of s.n)tone(hz(p),t+s.t*b,Math.max(.3,b),.18,out);
+$('hear').onclick=async()=>{if(Q)return earPlay();halt();await audio();halt();marks=null;const x=act(),b=60/st().cur,out=ctx.createGain(),t=ctx.currentTime+.1;out.connect(ctx.destination);for(const s of x.steps)for(const p of s.n)piano(p,t+s.t*b,s.d?s.d[s.n.indexOf(p)]*b:Math.max(.3,b/(x.div||1)),.2,out);
  S={mode:'hear',out};const me=S,p0=performance.now()+100;busy(true);say('Örnek çalıyor');const f=()=>{if(S!==me)return;const q=(performance.now()-p0)/1000/b;draw(q);if(q>len(x)+.3){halt();draw();return say('Sıra sende.')}me.raf=requestAnimationFrame(f)};f()};
 $('stop').onclick=()=>{halt();draw();say('Durduruldu.')};
 for(const[i,k]of[['bpm','cur'],['goal','goal']])$(i).onchange=()=>{const v=Math.round(+$(i).value);const z=k==='cur'?st():cur();if(v)z[k]=clamp(v,20,240);z.ok=z.bad=0;if(tmp)D[tmp.rhythm?'rbpm':'sbpm']=tmp.cur;halt();store();render()};
@@ -268,9 +279,10 @@ for(const i of['fh','fa','fb'])$(i).onchange=()=>{const o=cur().m0||0;setPart($(
 $('all').onclick=()=>setPart('b',0,1e9);$('weak').onclick=()=>{const m=+$('weak').dataset.m;setPart(F.hand,m,m)};
 $('sgo').onclick=()=>{sight();$('stage').scrollIntoView()};$('snew').onclick=()=>Q?quiz(Q.type):tmp.rhythm?rhythm():sight();const go=f=>()=>{f();$('stage').scrollIntoView()};$('qn').onclick=go(()=>quiz('nota'));$('qe').onclick=go(()=>quiz('kulak'));$('qr').onclick=go(rhythm);$('sback').onclick=()=>select(D.sel);
 const KB=['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK'];
+const kheld={};
 const typing=e=>e.target.closest&&e.target.closest('input:not([type=checkbox]),select');
-addEventListener('keyup',e=>{const i=KB.indexOf(e.code);if(i>=0)off(60+i);if(e.code==='Space'&&S&&tmp&&tmp.rhythm)e.preventDefault()});
-addEventListener('keydown',e=>{const i=KB.indexOf(e.code);if(i>=0&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e)){const t=e.timeStamp;note(60+i,80,t);audio().then(()=>tone(hz(60+i),ctx.currentTime,.7,.25));return}
+addEventListener('keyup',e=>{const i=KB.indexOf(e.code);if(i>=0){off(60+i);const h=kheld[e.code];if(h){h.up=true;if(h.v)h.v.stop();delete kheld[e.code]}}if(e.code==='Space'&&S&&tmp&&tmp.rhythm)e.preventDefault()});
+addEventListener('keydown',e=>{const i=KB.indexOf(e.code);if(i>=0&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing(e)){const t=e.timeStamp;note(60+i,80,t);const h={v:null,up:false};kheld[e.code]=h;audio().then(()=>{h.v=piano(60+i,ctx.currentTime,6,.25);if(h.up&&h.v)h.v.stop()});return}
  if(e.code==='Space'&&S&&S.mode==='run'&&tmp&&tmp.rhythm&&!typing(e)){e.preventDefault();if(!e.repeat){note(71,80,e.timeStamp);off(71)}return}
  if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,input,select')){e.preventDefault();if(Q){if(Q.type==='kulak')earPlay();return}(S||!$('stop').disabled?$('stop'):$('run')).click()}});
 // ---- MIDI dosyası
@@ -303,5 +315,6 @@ addEventListener('pagehide',store);
 $('tgo').onclick=async()=>{T.on=!T.on;clock();store();render();await audio()};$('tnext').onclick=tnext;$('treset').onclick=treset;$('total').value=D.total=[15,30,45,60].includes(D.total)?D.total:30;$('total').onchange=()=>{D.total=+$('total').value;store();treset()};
 $('save').onclick=()=>{$('btext').hidden=$('bload').hidden=false;$('btext').value=JSON.stringify(D);$('fmsg').textContent='Dosya inmediyse bu metni kopyalayıp notlarına yapıştır.';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='piyano-yedek-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 const restore=t=>{try{const d=JSON.parse(t);if(!valid(d)||!d.items.length)throw 0;D=d;D.days=D.days||{};D.total=D.total||30;if(D.remote===undefined)D.remote=true;$('remote').checked=D.remote;$('total').value=D.total;select(D.items[0].id);treset();$('fmsg').textContent='Yedek yüklendi.'}catch{$('fmsg').textContent='Bu geçerli bir yedek değil.'}};$('load').onclick=()=>{$('btext').hidden=$('bload').hidden=false;$('btext').value='';$('fmsg').textContent='Dosya seç ya da yedek metnini kutuya yapıştır.';$('file').click()};$('bload').onclick=()=>restore($('btext').value);$('file').onchange=async()=>{if($('file').files[0])restore(await $('file').files[0].text());$('file').value=''};
-$('remote').checked=D.remote;$('remote').onchange=()=>{D.remote=$('remote').checked;store()};addEventListener('resize',()=>draw());if(D.midi)connect(true);select(D.sel);treset();
+$('remote').checked=D.remote;$('remote').onchange=()=>{D.remote=$('remote').checked;store()};addEventListener('resize',()=>draw());if(D.midi)connect(true);document.body.classList.toggle('nomidi',!navigator.requestMIDIAccess);if(!navigator.requestMIDIAccess)$('midi').textContent='Piyanosuz mod';select(D.sel);treset();if(location.protocol!=='file:')loadPiano();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>

@@ -1,0 +1,16 @@
+{
+ "name": "Piyano çalışma",
+ "short_name": "Piyano",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#151112",
+ "theme_color": "#151112",
+ "lang": "tr",
+ "icons": [
+  {
+   "src": "simge.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

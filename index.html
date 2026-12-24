@@ -59,7 +59,8 @@ main section{display:none}body[data-tab=cal] [data-t=cal],body[data-tab=alistir]
 <label id="lother"><input id="other" type="checkbox"> Diğer eli uygulama çalsın</label><label id="lnames"><input id="names" type="checkbox"> Nota adını söyle</label><label id="ltol">Ritim toleransı <select id="tol"><option value="1.6">Rahat</option><option value="1" selected>Normal</option><option value=".65">Sıkı</option></select></label></div>
 
 <div id="sndrow" class="row" style="margin-top:10px"><button id="stry">Sesi dene</button><label>Ses <select id="stype"><option value="salon">Salon</option><option value="yumusak">Yumuşak</option><option value="sade">Sade</option></select></label><label><input id="ring" type="checkbox"> Ses uzasın (pedal)</label></div><div id="snd" class="soft" role="status"></div>
-<details id="remhelp"><summary>Piyanodan kumanda ve iPhone/iPad bağlantısı</summary>
+<details id="remhelp"><summary>Piyano bağlantısı, test ve kumanda</summary>
+<div class="row"><button id="dtest">Bağlantı testini başlat</button><button id="dcopy" hidden>Raporu kopyala</button></div><div id="dlist" class="today" hidden></div><textarea id="dtext" hidden readonly aria-label="Test raporu"></textarea>
 <label><input id="remote" type="checkbox"> Uçtaki tuşlar kumanda olsun</label>
 <p class="soft">88 tuşlu piyanoda en soldaki La: başlat veya durdur. Yanındaki Si♭: adım adım. Si: örneği dinle. En sağdaki Do: yeni parça ya da takıldığın ölçü. Çalıştığın parçada bu tuşlardan biri varsa o tuş normal çalar.</p>
 <p class="soft">iPhone ve iPad’de Safari ile Chrome piyanoyu göremez. Bu sayfayı Web MIDI destekleyen bir tarayıcı uygulamasında, internet adresi üzerinden açman gerekir. Metronomu duymuyorsan sessiz modu kapat, sesin piyanodan çıkıp çıkmadığına da bak.</p></details>
@@ -74,7 +75,7 @@ main section{display:none}body[data-tab=cal] [data-t=cal],body[data-tab=alistir]
 </div><div><section data-t="alistir"><h2>Piyanosuz çalış</h2><p class="soft">Ekrandaki tuşlarla ya da bilgisayar klavyesiyle: A S D F G H J K beyaz, W E T Y U siyah tuşlar (Do4’ten başlar).</p>
 <div class="row" style="margin-bottom:10px"><button id="qn">Nota tanı</button><select id="qclef" aria-label="Anahtar"><option value="r">Sol anahtarı</option><option value="l">Fa anahtarı</option><option value="b">İkisi</option></select></div>
 <div class="row" style="margin-bottom:10px"><button id="qe">Kulak çalış</button><select id="qlev" aria-label="Kulak seviyesi"><option value="1">1: Do ile Sol arası</option><option value="2">2: bir oktav, beyaz tuşlar</option><option value="3">3: bir oktav, bütün tuşlar</option></select></div>
-<div class="row" style="margin-bottom:10px"><button id="qr">Ritim vur</button><select id="rlev" aria-label="Ritim seviyesi"><option value="1">1: birlik, ikilik, dörtlük</option><option value="2">2: sekizlikli</option><option value="3">3: noktalı</option></select></div><p id="qcount" class="soft"></p>
+<div class="row" style="margin-bottom:10px"><button id="qr">Ritim vur</button><select id="rlev" aria-label="Ritim seviyesi"><option value="1">1: birlik, ikilik, dörtlük</option><option value="2">2: sekizlikli</option><option value="3">3: noktalı</option></select></div><div class="row" style="margin-bottom:10px"><button id="qc">Akor bul</button><select id="clev" aria-label="Akor seviyesi"><option value="1">1: majör ve minör, beyaz kökler</option><option value="2">2: bütün kökler, eksilmiş</option><option value="3">3: yedili akorlar</option></select></div><p id="qcount" class="soft"></p>
 <h2 style="margin-top:32px">Deşifre</h2><p class="soft">Her seferinde yeni, 4 ölçülük bir parça. Notaya bak, bir kez çal, sonrakine geç.</p>
 <div class="row" style="margin-bottom:22px"><select id="slev" aria-label="Seviye"><option value="1">1: beş parmak</option><option value="2">2: atlamalı, sekizlikli</option><option value="3">3: iki el</option></select><select id="shand" aria-label="Deşifre eli"><option value="r">Sağ el</option><option value="l">Sol el</option></select><select id="skey" aria-label="Deşifre tonu"><option value="0">Do majör</option><option value="1">Sol majör (1 diyez)</option><option value="-1">Fa majör (1 bemol)</option><option value="2">Re majör (2 diyez)</option><option value="-2">Si♭ majör (2 bemol)</option></select><button id="sgo">Parça getir</button></div><p class="soft" id="scount"></p>
 </section><section data-t="ekle"><h2>Hazır parçalar</h2><p class="soft">Kısa ve sadeleştirilmiş. Eklediğin parça Çal bölümünde açılır.</p><div id="lib" style="margin-bottom:28px"></div>
@@ -132,7 +133,7 @@ for(const x of D.items){const m=x.name.match(/^(\S+) (majör gam|armonik minör 
 let name='',ctx,S=null,marks=null,lo=48,hi=84,deleted=null,again;
 const down=new Set();
 const SN={A:9,C:0,Ds:3,Fs:6},SF=['A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7'],bank=new Map();let loading;
-const VER=10,local=location.protocol==='file:';let sndErr='';
+const VER=11,local=location.protocol==='file:';let sndErr='';
 function loadPiano(){if(loading)return loading;$('snd').textContent='Piyano sesi yükleniyor…';sndErr='';return loading=(async()=>{const mid=n=>Math.abs(+n.slice(-1)-4),q=SF.filter(n=>!bank.has(key(n))).sort((a,b)=>mid(a)-mid(b));
  const dec=(c,a)=>new Promise((ok,no)=>{const z=c.decodeAudioData(a,ok,no);if(z&&z.catch)z.catch(no)});let off=null;try{off=new OfflineAudioContext(2,44100,44100)}catch{}
  const one=async()=>{while(q.length){const n=q.shift();for(let k=0;k<2;k++)try{const a=await fetch('piyano/'+n+'.mp3');if(!a.ok)throw Error('dosya '+a.status);const b=await a.arrayBuffer();let u;try{if(!off)throw 0;u=await dec(off,b.slice(0))}catch(e){if(!ctx)throw e;u=await dec(ctx,b)}bank.set(key(n),u);break}catch(e){sndErr=String(e&&(e.message||e.name)||e).slice(0,80)}}};
@@ -157,7 +158,7 @@ const black=p=>[1,3,6,8,10].includes(p%12);
 function keys(){let w=[];for(let p=lo;p<=hi;p++)if(!black(p))w.push(p);const u=100/w.length;let h='',k=0;
  for(let p=lo;p<=hi;p++){if(black(p))h+=`<i class="b" data-p="${p}" style="left:${k*u-u*.3}%;width:${u*.6}%"></i>`;else h+=`<i class="w" data-p="${p}" style="left:${k++*u}%;width:${u}%">${p%12?'':'<s>Do</s>'}</i>`}
  $('keys').innerHTML=h;paint()}
-function paint(){const nx=S&&S.mode==='step'&&!(tmp||D.names===false&&(S.w2||0)<2)?act().steps[S.i].n:Q&&Q.tries>1?[Q.p]:[];for(const e of $('keys').children){const p=+e.dataset.p;e.classList.toggle('on',down.has(p));e.classList.toggle('next',nx.includes(p)&&!(S.got&&S.got.has(p)))}}
+function paint(){const nx=S&&S.mode==='step'&&!(tmp||D.names===false&&(S.w2||0)<2)?act().steps[S.i].n:Q&&Q.tries>1?(Q.ps?Q.ps.filter(z=>!Q.got.has(z%12)):[Q.p]):[];for(const e of $('keys').children){const p=+e.dataset.p;e.classList.toggle('on',down.has(p));e.classList.toggle('next',nx.includes(p)&&!(S.got&&S.got.has(p)))}}
 const len=x=>tmp?x.steps.reduce((m,s)=>Math.max(m,s.t+Math.max(...s.d)),0):x.steps[x.steps.length-1].t+1/(x.div||1);
 const zoom=need=>tmp&&tmp.quiz&&innerWidth<=600?.74:document.body.classList.contains('play')?clamp((innerHeight-225)/230,.7,Math.max(1,Math.min(2.4,$('rollbox').clientWidth/need))):1;
 function draw(beat){const x=act();if(tmp||D.view!=='serit'&&canStaff(x))return staff(beat);const c=$('roll'),box=$('rollbox'),L=len(x),K=zoom(L*44+48),bw=box.clientWidth/K,ppb=Math.max(34,Math.min(30*(x.div||1),90),(bw-48)/L),W=Math.max(bw,L*ppb+48),r=Math.min((devicePixelRatio||1)*K,16000/W);
@@ -184,7 +185,7 @@ let lay={};function layout(x){if(lay.x===x)return lay.v;const u=x.u||1,ks=x.ks||
 function staff(beat){const c=$('roll'),x=act(),box=$('rollbox'),q0=layout(x),{hands,end,bar,ks,u}=q0,hs=Object.keys(hands).sort().reverse(),nb=Math.round(end/bar),pad=tmp?0:18,x0=78+Math.abs(ks)*10,mp=x.quiz?20:q0.gap<.5?112:q0.gap<1?58:46,mw=x.quiz?280:tmp?Math.min(620,end*mp+x0+22):x0+end*mp+22+pad*nb,K=zoom(mw),bw=box.clientWidth/K,W=Math.max(bw,mw),R=Math.min((devicePixelRatio||1)*K,16000/W),g=c.getContext('2d');
  if(c.width!==Math.round(W*R)||c.height!==Math.round(230*R)){c.width=Math.round(W*R);c.height=Math.round(230*R)}c.style.width=W*K+'px';c.style.height=230*K+'px';g.setTransform(R,0,0,R,0,0);
  g.fillStyle='#fffaf2';g.fillRect(0,0,W,230);const ink='#1a1415',gr='#8a7d7c',ppb=(W-x0-22-pad*nb)/end,X=b=>x0+b*ppb+pad*clamp(Math.floor(b/bar+1e-6),0,nb-1),two=hs.length>1,base={r:two?86:135,l:two?190:135},low={r:37,l:25},sym='"Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif';
- const accs=(a,xx,y)=>{g.font='20px '+sym;g.textBaseline='middle';g.fillText(a>0?'♯':a<0?'♭':'♮',xx,y-(a<0?4:0));g.textBaseline='alphabetic'};
+ const accs=(a,xx,y)=>{g.font='20px '+sym;g.textBaseline='middle';g.fillText(a>1?'♯♯':a>0?'♯':a<-1?'♭♭':a<0?'♭':'♮',Math.abs(a)>1?xx-9:xx,y-(a<0?4:0));g.textBaseline='alphabetic'};
  g.lineCap='round';for(const h of hs){const y=base[h];g.fillStyle=gr;for(let i=0;i<5;i++)g.fillRect(14,y-i*10,W-28,1);
   g.strokeStyle=g.fillStyle=ink;g.lineWidth=2.6;g.beginPath();
   if(h==='r'){g.moveTo(37,y-10);g.bezierCurveTo(30,y-12,31,y-21,39,y-20);g.bezierCurveTo(50,y-18,49,y,37,y);g.bezierCurveTo(20,y-1,20,y-21,33,y-31);g.bezierCurveTo(46,y-42,44,y-56,39,y-55);g.bezierCurveTo(31,y-52,34,y-34,41,y+8);g.bezierCurveTo(42,y+18,30,y+18,31,y+10);g.stroke()}
@@ -217,15 +218,23 @@ function rhythm(){halt();L=null;showTouch(null);Q=null;const lev=+$('rlev').valu
  for(let b=0;b<4;b++){let t=b*4;for(const d of R(pool)){steps.push({t,n:[71],h:['r'],d:[d]});t+=d}}
  tmp={id:'rhythm',rhythm:1,name:'Ritim, seviye '+lev,steps,div:lev>1?2:1,meter:4,cur:D.rbpm||70,goal:100,hist:[],ok:0,bad:0,due:day()};F={hand:'b',a:0,b:3};marks=null;$('rollbox').scrollLeft=0;range();keys();render();draw();say('“Metronomla çal”a bas, sayımdan sonra ritmi vur.','Boşluk tuşuna, ekrandaki herhangi bir tuşa ya da piyanoya vurabilirsin.')}
 function quiz(type){halt();L=null;showTouch(null);Q={type,no:0,ok:0,ms:[]};S={mode:'quiz'};busy(true);nextQ()}
-function levelUp(ty){const el=$(ty==='kulak'?'qlev':'qclef'),i=el.selectedIndex;if(i>=el.options.length-1)return'En üst seviyede çok iyi iş çıkardın.';el.selectedIndex=i+1;(D.pick=D.pick||{})[el.id]=el.value;store();return'Çok iyi! Sonraki tur bir üst basamak: '+el.selectedOptions[0].textContent+'.'}
+function levelUp(ty){const el=$({kulak:'qlev',nota:'qclef',akor:'clev'}[ty]),i=el.selectedIndex;if(i>=el.options.length-1)return'En üst seviyede çok iyi iş çıkardın.';el.selectedIndex=i+1;(D.pick=D.pick||{})[el.id]=el.value;store();return'Çok iyi! Sonraki tur bir üst basamak: '+el.selectedOptions[0].textContent+'.'}
 function nextQ(){if(!Q)return;if(Q.no>=20){const n=Q.ok,t=Q.ms.reduce((a,b)=>a+b,0)/Q.ms.length/1000,ty=Q.type;Q.done=true;Q.tries=0;render();paint();say('20 soruda '+n+' doğru, soru başına ortalama '+t.toFixed(1).replace('.',',')+' saniye.',n>=18?levelUp(ty):'Zorlandıkların bir sonraki turda daha sık gelecek.');$('snew').hidden=false;return}
- const ear=Q.type==='kulak',clef=$('qclef').value,wh=(a,b)=>{const o=[];for(let i=a;i<=b;i++)if(!black(i))o.push(i);return o},lv=+$('qlev').value,cl=ear?'r':clef==='b'?(Math.random()<.5?'r':'l'):clef,pool=(ear?[wh(60,67),wh(60,72),Array.from({length:13},(_,i)=>60+i)][lv-1].slice(1):cl==='r'?wh(60,81):wh(40,60)).filter(z=>z!==Q.p);
+ if(Q.type==='akor')return nextChord();const ear=Q.type==='kulak',clef=$('qclef').value,wh=(a,b)=>{const o=[];for(let i=a;i<=b;i++)if(!black(i))o.push(i);return o},lv=+$('qlev').value,cl=ear?'r':clef==='b'?(Math.random()<.5?'r':'l'):clef,pool=(ear?[wh(60,67),wh(60,72),Array.from({length:13},(_,i)=>60+i)][lv-1].slice(1):cl==='r'?wh(60,81):wh(40,60)).filter(z=>z!==Q.p);
  D.qw=D.qw||{};const key=z=>(ear?'k':cl)+z,W=pool.map(z=>1+Math.min(6,D.qw[key(z)]||0));let u=Math.random()*W.reduce((a,b)=>a+b,0),i=0;while(i<pool.length-1&&(u-=W[i])>0)i++;
  Q.p=pool[i];Q.key=key(Q.p);Q.tries=0;Q.wait=false;Q.no++;marks=null;
  tmp={id:'quiz',quiz:1,L:4,name:(ear?'Kulak':'Nota tanıma')+', '+Q.no+' / 20',rng:ear?[60,72]:clef==='r'?[60,83]:clef==='l'?[36,60]:[36,83],steps:ear?[{t:.6,n:[60],h:['r'],d:[4]},{t:2.2,n:[Q.p],h:['r'],d:[4],hide:1}]:[{t:1.5,n:[Q.p],h:[cl],d:[4]}],div:1,meter:4,cur:60,goal:100,hist:[],ok:0,bad:0,due:day()};
  F={hand:'b',a:0,b:0};range();keys();render();draw();$('snew').hidden=true;say(ear?'Önce Do, sonra hangi nota?':'Bu notanın tuşuna bas.',Q.no>1?'Şimdiye kadar '+Q.ok+' doğru.':'');if(ear)earPlay();Q.t0=performance.now()}
+const CH={maj:['majör',[0,4,7]],min:['minör',[0,3,7]],dim:['eksilmiş',[0,3,6]],d7:['7 (dominant)',[0,4,7,10]],m7:['minör 7',[0,3,7,10]],M7:['majör 7',[0,4,7,11]]};
+function nextChord(){const lv=+$('clev').value,rs=lv===1?[0,2,4,5,7,9,11]:[...Array(12).keys()],qs=lv===1?['maj','min']:lv===2?['maj','min','dim']:['d7','m7','M7'],pool=rs.flatMap(a=>qs.map(b=>[a,b])).filter(z=>'a'+z[0]+z[1]!==Q.key);D.qw=D.qw||{};const W=pool.map(z=>1+Math.min(6,D.qw['a'+z[0]+z[1]]||0));let u=Math.random()*W.reduce((a,b)=>a+b,0),i=0;while(i<pool.length-1&&(u-=W[i])>0)i++;
+ const[a,b]=pool[i],iv=CH[b][1];Q.key='a'+a+b;Q.ps=iv.map(z=>60+a+z);Q.got=new Set();Q.tries=0;Q.wait=false;Q.no++;marks=null;Q.label=N[a]+' '+CH[b][0];
+ tmp={id:'quiz',quiz:1,L:4,name:'Akor, '+Q.no+' / 20',rng:[60,83],steps:[{t:1.5,n:Q.ps,h:iv.map(()=>'r'),d:iv.map(()=>4),s:iv.map((_,k)=>35+LT[a]+2*k),hide:1}],div:1,meter:4,cur:60,goal:100,hist:[],ok:0,bad:0,due:day()};
+ F={hand:'b',a:0,b:0};range();keys();render();draw();$('snew').hidden=true;say(Q.label+' akorunun notalarına bas.',Q.no>1?'Şimdiye kadar '+Q.ok+' doğru.':'Sırayla ya da birlikte basabilirsin, oktav fark etmez.');Q.t0=performance.now()}
+function chordAnswer(p){const need=Q.ps.map(z=>z%12);if(!need.includes(p%12)){Q.tries++;return say(nm(p)+' bu akorda yok.',Q.tries>1?'Doğru tuşlar işaretli.':Q.label+': '+need.length+' nota arıyorsun.')}
+ Q.got.add(p%12);if(Q.got.size<need.length)return say(Q.label+': '+Q.got.size+'/'+need.length,'');Q.wait=true;Q.ms.push(Math.min(60000,performance.now()-Q.t0));const good=!Q.tries;if(good)Q.ok++;D.qw[Q.key]=clamp((D.qw[Q.key]||0)+(good?-1:2),0,6);log('akor',good);memo={};delete tmp.steps[0].hide;marks={notes:Object.fromEntries(Q.ps.map((_,j)=>['0-'+j,'ok'])),extra:[]};Q.tries=0;draw();
+ const L7=['Do','Re','Mi','Fa','Sol','La','Si'],sp=tmp.steps[0].s.map((g,j)=>{const c=Q.ps[j]-(Math.floor(g/7)*12+NAT[g%7]);return L7[g%7]+(c>0?'♯'.repeat(c):'♭'.repeat(-c))});say('Doğru: '+sp.join(', '));if(!name)audio().then(()=>Q&&Q.ps&&Q.ps.forEach(z=>piano(z,ctx.currentTime+.25,1.3,.16)));const me=Q;setTimeout(()=>{if(Q===me)nextQ()},1500)}
 async function earPlay(){await audio();if(!Q)return;const t=ctx.currentTime+.05;piano(60,t,.85,.25);piano(Q.p,t+.95,1.8,.25)}
-function answer(p){if(!Q||Q.wait||Q.done)return;const s=tmp.steps[tmp.steps.length-1];if(p===Q.p){Q.wait=true;Q.ms.push(Math.min(30000,performance.now()-Q.t0));const good=!Q.tries;if(good)Q.ok++;D.qw[Q.key]=clamp((D.qw[Q.key]||0)+(good?-1:2),0,6);log(Q.type,good);memo={};delete s.hide;marks={notes:{[(tmp.steps.length-1)+'-0']:'ok'},extra:[]};Q.tries=0;draw();say('Doğru: '+nm(p));const me=Q;setTimeout(()=>{if(Q===me)nextQ()},850)}
+function answer(p){if(!Q||Q.wait||Q.done)return;if(Q.type==='akor')return chordAnswer(p);const s=tmp.steps[tmp.steps.length-1];if(p===Q.p){Q.wait=true;Q.ms.push(Math.min(30000,performance.now()-Q.t0));const good=!Q.tries;if(good)Q.ok++;D.qw[Q.key]=clamp((D.qw[Q.key]||0)+(good?-1:2),0,6);log(Q.type,good);memo={};delete s.hide;marks={notes:{[(tmp.steps.length-1)+'-0']:'ok'},extra:[]};Q.tries=0;draw();say('Doğru: '+nm(p));const me=Q;setTimeout(()=>{if(Q===me)nextQ()},850)}
  else{Q.tries++;say(nm(p)+' değil.',Q.tries>1?'Doğru tuş işaretli.':Q.p>p?'Daha tiz bir nota.':'Daha pes bir nota.')}}
 function log(k,ok){D.qlog=D.qlog||{};const d=D.qlog[day()]=D.qlog[day()]||{},c=d[k]=d[k]||[0,0];c[0]++;if(ok)c[1]++;store()}
 // ---- öğren: ikişer ölçü, önce eller ayrı, sonra birlikte, sonra öncekine ekle
@@ -248,7 +257,7 @@ function render(){const x=cur();$('title').textContent=x.name;$('bpm').value=st(
  const by={};for(const h of x.hist)if(h.ok)by[h.d]=Math.max(by[h.d]||0,h.b);const e=Object.entries(by).sort().slice(-10);
  $('ptitle').textContent=e.length?x.name+': gün gün en hızlı temiz çalış':'Temiz bir çalıştan sonra hızın burada gün gün görünür.';
  $('prog').innerHTML=e.map(([d,b])=>`<div class="bar">${esc(d.slice(8)+'.'+d.slice(5,7))}<div><span style="width:${clamp(b/Math.max(x.goal,b)*100,1,100)}%">${+b}</span></div></div>`).join('');
- today();let w=0;for(let i=0;i<7;i++)w+=D.days[day(-i)]||0;{const w=Object.entries(D.qw||{}).filter(e=>e[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,6);$('weakn').textContent=w.length?'Zorlandığın notalar: '+w.map(([k])=>nm(+k.slice(1))+' ('+({k:'kulak',r:'Sol anahtarı',l:'Fa anahtarı'})[k[0]]+')').join(', ')+'. Alıştırmada daha sık gelecekler.':''}$('days').textContent=`Programla çalışılan süre: bugün ${Math.floor((D.days[day()]||0)/60)} dk, son 7 günde ${Math.floor(w/60)} dk.`;}
+ today();let w=0;for(let i=0;i<7;i++)w+=D.days[day(-i)]||0;{const w=Object.entries(D.qw||{}).filter(e=>e[1]>=2&&e[0][0]!=='a').sort((a,b)=>b[1]-a[1]).slice(0,6);$('weakn').textContent=w.length?'Zorlandığın notalar: '+w.map(([k])=>nm(+k.slice(1))+' ('+({k:'kulak',r:'Sol anahtarı',l:'Fa anahtarı'})[k[0]]+')').join(', ')+'. Alıştırmada daha sık gelecekler.':''}$('days').textContent=`Programla çalışılan süre: bugün ${Math.floor((D.days[day()]||0)/60)} dk, son 7 günde ${Math.floor(w/60)} dk.`;}
 function tab(t){document.body.dataset.tab=t;for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.tab===t);if(t==='cal')draw()}
 function showStage(){tab('cal');$('stage').scrollIntoView()}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab!=='cal'&&S)select(D.sel);tab(b.dataset.tab);scrollTo(0,0)};
@@ -296,7 +305,7 @@ function judge(x,played,at,bpm,tolK){const ms=60000/bpm,exp=[];x.steps.forEach((
  const extra=played.filter((_,k)=>!uk.has(k)).map(q=>({p:q.p,b:(q.t-at)/ms}));let bal=null;
  if(two(x)){const v=h=>{const a=exp.map((e,m)=>x.steps[e.i].h[e.j]===h&&um.has(m)?um.get(m).v:null).filter(z=>z!=null);return a.length?a.reduce((s,z)=>s+z,0)/a.length:0};bal=[v('r'),v('l')]}
  return{hits:exp.map((e,m)=>um.has(m)?{...e,on:um.get(m).t,off:um.get(m).u,v:um.get(m).v}:null),notes,extra,miss,off,med,total:exp.length,where,bal,clean:!miss&&!extra.length&&off<=Math.floor(exp.length*.1)}}
-const avg=a=>a.reduce((s,z)=>s+z,0)/a.length,mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+function avg(a){return a.length?a.reduce((s,z)=>s+z,0)/a.length:0}const mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
 function touch(x,r){const H=r.hits.filter(Boolean).map(h=>({...h,h:x.steps[h.i].h[h.j],f:x.steps[h.i].f&&x.steps[h.i].f[h.j]})),out=[];if(H.length<4)return null;
  const hands=['r','l'].filter(h=>H.filter(z=>z.h===h).length>3),nmh={r:'Sağ el',l:'Sol el'},odd=new Set();
  if(H.some(h=>h.f)){for(const h of hands){const a=H.filter(z=>z.h===h),m=avg(a.map(z=>z.v)),sd=Math.sqrt(avg(a.map(z=>(z.v-m)**2)));for(const z of a)if(Math.abs(z.v-m)>Math.max(12,1.4*sd))odd.add(z);
@@ -338,20 +347,35 @@ function remote(p){if(!D.remote||![21,22,23,108].includes(p))return false;if(S&&
  if(!Q&&act().steps.some(s=>s.n.includes(p)))return false;if(S&&(S.mode==='run'||S.mode==='step')&&p!==21)return false;if(need())return true;
  if(Q){if(Q.done){if(p===108||p===21)quiz(Q.type)}else if(p===21&&Q.type==='kulak')earPlay();return true}
  if(L&&p===21)(!$('stop').disabled?$('stop'):$('lgo')).click();else if(L&&p===108)$('lskip').click();else if(p===21)(!$('stop').disabled?$('stop'):$('run')).click();else if(p===22){if(!$('step').hidden)$('step').click()}else if(p===23)$('hear').click();else if(tmp)$('snew').click();else if(!$('weak').hidden)$('weak').click();return true}
-let rs=0;function midi(e){const d=e.data||[],t=stamp(e);let i=0;while(i<d.length){let c=d[i];if(c>=0xf8){i++;continue}if(c>=0xf0){while(++i<d.length&&d[i]<128);continue}if(c>=0x80){rs=c;i++}else if(!rs){i++;continue}
- const k=rs&0xf0,n=k===0xc0||k===0xd0?1:2,p=d[i],v=d[i+1];i+=n;if(i>d.length)break;if(k===0x90&&v){$('midi').textContent=name+', son nota '+nm(p)+', güç '+v;if(!remote(p))note(p,v,t)}else if(k===0x80||k===0x90)off(p,t);else if(k===0xb0&&(p===120||p===123)){down.clear();paint()}}}
+const dg={on:0,off:0,vs:[],lag:[],ped:0,own:0,err:''};let dtm=0;
+function checks(){const has=!!navigator.requestMIDIAccess,vs=dg.vs,mn=Math.min(...vs),mx=Math.max(...vs),lag=dg.lag.length?avg(dg.lag):null;return[
+ ['Tarayıcı piyanoyu destekliyor',has,has?'evet':'hayır, bu tarayıcıda olmaz'],
+ ['Bağlanma izni',!!access,access?'verildi':dg.err||'“Piyanoyu bağla”ya bas'],
+ ['Piyano görünüyor',!!name,name?name.replace('Bağlı: ',''):'kabloyu ve piyanonun açık olduğunu kontrol et'],
+ ['Tuşa basma geliyor',dg.on>0,dg.on?dg.on+' nota':'birkaç tuşa bas'],
+ ['Tuşu bırakma geliyor',dg.off>0,dg.off?dg.off+' kez':'tuşa basıp bırak'],
+ ['Vuruş gücü değişiyor',vs.length>5&&mx-mn>15,vs.length<6?'hafif ve güçlü bas ('+vs.length+'/6)':mn+' ile '+mx+' arası'+(mx-mn>15?'':', piyanonun dokunuş (touch) ayarına bak')],
+ ['Zamanlama',dg.on>0&&lag!=null&&lag<30,!dg.on?'nota bekleniyor':lag==null?'tarayıcı saat bilgisi vermiyor, yaklaşık ölçülür':'gecikme yaklaşık '+Math.round(lag)+' ms'],
+ ['Pedal (varsa)',dg.ped>0,dg.ped?'geliyor':'pedala bas; zorunlu değil'],
+ ['Piyano sesi',bank.size===SF.length&&!!ctx&&ctx.state==='running',bank.size+'/'+SF.length+' kayıt, '+(ctx?ctx.state==='running'?'ses açık':'ses kapalı, ekrana dokun':'ekrana dokun')]]}
+function dshow(){const a=checks();$('dlist').innerHTML='<ul>'+a.map(([k,ok,v])=>`<li class="${ok?'ok':''}"><i></i><div><b>${k}</b><div class="soft">${esc(v)}</div></div></li>`).join('')+'</ul>'}
+function dreport(){return'Piyano testi, sürüm '+VER+'\n'+checks().map(([k,ok,v])=>(ok?'[tamam] ':'[eksik] ')+k+': '+v).join('\n')+'\nSon mesaj: '+(dg.raw||'yok')+'\nTarayıcı: '+navigator.userAgent}
+$('dtest').onclick=()=>{if(dtm){clearInterval(dtm);dtm=0;$('dtest').textContent='Bağlantı testini başlat';$('dlist').hidden=$('dcopy').hidden=$('dtext').hidden=true;return}audio();halt();Object.assign(dg,{on:0,off:0,vs:[],lag:[],ped:0});if(!access)connect();$('dlist').hidden=$('dcopy').hidden=false;$('dtest').textContent='Testi kapat';dshow();dtm=setInterval(dshow,400)};
+$('dcopy').onclick=async()=>{const t=dreport();$('dtext').hidden=false;$('dtext').value=t;try{await navigator.clipboard.writeText(t);$('dcopy').textContent='Kopyalandı'}catch{$('dtext').focus();$('dtext').select();$('dcopy').textContent='Aşağıdaki metni kopyala'}setTimeout(()=>$('dcopy').textContent='Raporu kopyala',2500)};
+let rs=0;function midi(e){const d=e.data||[],t=stamp(e);dg.raw=[...d].slice(0,6).join(' ');let i=0;while(i<d.length){let c=d[i];if(c>=0xf8){i++;continue}if(c>=0xf0){while(++i<d.length&&d[i]<128);continue}if(c>=0x80){rs=c;i++}else if(!rs){i++;continue}
+ const k=rs&0xf0,n=k===0xc0||k===0xd0?1:2,p=d[i],v=d[i+1];i+=n;if(i>d.length)break;if(k===0x90&&v){dg.on++;dg.vs.push(v);if(dg.vs.length>200)dg.vs.shift();if(t===e.timeStamp)dg.lag.push(Math.max(0,performance.now()-t));$('midi').textContent=name+', son nota '+nm(p)+', güç '+v;if(dtm){down.add(p);paint()}else if(!remote(p))note(p,v,t)}else if(k===0x80||k===0x90){dg.off++;off(p,t)}else if(k===0xb0&&p===64){if(v>63)dg.ped++}else if(k===0xb0&&(p===120||p===123)){down.clear();paint()}}}
 function inputs(){const a=[];access.inputs.forEach(i=>{if(i.state!=='disconnected'&&!/midi through/i.test(i.name||''))a.push(i)});for(const i of a)i.onmidimessage=midi;const had=name;
  name=a.length?'Bağlı: '+a.map(i=>i.name||'piyano').join(', '):'';$('midi').textContent=name||(had?'Bağlantı koptu. Kabloyu kontrol et, takınca kendiliğinden bağlanır.':'Piyano bulunamadı. Kabloyu tak ve piyanoyu aç.');today();
  if(!a.length){down.clear();if(had&&S&&(S.mode==='run'||S.mode==='rec')){halt();draw();say('Bağlantı koptu, çalış sayılmadı.')}paint()}}
 async function awake(){try{if(navigator.wakeLock&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch{}}
 async function connect(auto){if(!navigator.requestMIDIAccess){const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;if(!auto)$('midi').textContent=ios?'Bu tarayıcı piyanoyu göremez. Aşağıdaki bağlantı notuna bak.':'Bu tarayıcı MIDI desteklemiyor. Chrome veya Edge kullan.';if(!auto)$('remhelp').open=true;return}
- try{access=await navigator.requestMIDIAccess();access.onstatechange=inputs;inputs();D.midi=true;store();awake()}catch{if(!auto)$('midi').textContent='MIDI izni verilmedi. Tarayıcının site ayarlarından izin ver.'}}
+ try{access=await navigator.requestMIDIAccess();access.onstatechange=inputs;inputs();D.midi=true;store();awake()}catch(e){dg.err='izin alınamadı: '+String(e&&(e.name||e.message)||e).slice(0,60);if(!auto)$('midi').textContent='MIDI izni verilmedi. Tarayıcının site ayarlarından izin ver.'}}
 $('connect').onclick=()=>{audio();connect()};addEventListener('pointerdown',()=>{audio()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(access){awake();inputs()}}else{store();if(S&&(S.mode==='run'||S.mode==='rec')){halt();draw();say('Ekran kapandığı için durdu.')}}});
 if(D.remote===undefined)D.remote=true;if(D.ring===undefined)D.ring=true;if(D.other===undefined)D.other=true;if(D.names===undefined)D.names=true;
 for(const k of['other','names']){$(k).checked=D[k];$(k).onchange=()=>{D[k]=$(k).checked;store();paint()}}
 
-for(const i of['qclef','qlev','rlev','slev','shand','skey']){const v=(D.pick||{})[i];if(v!=null&&[...$(i).options].some(o=>o.value===v))$(i).value=v;$(i).addEventListener('change',()=>{(D.pick=D.pick||{})[i]=$(i).value;store()})}
+for(const i of['qclef','qlev','clev','rlev','slev','shand','skey']){const v=(D.pick||{})[i];if(v!=null&&[...$(i).options].some(o=>o.value===v))$(i).value=v;$(i).addEventListener('change',()=>{(D.pick=D.pick||{})[i]=$(i).value;store()})}
 $('ring').checked=D.ring;$('ring').onchange=()=>{D.ring=$('ring').checked;store()};$('stype').value=['salon','yumusak','sade'].includes(D.snd)?D.snd:'salon';
 const demo=async()=>{await audio();const out=ctx.createGain(),t=ctx.currentTime+.1;out.connect(master());[[0,48],[0,64],[.45,55],[.9,60],[1.35,67],[1.8,72],[2.6,53],[2.6,60],[2.6,65],[2.6,69],[3.8,48],[3.8,60],[3.8,64],[3.8,67],[3.8,72]].forEach(([a,p])=>piano(p,t+a,a<2.6?2.4-a*.5:a<3.8?1.15:3,.16,out))};
 $('stry').onclick=demo;$('stype').onchange=()=>{D.snd=$('stype').value;store();voice();demo()};
@@ -370,7 +394,7 @@ $('list').onclick=e=>{const s=e.target.dataset.s,d=e.target.dataset.d;if(s){sele
 for(const i of['fh','fa','fb'])$(i).onchange=()=>{const o=cur().m0||0;setPart($('fh').value,Math.round(+$('fa').value)-1-o,Math.round(+$('fb').value||1)-1-o)};
 $('vbtn').onclick=()=>{D.view=D.view==='serit'?'nota':'serit';store();render();$('rollbox').scrollLeft=0;draw()};
 $('all').onclick=()=>setPart('b',0,1e9);$('weak').onclick=()=>{const m=+$('weak').dataset.m;setPart(F.hand,m,m)};
-$('sgo').onclick=()=>{sight();showStage()};$('snew').onclick=()=>Q?quiz(Q.type):tmp.rhythm?rhythm():sight();const go=f=>()=>{f();showStage()};$('qn').onclick=go(()=>quiz('nota'));$('qe').onclick=go(()=>quiz('kulak'));$('qr').onclick=go(rhythm);$('sback').onclick=()=>select(D.sel);
+$('sgo').onclick=()=>{sight();showStage()};$('snew').onclick=()=>Q?quiz(Q.type):tmp.rhythm?rhythm():sight();const go=f=>()=>{f();showStage()};$('qn').onclick=go(()=>quiz('nota'));$('qe').onclick=go(()=>quiz('kulak'));$('qr').onclick=go(rhythm);$('qc').onclick=go(()=>quiz('akor'));$('sback').onclick=()=>select(D.sel);
 const KB=['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK'];
 const kheld={};
 const typing=e=>e.target.closest&&e.target.closest('input:not([type=checkbox]),select');

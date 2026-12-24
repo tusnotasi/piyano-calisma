@@ -44,6 +44,7 @@ button,label,#keys{-webkit-tap-highlight-color:transparent;touch-action:manipula
 main section{display:none}body[data-tab=cal] [data-t=cal],body[data-tab=alistir] [data-t=alistir],body[data-tab=ekle] [data-t=ekle],body[data-tab=ilerleme] [data-t=ilerleme]{display:block}body:not([data-tab=cal]) #stage{display:none}.cols{gap:0}.cols section+section{margin-top:0}main section[data-t]{margin-bottom:36px}}
 #lprog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 10px}#lprog span{display:block;height:100%;background:#53b8a7;border-radius:3px}
 #cal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:14px 0 6px;max-width:520px}#cal div{font-size:13px;text-align:center;color:var(--soft)}#cal i{display:block;aspect-ratio:1;border-radius:4px;background:var(--line);margin-bottom:3px}#cal .a i{background:#e58a99}#cal .b i{background:var(--fill)}
+#rollbox{position:relative}#ph{position:absolute;top:0;left:0;width:2px;height:100%;background:#e0344f;will-change:transform}
 </style></head><body>
 <section id="stage" class="band"><div class="in">
 <div class="row sp" id="top"><h1>Piyano çalışma</h1><div class="row"><span id="midi" class="soft" role="status">Piyano bağlı değil</span><button id="connect">Piyanoyu bağla</button><button id="simple" aria-pressed="false">Sade görünüm</button></div></div>
@@ -53,13 +54,13 @@ main section{display:none}body[data-tab=cal] [data-t=cal],body[data-tab=alistir]
 <label>Ölçü <input id="fa" type="number" min="1" aria-label="İlk ölçü"></label><label>– <input id="fb" type="number" min="1" aria-label="Son ölçü"></label><button id="all">Tamamı</button><button id="vbtn"></button><button id="weak" class="go" hidden></button></div>
 <div id="learnrow" style="margin-top:10px"><div id="lbar" hidden><b id="ltitle"></b><div id="lprog"><span></span></div></div><div class="row"><button id="lstart">Bu parçayı öğret</button><button id="lgo" class="go" hidden>Başla</button><button id="lskip" hidden>Geç</button><button id="lback" hidden>Önceki</button><button id="lquit" hidden>Bırak</button></div></div>
 <div class="row" id="sightrow" style="margin-top:10px" hidden><button id="snew" class="go">Yeni parça</button><button id="gnext" class="go" hidden></button><button id="sback">Çık</button></div>
-<div id="rollbox"><canvas id="roll"></canvas></div><div id="keys" aria-label="Ekran klavyesi"></div>
+<div id="rollbox"><canvas id="roll"></canvas><div id="ph" hidden></div></div><div id="keys" aria-label="Ekran klavyesi"></div>
 <div id="msg" role="status"></div><div id="detail" class="soft"></div><div id="touch" hidden></div>
 <div class="row" style="margin-top:12px"><button id="run" class="go">Metronomla çal</button><button id="step">Adım adım</button><button id="hear">Örneği dinle</button><button id="mine" hidden>Kendimi dinle</button><button id="stop" disabled>Durdur</button>
 <label id="lloop"><input id="loop" type="checkbox"> Durmadan tekrarla</label>
 <label id="lother"><input id="other" type="checkbox"> Diğer eli uygulama çalsın</label><label id="lnames"><input id="names" type="checkbox"> Nota adını söyle</label><label id="ltol">Ritim toleransı <select id="tol"><option value="1.6">Rahat</option><option value="1" selected>Normal</option><option value=".65">Sıkı</option></select></label></div>
 
-<div id="sndrow" class="row" style="margin-top:10px"><button id="stry">Sesi dene</button><label>Ses <select id="stype"><option value="salon">Salon</option><option value="yumusak">Yumuşak</option><option value="sade">Sade</option></select></label><label><input id="ring" type="checkbox"> Ses uzasın (pedal)</label></div><div id="snd" class="soft" role="status"></div>
+<div id="sndrow" class="row" style="margin-top:10px"><button id="stry">Sesi dene</button><label>Ses <select id="stype"><option value="salon">Salon</option><option value="yumusak">Yumuşak</option><option value="sade">Sade</option></select></label><label id="lmout" hidden><input id="mout" type="checkbox"> Örnek ve eşlik piyanomdan çalsın</label><label><input id="ring" type="checkbox"> Ses uzasın (pedal)</label></div><div id="snd" class="soft" role="status"></div>
 <details id="remhelp"><summary>Piyano bağlantısı, test ve kumanda</summary>
 <div class="row"><button id="dtest">Bağlantı testini başlat</button><button id="dcopy" hidden>Raporu kopyala</button></div><div id="dlist" class="today" hidden></div><textarea id="dtext" hidden readonly aria-label="Test raporu"></textarea>
 <label><input id="remote" type="checkbox"> Uçtaki tuşlar kumanda olsun</label>
@@ -134,13 +135,19 @@ for(const x of D.items){const m=x.name.match(/^(\S+) (majör gam|armonik minör 
 let name='',ctx,S=null,marks=null,lo=48,hi=84,deleted=null,again;
 const down=new Set();
 const SN={A:9,C:0,Ds:3,Fs:6},SF=['A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7'],bank=new Map();let loading;
-const VER=12,local=location.protocol==='file:';let sndErr='';
-function loadPiano(){if(loading)return loading;$('snd').textContent='Piyano sesi yükleniyor…';sndErr='';return loading=(async()=>{const mid=n=>Math.abs(+n.slice(-1)-4),q=SF.filter(n=>!bank.has(key(n))).sort((a,b)=>mid(a)-mid(b));
+const VER=13,local=location.protocol==='file:';let sndErr='';
+let failAt=-1e9;function loadPiano(){if(loading)return loading;if(performance.now()-failAt<5000)return Promise.resolve();$('snd').textContent='Piyano sesi yükleniyor…';sndErr='';return loading=(async()=>{const mid=n=>Math.abs(+n.slice(-1)-4),q=SF.filter(n=>!bank.has(key(n))).sort((a,b)=>mid(a)-mid(b));
  const dec=(c,a)=>new Promise((ok,no)=>{const z=c.decodeAudioData(a,ok,no);if(z&&z.catch)z.catch(no)});let off=null;try{off=new OfflineAudioContext(2,44100,44100)}catch{}
  const one=async()=>{while(q.length){const n=q.shift();for(let k=0;k<2;k++)try{const a=await fetch('piyano/'+n+'.mp3');if(!a.ok)throw Error('dosya '+a.status);const b=await a.arrayBuffer();let u;try{if(!off)throw 0;u=await dec(off,b.slice(0))}catch(e){if(!ctx)throw e;u=await dec(ctx,b)}bank.set(key(n),u);break}catch(e){sndErr=String(e&&(e.message||e.name)||e).slice(0,80)}}};
- await Promise.all([one(),one(),one()]);const full=bank.size===SF.length;$('snd').dataset.ok=full;$('snd').textContent=full?'Gerçek piyano sesi hazır (sürüm '+VER+')':local?'Gerçek piyano sesi yalnızca internet adresinde çalar.':'Piyano sesi yüklenemedi ('+bank.size+'/'+SF.length+', '+sndErr+', sürüm '+VER+'). Dokununca yeniden denenir.';if(!full&&!local)loading=null})()}
+ await Promise.all([one(),one(),one()]);const full=bank.size===SF.length;$('snd').dataset.ok=full;$('snd').textContent=full?'Gerçek piyano sesi hazır (sürüm '+VER+')':local?'Gerçek piyano sesi yalnızca internet adresinde çalar.':'Piyano sesi yüklenemedi ('+bank.size+'/'+SF.length+', '+sndErr+', sürüm '+VER+'). Dokununca yeniden denenir.';if(!full&&!local){loading=null;failAt=performance.now()}})()}
 const key=n=>12*(+n.slice(-1)+1)+SN[n.slice(0,-1)];
-function piano(p,t,d,v,out){let b=null,k=99;for(const m of bank.keys())if(Math.abs(m-p)<Math.abs(k-p))b=bank.get(k=m);if(!b||Math.abs(k-p)>14){if(local)tone(hz(p),t,d,v,out);return null}
+const outs=()=>{const a=[];if(access&&access.outputs)access.outputs.forEach(o=>{if(o.state!=='disconnected'&&!/midi through/i.test(o.name||''))a.push(o)});return a},sent=new Map();
+function send(m,at){for(const o of outs())try{o.send(m,at)}catch{}}
+// ileriye dönük notaları kısa aralıkla gönder ki durdurunca iptal edilebilsin
+function pianoOut(p,t,d,v,out){const at=performance.now()+(t-ctx.currentTime)*1000,vel=clamp(Math.round(v*300),20,105),h={p,on:false};h.a=setTimeout(()=>{h.on=true;sent.set(p,at);send([0x90,p,vel],Math.max(performance.now(),at))},Math.max(0,at-performance.now()-40));h.b=setTimeout(()=>{h.on=false;send([0x80,p,0],performance.now())},Math.max(30,at-performance.now()+d*1000));
+ h.stop=()=>{clearTimeout(h.a);clearTimeout(h.b);if(h.on){h.on=false;send([0x80,p,0],performance.now()+45)}};if(out)(out.mq=out.mq||[]).push(h);return h}
+const hush=o=>{if(o&&o.mq){o.mq.forEach(h=>h.stop());o.mq=null}};
+function piano(p,t,d,v,out){if(D.mout&&outs().length)return pianoOut(p,t,d,v,out);let b=null,k=99;for(const m of bank.keys())if(Math.abs(m-p)<Math.abs(k-p))b=bank.get(k=m);if(!b||Math.abs(k-p)>14){if(local)tone(hz(p),t,d,v,out);return null}
  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=2**((p-k)/12);g.gain.setValueAtTime(Math.min(1,v*3.4),t);const end=t+d;g.gain.setTargetAtTime(0,end,.16);s.connect(g).connect(out||master());s.start(t);s.stop(end+1.2);
  return{stop(){const n=ctx.currentTime;g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,Math.max(n,t+.06),.07);try{s.stop(n+.7)}catch{}}}}
 let mst;function master(){if(!mst){const c=ctx.createDynamicsCompressor();c.threshold.value=-8;c.ratio.value=4;c.connect(ctx.destination);mst=ctx.createGain();const lp=ctx.createBiquadFilter(),wet=ctx.createGain(),cv=ctx.createConvolver(),R=ctx.sampleRate,n=Math.floor(R*1.8),b=ctx.createBuffer(2,n,R);
@@ -150,7 +157,7 @@ function voice(){if(!mst)return;const k=D.snd||'salon';mst.lp.frequency.value=k=
 function click(t,hi,out){const n=Math.floor(ctx.sampleRate*.04),b=ctx.createBuffer(1,n,ctx.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.exp(-i/n*9);const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=hi?2300:1500;f.Q.value=5;g.gain.value=hi?2.2:1.4;s.connect(f).connect(g).connect(out);s.start(t)}
 const ringing=new Map();function press(p){const o=ringing.get(p);if(o)o.stop();const v=piano(p,ctx.currentTime,6.5,.25);if(v)ringing.set(p,v);return v}
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
-function audio(){ctx=ctx||new AudioContext();const l=loadPiano();const w=bank.size||local?0:Promise.race([l,new Promise(r=>setTimeout(r,8000))]);return Promise.all([ctx.state!=='running'?ctx.resume():0,w])}
+function audio(wait=true){ctx=ctx||new AudioContext();const l=loadPiano();const w=!wait||bank.size||local?0:Promise.race([l,new Promise(r=>setTimeout(r,8000))]);return Promise.all([ctx.state!=='running'?ctx.resume():0,w])}
 function tone(f,t,d,v,out){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out||ctx.destination);o.start(t);o.stop(t+d)}
 const hz=p=>440*2**((p-69)/12);
 // ---- görünüm
@@ -162,7 +169,9 @@ function keys(){let w=[];for(let p=lo;p<=hi;p++)if(!black(p))w.push(p);const u=1
 function paint(){const nx=S&&S.mode==='step'&&!(tmp||D.names===false&&(S.w2||0)<2)?act().steps[S.i].n:Q&&Q.tries>1?(Q.ps?Q.ps.filter(z=>!Q.got.has(z%12)):[Q.p]):[];for(const e of $('keys').children){const p=+e.dataset.p;e.classList.toggle('on',down.has(p));e.classList.toggle('next',nx.includes(p)&&!(S.got&&S.got.has(p)))}}
 const len=x=>tmp?x.steps.reduce((m,s)=>Math.max(m,s.t+Math.max(...s.d)),0):x.steps[x.steps.length-1].t+1/(x.div||1);
 const zoom=need=>tmp&&tmp.quiz&&innerWidth<=600?.74:document.body.classList.contains('play')?clamp((innerHeight-225)/230,.7,Math.max(1,Math.min(2.4,$('rollbox').clientWidth/need))):1;
-function draw(beat){const x=act();if(tmp||D.view!=='serit'&&canStaff(x))return staff(beat);const c=$('roll'),box=$('rollbox'),L=len(x),K=zoom(L*44+48),bw=box.clientWidth/K,ppb=Math.max(34,Math.min(30*(x.div||1),90),(bw-48)/L),W=Math.max(bw,L*ppb+48),r=Math.min((devicePixelRatio||1)*K,16000/W);
+let geo=null,seen=null;function head(beat){const e=$('ph');if(beat==null||beat<=-.3||!geo){e.hidden=true;return}const x=geo.X(beat)*geo.K;e.hidden=false;e.style.transform='translateX('+x+'px)';if(geo.wide)$('rollbox').scrollLeft=x-$('rollbox').clientWidth*.35}
+function draw(beat){const x=act(),k=[x,marks,S&&S.mode==='step'?S.i:-1,D.view,$('rollbox').clientWidth,innerHeight,document.body.className,devicePixelRatio];if(beat!=null&&seen&&k.every((v,i)=>v===seen[i]))return head(beat);seen=k;paintRoll();head(beat)}
+function paintRoll(){const beat=null,x=act();if(tmp||D.view!=='serit'&&canStaff(x))return staff(beat);const c=$('roll'),box=$('rollbox'),L=len(x),K=zoom(L*44+48),bw=box.clientWidth/K,ppb=Math.max(34,Math.min(30*(x.div||1),90),(bw-48)/L),W=Math.max(bw,L*ppb+48),r=Math.min((devicePixelRatio||1)*K,16000/W);
  if(c.width!==Math.round(W*r)||c.height!==Math.round(230*r)){c.width=Math.round(W*r);c.height=Math.round(230*r);c.style.width=W*K+'px';c.style.height=230*K+'px'}
  const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,230);
  const a=x.steps.flatMap(s=>s.n),mn=Math.min(...a)-2,mx=Math.max(...a)+2,u=190/(mx-mn+1),h=clamp(u,14,20),Y=p=>28+(mx-p)*u+(u-h)/2,X=b=>24+b*ppb;
@@ -172,7 +181,7 @@ function draw(beat){const x=act();if(tmp||D.view!=='serit'&&canStaff(x))return s
   g.beginPath();g.roundRect(X(s.t),Y(p),w,h,3);g.fill();
   if(w>22){g.fillStyle='#1a1415';g.font='bold '+Math.min(13,h-1)+'px sans-serif';g.fillText((q==='late'?'geç ':q==='early'?'erken ':'')+(s.f&&w<44&&(!q||q==='ok')?s.f[j]:nn(p)+(s.f?' '+s.f[j]:'')),X(s.t)+5,Y(p)+h*.78,w-7);g.font='13px sans-serif'}})});
  if(marks)for(const e of marks.extra){g.strokeStyle='#ff5f75';g.lineWidth=3;const y=clamp(Y(e.p),24,216),q=X(e.b);g.beginPath();g.moveTo(q-6,y);g.lineTo(q+6,y+12);g.moveTo(q+6,y);g.lineTo(q-6,y+12);g.stroke()}
- if(beat!=null&&beat>-.3){g.fillStyle='#ff5f75';g.fillRect(X(beat),18,2,212);if(W>bw+1)box.scrollLeft=X(beat)*K-box.clientWidth*.35}}
+ geo={X,K,wide:W>bw+1}}
 const VAL=[4,3,2,1.75,1.5,1,.75,.5,.25],SP=[[0,0],[0,1],[1,0],[1,1],[2,0],[3,0],[3,1],[4,0],[4,1],[5,0],[5,1],[6,0]],SF7=[[0,0],[1,-1],[1,0],[2,-1],[2,0],[3,0],[4,-1],[4,0],[5,-1],[5,0],[6,-1],[6,0]],NAT=[0,2,4,5,7,9,11];
 const canStaff=x=>x.steps.every(z=>Math.abs(z.t*(x.u||1)*4-Math.round(z.t*(x.u||1)*4))<.02);
 let lay={};function layout(x){if(lay.x===x)return lay.v;const u=x.u||1,ks=x.ks||0,bar=x.meter*u,end=x.L?x.L*u:(Math.floor(x.steps[x.steps.length-1].t/x.meter+1e-6)+1)*bar,sig=[0,0,0,0,0,0,0];(ks>0?[3,0,4,1,5,2,6]:[6,2,5,1,4,0,3]).slice(0,Math.abs(ks)).forEach(k=>sig[k]=ks>0?1:-1);
@@ -207,7 +216,7 @@ function staff(beat){const c=$('roll'),x=act(),box=$('rollbox'),q0=layout(x),{ha
     if(c.d<4){const sx=xx+(up?5.8:-5.8),lo=up?Y(c.n[0]):Y(c.n[c.n.length-1]),en=bm?lvl:up?ends[G.indexOf(c)]:ends[G.indexOf(c)];g.strokeStyle=colr(c,c.n[0]);g.lineWidth=1.8;g.beginPath();g.moveTo(sx,lo);g.lineTo(sx,en);g.stroke();if(!bm&&c.d<1)for(let z=0;z<(c.d<.5?2:1);z++){const e2=en+(up?z*7:-z*7),w=up?1:-1;g.beginPath();g.moveTo(sx,e2);g.quadraticCurveTo(sx+3,e2+w*9,sx+9,e2+w*14);g.stroke()}}}
    if(bm){const dx=up?5.8:-5.8,w=up?1:-1;g.fillStyle=ink;g.fillRect(X(G[0].t)+dx-.9,lvl-(up?0:4),X(G[G.length-1].t)-X(G[0].t)+1.8,4);G.forEach((c,i)=>{if(c.d>=.5)return;const a1=X(c.t)+dx,nx=G[i+1],pv=G[i-1];if(nx&&nx.d<.5)g.fillRect(a1,lvl+w*7-(up?0:4),X(nx.t)-X(c.t),4);else if(!pv||pv.d>=.5)g.fillRect(a1-(nx?0:9),lvl+w*7-(up?0:4),9,4)})}}}
  if(marks)for(const e of marks.extra){const h=two?(e.p<60?'l':'r'):hs[0],dg=Math.floor(e.p/12)*7+SP[e.p%12][0],y=clamp(base[h]-(dg-low[h])*5,10,220),q=X(clamp(e.b*u,-.3,end));g.strokeStyle='#d01c3c';g.lineWidth=2.5;g.beginPath();g.moveTo(q-5,y-5);g.lineTo(q+5,y+5);g.moveTo(q+5,y-5);g.lineTo(q-5,y+5);g.stroke()}
- if(beat!=null&&beat>-.3){g.fillStyle='#b3122d';g.fillRect(X(beat*u),14,2,206);if(W>bw+1)box.scrollLeft=X(beat*u)*K-box.clientWidth*.35}else if(stp&&W>bw+1)box.scrollLeft=X(x.steps[Math.min(S.i,x.steps.length-1)].t*u)*K-box.clientWidth*.4}
+ geo={X:q=>X(q*u),K,wide:W>bw+1};if(stp&&W>bw+1)box.scrollLeft=X(x.steps[Math.min(S.i,x.steps.length-1)].t*u)*K-box.clientWidth*.4}
 function sight(){halt();mine=null;showMine();L=null;showTouch(null);const lev=+$('slev').value,h=$('shand').value,ks=+$('skey').value,[tr,tl]={0:[60,48],1:[67,43],'-1':[65,41],2:[62,50],'-2':[58,46]}[ks],dg={0:0,1:4,'-1':3,2:1,'-2':6}[ks],C=[0,2,4,5,7,9,11],pit=(k,b)=>b+12*Math.floor(k/7)+C[k%7],m=new Map(),R=a=>a[Math.floor(Math.random()*a.length)];
  const add=(t,k,b,hh,d)=>{const s=m.get(t)||{t,n:[],h:[],d:[],s:[]};s.n.push(pit(k,b));s.s.push(Math.floor(b/12)*7+dg+k);s.h.push(hh);s.d.push(d);m.set(t,s)};
  const line=(hh,b,mx,rh,jump)=>{let k=R([0,2,4]);for(let bar=0;bar<4;bar++){let t=bar*4;const pat=bar===3?R(rh.filter(a=>a[a.length-1]>=2)):R(rh);pat.forEach((d,i)=>{if(bar===3&&i===pat.length-1)k=0;add(t,k,b,hh,d);t+=d;const o=(lev===1?[-1,1,1,-1,0]:jump).map(z=>k+z).filter(z=>z>=0&&z<=mx);k=R(o)})}};
@@ -295,8 +304,8 @@ $('lib').innerHTML=LIB.map((x,i)=>`<div class="item"><div><b>${x[0]}</b><div cla
 function select(id){halt();mine=null;showMine();Q=null;tmp=null;L=null;D.sel=id;F={hand:'b',a:0,b:bars(cur())-1};marks=null;showTouch(null);$('weak').hidden=true;$('rollbox').scrollLeft=0;store();range();keys();render();draw();say('Hazır olunca başlat.','Önce “Adım adım” ile notaları öğren, sonra metronoma geç.'+(cur().steps[0].f?' Küçük sayılar parmak numarası.':''))}
 // ---- çalıştırma
 function busy(b){if(b&&innerWidth<=900){const y=$('rollbox').getBoundingClientRect().top;if(y<0||y>innerHeight*.25)scrollTo(0,Math.max(0,scrollY+y-10))}for(const i of['run','step','hear'])$(i).disabled=b;$('stop').disabled=!b;$('mine').disabled=b;$('lgo').disabled=b;$('rec').textContent=S&&S.mode==='rec'?'Kaydı bitir':'Kaydı başlat'}
-function halt(){clearTimeout(again);if(S){clearInterval(S.iv);cancelAnimationFrame(S.raf);if(S.out)S.out.disconnect();if(S.out2)S.out2.disconnect();S=null}busy(false);paint()}
-async function begin(mode,bpm,meter){halt();showTouch(null);await audio();halt();marks=null;const beat=60/bpm,out=ctx.createGain();out.connect(ctx.destination);
+function halt(){clearTimeout(again);if(S){clearInterval(S.iv);cancelAnimationFrame(S.raf);for(const o of[S.out,S.out2])if(o){hush(o);o.disconnect()}S=null}busy(false);paint()}
+async function begin(mode,bpm,meter){halt();showTouch(null);await audio(false);halt();marks=null;const beat=60/bpm,out=ctx.createGain();out.connect(ctx.destination);
  const t0=ctx.currentTime+.2,start=t0+meter*beat,x=act();$('weak').hidden=true;
  S={mode,bpm,beat,meter,out,played:[],k:0,start,at:performance.now()+(start-ctx.currentTime+(ctx.outputLatency||0))*1000};const me=S;
  if(mode==='run'&&!tmp&&D.other&&F.hand!=='b'){const o2=S.out2=ctx.createGain(),c0=cur();o2.connect(master());const off=F.a*c0.meter;c0.steps.forEach(z=>{if(z.t<off-1e-6||z.t>=(F.b+1)*c0.meter-1e-6)return;z.n.forEach((p,j)=>{if(hd(c0,z,j)!==F.hand)piano(p,start+(z.t-off)*beat,(z.d?z.d[j]:1/(c0.div||1))*beat,.13,o2)})})}
@@ -364,6 +373,7 @@ function checks(){const has=!!navigator.requestMIDIAccess,vs=dg.vs,mn=Math.min(.
  ['Tuşu bırakma geliyor',dg.off>0,dg.off?dg.off+' kez':'tuşa basıp bırak'],
  ['Vuruş gücü değişiyor',vs.length>5&&mx-mn>15,vs.length<6?'hafif ve güçlü bas ('+vs.length+'/6)':mn+' ile '+mx+' arası'+(mx-mn>15?'':', piyanonun dokunuş (touch) ayarına bak')],
  ['Zamanlama',dg.on>0&&lag!=null&&lag<30,!dg.on?'nota bekleniyor':lag==null?'tarayıcı saat bilgisi vermiyor, yaklaşık ölçülür':'gecikme yaklaşık '+Math.round(lag)+' ms'],
+ ['Piyanodan çalma (isteğe bağlı)',outs().length>0,outs().length?'kullanılabilir':'bu bağlantıda yok'],
  ['Pedal (varsa)',dg.ped>0,dg.ped?'geliyor':'pedala bas; zorunlu değil'],
  ['Piyano sesi',bank.size===SF.length&&!!ctx&&ctx.state==='running',bank.size+'/'+SF.length+' kayıt, '+(ctx?ctx.state==='running'?'ses açık':'ses kapalı, ekrana dokun':'ekrana dokun')]]}
 function dshow(){const a=checks();$('dlist').innerHTML='<ul>'+a.map(([k,ok,v])=>`<li class="${ok?'ok':''}"><i></i><div><b>${k}</b><div class="soft">${esc(v)}</div></div></li>`).join('')+'</ul>'}
@@ -371,9 +381,9 @@ function dreport(){return'Piyano testi, sürüm '+VER+'\n'+checks().map(([k,ok,v
 $('dtest').onclick=()=>{if(dtm){clearInterval(dtm);dtm=0;$('dtest').textContent='Bağlantı testini başlat';$('dlist').hidden=$('dcopy').hidden=$('dtext').hidden=true;return}audio();halt();Object.assign(dg,{on:0,off:0,vs:[],lag:[],ped:0});if(!access)connect();$('dlist').hidden=$('dcopy').hidden=false;$('dtest').textContent='Testi kapat';dshow();dtm=setInterval(dshow,400)};
 $('dcopy').onclick=async()=>{const t=dreport();$('dtext').hidden=false;$('dtext').value=t;try{await navigator.clipboard.writeText(t);$('dcopy').textContent='Kopyalandı'}catch{$('dtext').focus();$('dtext').select();$('dcopy').textContent='Aşağıdaki metni kopyala'}setTimeout(()=>$('dcopy').textContent='Raporu kopyala',2500)};
 let rs=0;function midi(e){const d=e.data||[],t=stamp(e);dg.raw=[...d].slice(0,6).join(' ');let i=0;while(i<d.length){let c=d[i];if(c>=0xf8){i++;continue}if(c>=0xf0){while(++i<d.length&&d[i]<128);continue}if(c>=0x80){rs=c;i++}else if(!rs){i++;continue}
- const k=rs&0xf0,n=k===0xc0||k===0xd0?1:2,p=d[i],v=d[i+1];i+=n;if(i>d.length)break;if(k===0x90&&v){dg.on++;dg.vs.push(v);if(dg.vs.length>200)dg.vs.shift();if(t===e.timeStamp)dg.lag.push(Math.max(0,performance.now()-t));$('midi').textContent=name+', son nota '+nm(p)+', güç '+v;if(dtm){down.add(p);paint()}else if(!remote(p))note(p,v,t)}else if(k===0x80||k===0x90){dg.off++;off(p,t)}else if(k===0xb0&&p===64){if(v>63)dg.ped++}else if(k===0xb0&&(p===120||p===123)){down.clear();paint()}}}
+ const k=rs&0xf0,n=k===0xc0||k===0xd0?1:2,p=d[i],v=d[i+1];i+=n;if(i>d.length)break;if(k===0x90&&v){if(sent.has(p)&&Math.abs(t-sent.get(p))<60&&D.mout){sent.delete(p);continue}dg.on++;dg.vs.push(v);if(dg.vs.length>200)dg.vs.shift();if(t===e.timeStamp)dg.lag.push(Math.max(0,performance.now()-t));$('midi').textContent=name+', son nota '+nm(p)+', güç '+v;if(dtm){down.add(p);paint()}else if(!remote(p))note(p,v,t)}else if(k===0x80||k===0x90){dg.off++;off(p,t)}else if(k===0xb0&&p===64){if(v>63)dg.ped++}else if(k===0xb0&&(p===120||p===123)){down.clear();paint()}}}
 function inputs(){const a=[];access.inputs.forEach(i=>{if(i.state!=='disconnected'&&!/midi through/i.test(i.name||''))a.push(i)});for(const i of a)i.onmidimessage=midi;const had=name;
- name=a.length?'Bağlı: '+a.map(i=>i.name||'piyano').join(', '):'';$('midi').textContent=name||(had?'Bağlantı koptu. Kabloyu kontrol et, takınca kendiliğinden bağlanır.':'Piyano bulunamadı. Kabloyu tak ve piyanoyu aç.');today();
+ name=a.length?'Bağlı: '+a.map(i=>i.name||'piyano').join(', '):'';$('lmout').hidden=!outs().length;$('midi').textContent=name||(had?'Bağlantı koptu. Kabloyu kontrol et, takınca kendiliğinden bağlanır.':'Piyano bulunamadı. Kabloyu tak ve piyanoyu aç.');today();
  if(!a.length){down.clear();if(had&&S&&(S.mode==='run'||S.mode==='rec')){halt();draw();say('Bağlantı koptu, çalış sayılmadı.')}paint()}}
 async function awake(){try{if(navigator.wakeLock&&document.visibilityState==='visible')lock=await navigator.wakeLock.request('screen')}catch{}}
 async function connect(auto){if(!navigator.requestMIDIAccess){const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;if(!auto)$('midi').textContent=ios?'Bu tarayıcı piyanoyu göremez. Aşağıdaki bağlantı notuna bak.':'Bu tarayıcı MIDI desteklemiyor. Chrome veya Edge kullan.';if(!auto)$('remhelp').open=true;return}
@@ -381,7 +391,7 @@ async function connect(auto){if(!navigator.requestMIDIAccess){const ios=/iP(hone
 $('connect').onclick=()=>{audio();connect()};addEventListener('pointerdown',()=>{audio()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(access){awake();inputs()}}else{store();if(S&&(S.mode==='run'||S.mode==='rec')){halt();draw();say('Ekran kapandığı için durdu.')}}});
 if(D.remote===undefined)D.remote=true;if(D.ring===undefined)D.ring=true;if(D.other===undefined)D.other=true;if(D.names===undefined)D.names=true;
-for(const k of['other','names']){$(k).checked=D[k];$(k).onchange=()=>{D[k]=$(k).checked;store();paint()}}
+for(const k of['other','names','mout']){$(k).checked=D[k];$(k).onchange=()=>{D[k]=$(k).checked;store();paint()}}
 
 for(const i of['qclef','qlev','clev','rlev','slev','shand','skey']){const v=(D.pick||{})[i];if(v!=null&&[...$(i).options].some(o=>o.value===v))$(i).value=v;$(i).addEventListener('change',()=>{(D.pick=D.pick||{})[i]=$(i).value;store()})}
 $('ring').checked=D.ring;$('ring').onchange=()=>{D.ring=$('ring').checked;store()};$('stype').value=['salon','yumusak','sade'].includes(D.snd)?D.snd:'salon';

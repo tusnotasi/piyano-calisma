@@ -16,6 +16,10 @@ Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki n
 
 Basılı numarası olmayan notaların parmaklarını uygulama önerir: elin açıklığını, başparmak geçişini, siyah tuşları, yer değiştirmeyi ve sonraki notaları birlikte tartıp en rahat diziyi arar. Yöntemin ayarı, yayımlanmış parmak numarası bulunan 35 eserle ve okul gam parmaklarıyla karşılaştırılarak yapıldı. Ayar sırasında görmediği eserlerde önerilerin üçte ikiye yakını basılı numarayla aynı, onda dokuzundan fazlası en çok bir parmak farklı çıktı. Parmakta tek doğru yoktur: öneriler mavi, basılı numaralar gri, elle yazılanlar siyah görünür ve hepsi değiştirilebilir.
 
+## Zor yerler
+
+“Bu yeri çöz” çalışmaları (blok el yerleri, uzun–kısa ve kısa–uzun ritimler, kümeler, sondan başa, geçiş geçiş) seçilen ölçünün notalarından ve önerilen parmaklardan o anda üretilir. İlk ve son çalış karşılaştırılır.
+
 ## Ses
 
 `piyano/` klasöründeki kayıtlar: Salamander Grand Piano, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Dosyalar [@audio-samples/piano-velocity8](https://www.npmjs.com/package/@audio-samples/piano-velocity8) paketinden alındı; kısaltıldı, ses düzeyi ayarlandı ve MP3'e çevrildi.

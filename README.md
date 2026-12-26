@@ -16,6 +16,10 @@ Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki n
 
 Basılı numarası olmayan notaların parmaklarını uygulama önerir: elin açıklığını, başparmak geçişini, siyah tuşları, yer değiştirmeyi ve sonraki notaları birlikte tartıp en rahat diziyi arar. Yöntemin ayarı, yayımlanmış parmak numarası bulunan 35 eserle ve okul gam parmaklarıyla karşılaştırılarak yapıldı. Ayar sırasında görmediği eserlerde önerilerin üçte ikiye yakını basılı numarayla aynı, onda dokuzundan fazlası en çok bir parmak farklı çıktı. Parmakta tek doğru yoktur: öneriler mavi, basılı numaralar gri, elle yazılanlar siyah görünür ve hepsi değiştirilebilir.
 
+## Eserin haritası
+
+Bölümler (A, B, A′) notadan çıkarılır: ölçüler nota, aktarım ve ezgi çizgisi bakımından karşılaştırılır, yinelenen kümelere ve çift çizgilere en uygun bölünme aranır. Biçimi bilinen 24 eserde bölüm başlarının yaklaşık %95'i doğru bulundu. Bölümün tonu yalnız belirgin olduğunda yazılır.
+
 ## Zor yerler
 
 “Bu yeri çöz” çalışmaları (blok el yerleri, uzun–kısa ve kısa–uzun ritimler, kümeler, sondan başa, geçiş geçiş) seçilen ölçünün notalarından ve önerilen parmaklardan o anda üretilir. İlk ve son çalış karşılaştırılır.

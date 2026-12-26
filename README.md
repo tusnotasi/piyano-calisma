@@ -6,7 +6,11 @@ Kabloyla bağlantı için Web MIDI destekleyen bir tarayıcı gerekir; öbürler
 
 ## Dersler
 
-Sıfırdan başlayan 46 kısa ders: klavye, nota okuma, ritim, gamlar ve tonlar, akorlar, anlatım, eser çözme. Metinler, örnekler ve sorular bu uygulama için yazıldı. Derslerde gösterilen kısa alıntılar uygulamadaki tam eserlerden gelir.
+Sıfırdan başlayan 47 kısa ders: klavye, nota okuma, ritim, gamlar ve tonlar, akorlar, anlatım, eser çözme. Metinler, örnekler ve sorular bu uygulama için yazıldı. Derslerde gösterilen kısa alıntılar uygulamadaki tam eserlerden gelir.
+
+## Akor adları
+
+Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki notalara en iyi uyan akoru, değişim bedelini de hesaba katarak arar (Viterbi). Yöntemin ayarı, uzman çözümlemesi yayımlanmış 16 eserle karşılaştırılarak yapıldı; bu çözümlemeler ([DCML](https://github.com/DCMLab)) depoda ya da uygulamada yer almaz. Uygulamanın emin olmadığı akorlar soluk yazılır.
 
 ## Ses
 

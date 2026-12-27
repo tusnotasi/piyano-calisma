@@ -16,6 +16,8 @@ Parçalar sekmesi üç raftan oluşur: Popüler, Hepsi, Notalarım. Popüler raf
 
 MusicXML (`.musicxml`, `.xml`, `.mxl`) ve MIDI dosyaları cihazda okunur, hiçbir yere gönderilmez ve yalnız o tarayıcıda saklanır. Açılan eser öbürleri gibi çalışılır. Okuyucu, 21 gerçek dosyada bağımsız yazılmış ikinci bir okuyucuyla karşılaştırıldı. PDF ve fotoğraf okunmaz; nota tarama uygulamasıyla MusicXML’e çevrilmiş dosya açılır. Birden çok dosya seçilirse ad sırasıyla uç uca eklenir.
 
+MIDI dosyasında yalnız hangi tuşun ne zaman basıldığı yazar; eller, nota değerleri, sesler, anahtarlar, eksik ölçü ve nota adları uygulamada hesaplanır. Notadan üretilmiş 75 gerçek MIDI dosyasında okunan notaların %99’u doğru ele, %94’ü basılı notadaki değerle, %97’si aynı adla yazıldı; eksik ölçü 75 dosyanın 63’ünde doğru bulundu, açarken değiştirilebilir. Eller dosyada ayrı değilse (118 eserde denendi) notaların yaklaşık %93’ü doğru ele düştü. Metronomsuz çalınmış kayıtlar notaya çevrilmez.
+
 Taranan notada yanlış olabileceği için uygulama göze çarpan ölçüleri gösterir: tutmayan süre, boşluk, çakışan ses, uzağa sıçrayan nota, benzerinden tek notayla ayrılan ölçü. Notaya dokunup doğru tuşa basınca nota değişir; ölçü başka bir ölçüden kopyalanabilir. Uygulamadaki eserlere bilerek eklenen yaklaşık 3200 yanlışın yarıdan biraz fazlası bulundu (eksik akorda onda yedi, kaymış tek notada onda üç); düzgün notada ölçülerin yaklaşık %6’sı boşuna gösterildi. Gerçek tarama çıktısıyla denenmedi, dinleyerek kontrol gerekir.
 
 ## Değişen ölçüler

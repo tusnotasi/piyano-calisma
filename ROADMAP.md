@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 95. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 96. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 94, commit `31cb2ea` (95'ten önceki hâl).
+Son sağlam sürüm: 95, commit `f4ddd12` (96'dan önceki hâl).
 
 ## Bugünkü durum
 
@@ -14,6 +14,7 @@ Son sağlam sürüm: 94, commit `31cb2ea` (95'ten önceki hâl).
 |---|---|---|
 | Gerçek cihaz | Sınamalar sanal telefonda; ses hiç dinlenmedi, gerçek piyanoyla ölçülmedi | Kullanıcının ilk gördüğü sorunlar kaçabilir ("Vur"da ilk nota gibi) |
 | Kayıtların ömrü | Cihazda iki kopya var (91). Safari sekmesinde ikisi birden silinebilir; buna karşı yalnız kullanıcının aldığı yedek ve ana ekrana ekleme korur | Uzun aradan sonra kayıp olasılığı |
+| Ekran kalabalığı | 91–95 ile Bugün ve Çal'a birçok kart eklendi; 96'da Bugün'ün tepesine tek iş kartı kondu. Çal sayfasındaki düğme yığını hâlâ uzun | Yeni kullanıcı ne yapacağını seçemeyebilir |
 | Kod yapısı | Tek dosya, 460 işlev, 134 medya kuralı, 228 `!important` | Büyük değişiklik giderek pahalılaşıyor |
 | Sınama açığı | Dosya açma, mikrofon benzetimi ve Safari çekirdeği depodaki sınamalarda yok | Bu alanlarda gerileme geç görülür |
 
@@ -21,8 +22,9 @@ Son sağlam sürüm: 94, commit `31cb2ea` (95'ten önceki hâl).
 
 Sıra, faydanın emeğe oranına göredir.
 
-1. **Yeni orta düzey eserler.** Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
-2. **Doğaçlama ve eşlik.** Öğrenilen akorlarla küçük ezgi kurma; uygulama eşlik eder.
+1. **Çal sayfasını sadeleştirme.** Başla, el ve ölçü dışındakiler tek "Araçlar" altında; yalnız gerekince görünen düğmeler.
+2. **Yeni orta düzey eserler.** Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
+3. **Doğaçlama ve eşlik.** Öğrenilen akorlarla küçük ezgi kurma; uygulama eşlik eder.
 
 ## Teknik işler
 
@@ -43,7 +45,7 @@ Sıra, faydanın emeğe oranına göredir.
 
 Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıklar:
 
-- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94), nota okuma: süre ve karışan notalar, "Bana göre" alıştırma, İlerleme'de porte kartları (95). Ritim kalıpları için kişisel alıştırma henüz yok.
+- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94), nota okuma: süre ve karışan notalar, "Bana göre" alıştırma, İlerleme'de porte kartları (95). Ritim kalıpları için kişisel alıştırma henüz yok. Bugün'de tek "Şimdi ne çalalım?" kartı, telefonda katlı plan ve küçük bant (96).
 - **Çalma:** Seni beklerim (75), cümle molası (76), beklerken dinle ve öbür el eşliği (77), süzülen çizgi (83), ilk notayla başlama (87, 89), keyifle çal, serbest çal, pedal çalış, ezgi yaz, akorlardan eşlik.
 - **Ekran:** nota sayfası, parmak boyu klavye (80), yan telefon düzeni (85, 86), logo ve ana sayfa (78), seçim menüsünün engellenmesi (79).
 - **Ses:** gerçek piyano kayıtları, kendi pedalı ve ezgi dengesi (82).

@@ -82,6 +82,10 @@ Bölümler (A, B, A′) notadan çıkarılır: ölçüler nota, aktarım ve ezgi
 
 “Bu yeri çöz” çalışmaları (blok el yerleri, uzun–kısa ve kısa–uzun ritimler, kümeler, sondan başa, geçiş geçiş) seçilen ölçünün notalarından ve önerilen parmaklardan o anda üretilir. İlk ve son çalış karşılaştırılır.
 
+## Geliştirme
+
+Çalışma kuralları `CLAUDE.md`, plan `ROADMAP.md` içindedir. Sınamalar: `python3 sinama/denetle.py`, `node sinama/kos.js ozellik`, `node sinama/kos.js temel`, bütün eserler için `node sinama/kos.js tarama`. Playwright ve Chromium gerekir.
+
 ## Ses
 
 `piyano/` klasöründeki kayıtlar: Salamander Grand Piano, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Dosyalar [@audio-samples/piano-velocity8](https://www.npmjs.com/package/@audio-samples/piano-velocity8) paketinden alındı; kısaltıldı, ses düzeyi ayarlandı ve MP3'e çevrildi.

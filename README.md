@@ -16,6 +16,10 @@ Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki n
 
 Basılı numarası olmayan notaların parmaklarını uygulama önerir: elin açıklığını, başparmak geçişini, siyah tuşları, yer değiştirmeyi ve sonraki notaları birlikte tartıp en rahat diziyi arar. Yöntemin ayarı, yayımlanmış parmak numarası bulunan 35 eserle ve okul gam parmaklarıyla karşılaştırılarak yapıldı. Ayar sırasında görmediği eserlerde önerilerin üçte ikiye yakını basılı numarayla aynı, onda dokuzundan fazlası en çok bir parmak farklı çıktı. Parmakta tek doğru yoktur: öneriler mavi, basılı numaralar gri, elle yazılanlar siyah görünür ve hepsi değiştirilebilir.
 
+## Serbest çal
+
+Metronomsuz çalışta uygulama çalanı izler: her notada olası bütün yerler yeniden tartılır (sıradaki nota, atlanan ya da yanlış nota, geri dönüp yeniden başlama; Viterbi). Bitince en olası yol üzerinden yanlış notalar, duraksamalar, geri dönüşler ve ölçü ölçü hız çıkarılır. Yanlış nota basan, duraksayan ve geri dönen sanal çalışlarla 140 eserde denendi: kusurların yaklaşık %99'u bulundu, doğru notaların binde birinden azı yanlış sanıldı. Mikrofon için piyano kayıtlarından üretilen yankılı ses kullanıldı: 51 eserde duyulan notaların yaklaşık %99'unda yer doğruydu. Gerçek piyanistle denenmedi. Aynı ezginin iki yerde geçtiği eserlerde ortadan başlanırsa ilk farklı notaya kadar öbür yeri gösterebilir.
+
 ## Eserine hazırlan
 
 Piyano yokken, eserin sıradaki yerinden kartlar üretilir: dinle, notaları bul, ritmini iki pedde vur (doğru notaları uygulama çalar), çalan ölçüyü notadan seç, akoru tanı, değişik notayı duy, sonraki ölçüyü bul. Vuruşlar notalarla sıra bozulmadan eşlenir; sabit gecikme (hoparlör, kulaklık) ortanca farkla düşülür.

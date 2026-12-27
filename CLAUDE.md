@@ -56,6 +56,8 @@ Bilinmesi gerekenler:
 - Çalma kipleri: `kipOf()` b (bekler, varsayılan), s (izler), m (metronom).
 - Ekran klavyesi `#elk` (elkKur, elkYer, elkCiz), küçük klavye `#keys`, ders klavyesi `#dk`.
 - Öğrenme izi `x.og`: el ve ölçü başına 0–3. İpucu gecikmesi, İlerleme ve "Sıradaki" buradan beslenir.
+- Tekrar belleği `x.mg`: ölçü başına [son gün, aralık basamağı, geçen sefer unutuldu mu]. Program ve "Unutmadan" turu ortak kullanır.
+- Bütün parçaları gezen hesap ana akışı tutmaz; dilimlere bölünür (`tkBul`), yavaşlatılmış işlemciyle ölçülür.
 - Aynı adla ikinci bir `function` öncekini sessizce ezer; `sinama/denetle.py` yakalar.
 - Safari yalnız `-webkit-` ön ekli `user-select` tanır. Dokunma olayını engellemek sesi ve `click`i bozabilir.
 - Yan çevrilmiş telefon `max-height:520px`, telefon `max-width:600px` kurallarıyla ayrılır.

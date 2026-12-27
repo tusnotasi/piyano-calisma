@@ -2,6 +2,8 @@
 
 Son güncelleme: sürüm 90. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
+Son sağlam sürüm: 90, commit `25d7a40`.
+
 ## Bugünkü durum
 
 **Güçlü yanlar:** 189 eser, 48 ders, basılı nota düzeyinde çizim, bekleyen ve ritmi gösteren çizgi, ölçü ölçü öğrenme izi, günlük program, piyanosuz çalışma kartları, parmak boyu ekran klavyesi, kendi notanı açma, çevrimdışı kullanım. Veri cihazdan çıkmaz.

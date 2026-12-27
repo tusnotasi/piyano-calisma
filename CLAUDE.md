@@ -62,7 +62,7 @@ Bilinmesi gerekenler:
 
 ## Çalışma akışı
 
-1. `ROADMAP.md`'yi ve gerekiyorsa son commit'leri oku. Büyük değişiklikten önce geri dönüş noktası: `git tag surum-N && git push origin surum-N`.
+1. `ROADMAP.md`'yi ve gerekiyorsa son commit'leri oku. Geri dönüş noktası her sürümün `main`'deki commit'idir; büyük değişikliğe temiz ve gönderilmiş bir `main` ile başla, son sağlam commit'i `ROADMAP.md`'ye yaz (etiket göndermeye izin verilmeyebilir).
 2. Değişikliği yap. Uzun satırlarda tam metin eşleştirip sayısını denetleyen küçük bir Python betiği güvenlidir.
 3. Yeni davranış için `sinama/ozellik/` altına sınama yaz, 390 px telefon, yan telefon ve tablet görüntüsüne bak.
 4. Sına (sınamalar `CIKTI` klasörüne yazar, varsayılan sistem geçici klasörü):

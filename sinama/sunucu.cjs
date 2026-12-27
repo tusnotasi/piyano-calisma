@@ -1,0 +1,3 @@
+// Sesleri ve servis çalışanını da denemek için küçük yerel sunucu
+const http=require('http'),fs=require('fs'),path=require('path'),T={'.html':'text/html','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.mp3':'audio/mpeg','.woff2':'font/woff2'};
+exports.sun=k=>new Promise(r=>{const s=http.createServer((q,y)=>{const f=path.join(k,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{y.writeHead(e?404:200,{'content-type':T[path.extname(f)]||'application/octet-stream'});y.end(d)})}).listen(0,'127.0.0.1',()=>r({adres:'http://127.0.0.1:'+s.address().port+'/',kapat:()=>{s.closeAllConnections&&s.closeAllConnections();s.close()}}))});

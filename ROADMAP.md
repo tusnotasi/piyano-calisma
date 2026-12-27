@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 94. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 95. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 93, commit `782d2b6` (94'ten önceki hâl).
+Son sağlam sürüm: 94, commit `31cb2ea` (95'ten önceki hâl).
 
 ## Bugünkü durum
 
@@ -21,9 +21,8 @@ Son sağlam sürüm: 93, commit `782d2b6` (94'ten önceki hâl).
 
 Sıra, faydanın emeğe oranına göredir.
 
-1. **Notayı tanıma hızı.** Okuma hatalarından kişisel alıştırma: karıştırılan notalar, o günkü eserin aralıkları ve ritim kalıpları.
-2. **Yeni orta düzey eserler.** Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
-3. **Doğaçlama ve eşlik.** Öğrenilen akorlarla küçük ezgi kurma; uygulama eşlik eder.
+1. **Yeni orta düzey eserler.** Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
+2. **Doğaçlama ve eşlik.** Öğrenilen akorlarla küçük ezgi kurma; uygulama eşlik eder.
 
 ## Teknik işler
 
@@ -44,7 +43,7 @@ Sıra, faydanın emeğe oranına göredir.
 
 Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıklar:
 
-- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94).
+- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94), nota okuma: süre ve karışan notalar, "Bana göre" alıştırma, İlerleme'de porte kartları (95). Ritim kalıpları için kişisel alıştırma henüz yok.
 - **Çalma:** Seni beklerim (75), cümle molası (76), beklerken dinle ve öbür el eşliği (77), süzülen çizgi (83), ilk notayla başlama (87, 89), keyifle çal, serbest çal, pedal çalış, ezgi yaz, akorlardan eşlik.
 - **Ekran:** nota sayfası, parmak boyu klavye (80), yan telefon düzeni (85, 86), logo ve ana sayfa (78), seçim menüsünün engellenmesi (79).
 - **Ses:** gerçek piyano kayıtları, kendi pedalı ve ezgi dengesi (82).

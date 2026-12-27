@@ -28,6 +28,10 @@ Eser içinde ölçü değişebilir (4/4, 2/4, 3/4 gibi), kadanslar daha uzun öl
 
 Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki notalara en iyi uyan akoru, değişim bedelini de hesaba katarak arar (Viterbi). Yöntemin ayarı, uzman çözümlemesi yayımlanmış 16 eserle karşılaştırılarak yapıldı; bu çözümlemeler ([DCML](https://github.com/DCMLab)) depoda ya da uygulamada yer almaz. Uygulamanın emin olmadığı akorlar soluk yazılır.
 
+## Logo
+
+İşaret hem P harfi hem de içi boş bir ikilik notadır: sap, nota başının en sol noktasından teğet iner. İçindeki kırmızı, sıradaki notanın yanışıdır. `simge.svg` ana kaynaktır; `simge-180.png` iPhone ve iPad, `simge-maske.png` Android ana ekranı, `paylas.png` bağlantı önizlemesi içindir.
+
 ## Çalma kipleri
 
 - **Seni beklerim** (varsayılan): çizgi sıradaki notada durur, doğru nota çalınınca ilerler. Takılınca notanın yeri tarif edilir ve sesi çalınır. Sonunda en çok aranan ölçü söylenir; yarıda bırakılan yer hatırlanır.

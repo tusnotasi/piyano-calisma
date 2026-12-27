@@ -41,7 +41,7 @@ Bu projede bunun anlamı:
 - **Gizlilik:** Depo herkese açıktır. Kullanıcının adı, e-postası, kişisel bilgisi, geçici yollar ve anahtarlar koda, commit'e, belgeye, bağlantıya girmez. Kullanıcı verisi yalnız cihazda kalır; uygulama hiçbir yere veri göndermez.
 - **Telif:** Yalnız kamu malı ya da açık lisanslı nota eklenir, kaynağı ve lisansı README'ye yazılır. Telifli eser (River Flows in You, Interstellar gibi) uygulamaya girmez; kullanıcı kendi dosyasını açabilir. Yeni nota, olabiliyorsa ikinci bir kaynakla nota nota karşılaştırılır.
 - **Bağımlılık yok:** Kitaplık, derleme adımı, dış sunucu, ücretli hizmet eklenmez.
-- **Kayıtlar:** `localStorage` anahtarları `piyano-calisma-1` (ve `-yedek`, `-gun`, `-bozuk`), notalar `piyano-calisma-1-nota`. Alan adı değiştirilmez, anlamı değişen alana yeni ad verilir, eski kayıt açılabilmelidir. Yeni alan eklenince cihaz taşıma (`mvPack` ve karşılığı) da güncellenir.
+- **Kayıtlar:** `localStorage` anahtarları `piyano-calisma-1` (ve `-yedek`, `-gun`, `-bozuk`), notalar `piyano-calisma-1-nota`. Alan adı değiştirilmez, anlamı değişen alana yeni ad verilir, eski kayıt açılabilmelidir. İkinci kopya IndexedDB'dedir (`piyano-kasa`). Yeni alan eklenince cihaz taşıma (`mvPack` ve karşılığı) ile yedek birleştirme (`ksKat`) da güncellenir.
 - **Kapanış mesajı:** Kısa, dürüst, Türkçe. Ne yenilendi, nasıl kullanılır, nasıl sınandı, ne sınanmadı (gerçek telefon ve piyano burada yoktur, ses duyulmaz), bir öneri, sıradaki fırsatlar, bağlantı ve "şerit çıkınca **Yenile**".
 
 ## Mimari

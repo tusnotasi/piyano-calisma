@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 90. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 91. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 90, commit `25d7a40`.
+Son sağlam sürüm: 90, commit `6e6f19e` (91'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -13,7 +13,7 @@ Son sağlam sürüm: 90, commit `25d7a40`.
 | Konu | Durum | Etkisi |
 |---|---|---|
 | Gerçek cihaz | Sınamalar sanal telefonda; ses hiç dinlenmedi, gerçek piyanoyla ölçülmedi | Kullanıcının ilk gördüğü sorunlar kaçabilir ("Vur"da ilk nota gibi) |
-| Kayıtların ömrü | Yalnız tarayıcıda. Safari, ana ekrana eklenmemiş siteyi uzun süre kullanılmayınca kayıtlarıyla silebilir | İlerleme kaybı |
+| Kayıtların ömrü | Cihazda iki kopya var (91). Safari sekmesinde ikisi birden silinebilir; buna karşı yalnız kullanıcının aldığı yedek ve ana ekrana ekleme korur | Uzun aradan sonra kayıp olasılığı |
 | Hız geçişi | "Notaları biliyor"dan "hızında çalıyor"a giden otomatik yol yok | Parça öğreniliyor ama bitmiyor |
 | Kendini duyma | "Seni beklerim"de çaldığını sonradan dinleyemiyor | Kulakla düzeltme eksik |
 | Kod yapısı | Tek dosya, 460 işlev, 134 medya kuralı, 228 `!important` | Büyük değişiklik giderek pahalılaşıyor |
@@ -23,14 +23,12 @@ Son sağlam sürüm: 90, commit `25d7a40`.
 
 Sıra, faydanın emeğe oranına göredir.
 
-1. **Kayıtları güvene alma.** Ana ekrana eklenmemişse nedenini anlatan nazik uyarı, belirli aralıkla tek dokunuşta yedek, uzun aradan sonra açılışta kaybı fark edip yedekten dönme yolu.
-2. **Hız yolu.** Ölçüler "rahatça" okunur olunca hedef hıza kendiliğinden giden merdiven: küçük adımlar, takılınca geri inme, yalnız zorlanan ölçüyü ayrı hızlandırma, sonunda bütün parçayı hedefte çalma.
-3. **Kendini dinle.** Her çalışı (ekran, kablo) nota olarak sakla; "sen" ve "örnek" art arda ya da üst üste dinlenebilsin, farkın olduğu ölçü gösterilsin. İlk ve son çalış karşılaştırması parça bitince armağan olsun.
-4. **Sorun bildir.** Uygulamadan tek dokunuşla kopyalanan kısa durum özeti (sürüm, ekran, kip, eser, son mesajlar; kişisel bilgi yok). Kullanıcının ekran görüntüsünü tamamlar.
-5. **Tekrar takvimi.** Öğrenilen bölümler unutulmadan önce kendiliğinden günün kartlarına girsin; piyanosuz günde telefonda iki dakikalık yoklama.
-6. **Notayı tanıma hızı.** Okuma hatalarından kişisel alıştırma: karıştırılan notalar, o günkü eserin aralıkları ve ritim kalıpları.
-7. **Yeni orta düzey eserler.** Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
-8. **Doğaçlama ve eşlik.** Öğrenilen akorlarla küçük ezgi kurma; uygulama eşlik eder.
+1. **Hız yolu.** Ölçüler "rahatça" okunur olunca hedef hıza kendiliğinden giden merdiven: küçük adımlar, takılınca geri inme, yalnız zorlanan ölçüyü ayrı hızlandırma, sonunda bütün parçayı hedefte çalma.
+2. **Kendini dinle.** Her çalışı (ekran, kablo) nota olarak sakla; "sen" ve "örnek" art arda ya da üst üste dinlenebilsin, farkın olduğu ölçü gösterilsin. İlk ve son çalış karşılaştırması parça bitince armağan olsun.
+3. **Tekrar takvimi.** Öğrenilen bölümler unutulmadan önce kendiliğinden günün kartlarına girsin; piyanosuz günde telefonda iki dakikalık yoklama.
+4. **Notayı tanıma hızı.** Okuma hatalarından kişisel alıştırma: karıştırılan notalar, o günkü eserin aralıkları ve ritim kalıpları.
+5. **Yeni orta düzey eserler.** Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
+6. **Doğaçlama ve eşlik.** Öğrenilen akorlarla küçük ezgi kurma; uygulama eşlik eder.
 
 ## Teknik işler
 
@@ -55,4 +53,5 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - **Ekran:** nota sayfası, parmak boyu klavye (80), yan telefon düzeni (85, 86), logo ve ana sayfa (78), seçim menüsünün engellenmesi (79).
 - **Ses:** gerçek piyano kayıtları, kendi pedalı ve ezgi dengesi (82).
 - **Doğruluk:** nota ve akor adları bütün eserlerde denetlendi (90), 1746 hazırlık kartı tarandı (90).
+- **Güvenilirlik:** ikinci kopya (kasa), kendiliğinden kurtarma, birleştirerek yükleme ve geri alma, yedek hatırlatma, sorun özeti (91).
 - **Altyapı:** sınamalar, sürüm aracı ve bu belgeler depoya alındı (90 sonrası).

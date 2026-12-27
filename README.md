@@ -88,7 +88,7 @@ Bölümler (A, B, A′) notadan çıkarılır: ölçüler nota, aktarım ve ezgi
 
 ## Doğaçlama
 
-Bugün → Serbest alıştırma → Doğaçlama. Uygulama bir akor döngüsü (ya da çalıştığın parçanın ilk akorlarını) döner, sen üstüne ezgi kurarsın. Akorun notaları tuşlarda yeşil gösterilir; bitince güçlü vuruşlarda kaç notanın akorun kendi notası olduğu söylenir ve kayıt geri dinlenebilir.
+Bugün → Serbest alıştırma → Doğaçlama. Uygulama bir akor döngüsü (ya da çalıştığın parçanın ilk akorlarını) döner, sen üstüne ezgi kurarsın. **Yankı**: uygulama kısa bir ezgi çalar, aynısı tekrarlanır; iki doğruda ışıklar söner ve cümle uzar. **Soru-cevap**: uygulama sorar, kullanıcı kendi cevabını kurar. Akorun notaları tuşlarda yeşil gösterilir; bitince güçlü vuruşlarda kaç notanın akorun kendi notası olduğu söylenir ve kayıt geri dinlenebilir.
 
 ## Ses
 

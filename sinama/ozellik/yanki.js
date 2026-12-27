@@ -1,0 +1,16 @@
+// Yankı: cümleyi aynen çalınca uzar, yanlışta aynı cümle yinelenir; soru-cevapta son nota değerlendirilir
+const{chromium,devices}=require('playwright'),{sun}=require('../sunucu.cjs');(async()=>{const sv=await sun(process.env.CIKTI+'/spyB'),V=process.env.CIKTI+'/',b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let kotu=0;
+const p=await(await b.newContext(devices['iPhone 13'])).newPage(),ok=(a,v,x='')=>{if(!v)kotu++;console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};p.setDefaultTimeout(9000);p.on('pageerror',e=>{kotu++;console.log('HATA',e.message,(e.stack||'').split('\n').slice(1,3).join(' '))});await p.goto(sv.adres);await p.waitForTimeout(600);await p.evaluate(()=>__audio());const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);
+await J(()=>{document.querySelector('#nav [data-tab=alistir]').click();jmb.click()});await bek(500);await J(()=>{while(jmg.textContent!=='Yankı')jmg.click();while(jmh.textContent!=='Hızlı')jmh.click()});ok('kip Yankı',await J(()=>/aynısını çal/.test(jmx2.textContent)));
+// cevap ölçüsünü bekleyip cümleyi aynen (ya da bozarak) çalar
+const tur=(n,boz)=>J(async([n,boz])=>{const bek=t=>new Promise(r=>setTimeout(r,t));let k=0;while(__jm().k<=2*n&&k++<600)await bek(20);const J0=__jm(),spb=J0.spb,M=J0.D.M,basla=J0.t0+(2*n+1)*M*spb;while(__jm()&&window.__ctxT()<basla+.05&&k++<900)await bek(20);const C=__jm().cumle,N=C.N.slice();for(let i=0;i<N.length;i++){const q=boz&&i===0?N[i].p+2:N[i].p;__note(q,70,performance.now());__off(q);await bek(90)}while(__jm()&&window.__ctxT()<J0.t0+(2*n+2)*M*spb+.5&&k++<1800)await bek(20);return N.map(q=>q.p)},[n,boz]);
+await p.click('#jmb0');await bek(300);
+const a=await tur(0,false);
+let t=await J(()=>jmx2.textContent);ok('doğru yankı: '+t,/Aynısı/.test(t),t);ok('cümle iki notayla başlar',a.length===2,a);
+const c=await tur(1,false);t=await J(()=>jmx2.textContent);ok('ikinci doğruda ışık kapanır: '+t,/kulağınla/.test(t),t);
+const d=await tur(2,true);ok('cümle uzar ('+d.length+')',d.length===3,d);t=await J(()=>jmx2.textContent);ok('yanlışta söyler ve yineler: '+t,/Az kaldı/.test(t),t);const e=await tur(3,false);ok('aynı cümle yeniden',JSON.stringify(e)===JSON.stringify(d),[d,e]);ok('ışık yok',await J(()=>!document.querySelector('#jmk .lit')));
+await p.click('#jmb0');await bek(200);t=await J(()=>jmx2.textContent);ok('özet: '+t,/tanesini aynen/.test(t),t);ok('kayıt dinle yankıda yok',await J(()=>jmr.hidden));
+// soru-cevap
+await J(()=>{while(jmg.textContent!=='Soru-cevap')jmg.click()});await p.click('#jmb0');await bek(300);await J(async()=>{const bek=t=>new Promise(r=>setTimeout(r,t));let k=0;const J0=__jm(),basla=J0.t0+J0.D.M*J0.spb;while(window.__ctxT()<basla+.1&&k++<900)await bek(20);for(const q of[62,64,60]){__note(q,70,performance.now());__off(q);await bek(150)}while(window.__ctxT()<J0.t0+2*J0.D.M*J0.spb+.5&&k++<1800)await bek(20)});t=await J(()=>jmx2.textContent);ok('cevap akorda bitti: '+t,/tamamlanmış/.test(t),t);
+await p.click('#jmb0');await bek(150);ok('durunca susar ve kapanır',await J(()=>{jmx.click();return !document.getElementById('jam').open}));await bek(400);
+console.log('kötü',kotu);await b.close();sv.kapat()})();function spbms(h){return 60000/h}

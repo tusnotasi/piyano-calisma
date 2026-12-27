@@ -32,6 +32,10 @@ Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki n
 
 İşaret hem P harfi hem de içi boş bir ikilik notadır: sap, nota başının en sol noktasından teğet iner. İçindeki kırmızı, sıradaki notanın yanışıdır. `simge.svg` ana kaynaktır; `simge-180.png` iPhone ve iPad, `simge-maske.png` Android ana ekranı, `paylas.png` bağlantı önizlemesi içindir.
 
+## Parmak boyu klavye
+
+Telefonda ve tablette, piyano ya da mikrofon bağlı değilken çalmaya başlayınca ekran bir çalgıya dönüşür. Her elin kendi klavyesi vardır, tuşlar hiçbir eserde 40 pikselden dar değildir. Klavye müziğin gittiği yere kayar; tek klavyeye sığmayan geniş akorlarda kalan notaları izler. Ekran yan çevrilince iki klavye yan yana gelir. Piyano bağlanınca büyük nota görünümüne dönülür.
+
 ## Çalma kipleri
 
 - **Seni beklerim** (varsayılan): çizgi sıradaki notada durur, doğru nota çalınınca ilerler. Takılınca notanın yeri tarif edilir ve sesi çalınır. Sonunda en çok aranan ölçü söylenir; yarıda bırakılan yer hatırlanır.

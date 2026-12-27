@@ -86,6 +86,10 @@ Bölümler (A, B, A′) notadan çıkarılır: ölçüler nota, aktarım ve ezgi
 
 Çalışma kuralları `CLAUDE.md`, plan `ROADMAP.md` içindedir. Sınamalar: `python3 sinama/denetle.py`, `node sinama/kos.js ozellik`, `node sinama/kos.js temel`, bütün eserler için `node sinama/kos.js tarama`. Playwright ve Chromium gerekir.
 
+## Doğaçlama
+
+Bugün → Serbest alıştırma → Doğaçlama. Uygulama bir akor döngüsü (ya da çalıştığın parçanın ilk akorlarını) döner, sen üstüne ezgi kurarsın. Akorun notaları tuşlarda yeşil gösterilir; bitince güçlü vuruşlarda kaç notanın akorun kendi notası olduğu söylenir ve kayıt geri dinlenebilir.
+
 ## Ses
 
 `piyano/` klasöründeki kayıtlar: Salamander Grand Piano, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Dosyalar [@audio-samples/piano-velocity8](https://www.npmjs.com/package/@audio-samples/piano-velocity8) paketinden alındı; kısaltıldı, ses düzeyi ayarlandı ve MP3'e çevrildi.

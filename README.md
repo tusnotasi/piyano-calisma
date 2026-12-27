@@ -16,6 +16,10 @@ Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki n
 
 Basılı numarası olmayan notaların parmaklarını uygulama önerir: elin açıklığını, başparmak geçişini, siyah tuşları, yer değiştirmeyi ve sonraki notaları birlikte tartıp en rahat diziyi arar. Yöntemin ayarı, yayımlanmış parmak numarası bulunan 35 eserle ve okul gam parmaklarıyla karşılaştırılarak yapıldı. Ayar sırasında görmediği eserlerde önerilerin üçte ikiye yakını basılı numarayla aynı, onda dokuzundan fazlası en çok bir parmak farklı çıktı. Parmakta tek doğru yoktur: öneriler mavi, basılı numaralar gri, elle yazılanlar siyah görünür ve hepsi değiştirilebilir.
 
+## Eserine hazırlan
+
+Piyano yokken, eserin sıradaki yerinden kartlar üretilir: dinle, notaları bul, ritmini iki pedde vur (doğru notaları uygulama çalar), çalan ölçüyü notadan seç, akoru tanı, değişik notayı duy, sonraki ölçüyü bul. Vuruşlar notalarla sıra bozulmadan eşlenir; sabit gecikme (hoparlör, kulaklık) ortanca farkla düşülür.
+
 ## Bugünün programı
 
 Plan eserin o günkü hâlinden çıkar: ölçü ölçü hata oranı, bölümler, bölümlerin son yoklandığı gün, hız ve tekrar günü gelmiş eserler. Sıra bir piyano dersinin genel düzenidir: ısınma, dünkü yer, yeni yer, takılınan ölçü, araya başka iş, sonunda baştan çalmak. Oturan bir bölüm 1, 3, 7, 14 ve 30 gün sonra yeniden yoklanır. Düzenin öğrenmeye etkisi bu uygulamada ölçülmedi.

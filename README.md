@@ -28,6 +28,10 @@ Eser içinde ölçü değişebilir (4/4, 2/4, 3/4 gibi), kadanslar daha uzun öl
 
 Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki notalara en iyi uyan akoru, değişim bedelini de hesaba katarak arar (Viterbi). Yöntemin ayarı, uzman çözümlemesi yayımlanmış 16 eserle karşılaştırılarak yapıldı; bu çözümlemeler ([DCML](https://github.com/DCMLab)) depoda ya da uygulamada yer almaz. Uygulamanın emin olmadığı akorlar soluk yazılır.
 
+## Pedal
+
+Pedalın nerede basılıp nerede değişeceği notadan hesaplanır: karışan sesler, yeni gelen bas, akor değişimi ve pedalsız kopacak sesler birlikte tartılıp en uygun bölünme aranır. Ayarı, pedal işareti basılmış 11 eserle ([Chopin ilk baskıları](https://github.com/pl-wnifc/humdrum-chopin-first-editions) dahil) yapıldı; bu eserlerde basılı pedal başlarının ortalama yaklaşık %86’sı bulundu. Ayarda ayrı tutulan eserlerde ortalama yaklaşık %69’du. Pedalda tek doğru yoktur. Bach ve çağdaşlarında pedalsız, klasik dönemde az pedalla çalma önerilir ve çizgi gösterilmez. “Pedal çalış”ta notaları uygulama çalar, yalnız ayak çalışılır; kabloyla çalarken gerçek pedalın zamanlaması da yorumlanır.
+
 ## Parmak önerisi
 
 Basılı numarası olmayan notaların parmaklarını uygulama önerir: elin açıklığını, başparmak geçişini, siyah tuşları, yer değiştirmeyi ve sonraki notaları birlikte tartıp en rahat diziyi arar. Yöntemin ayarı, yayımlanmış parmak numarası bulunan 35 eserle ve okul gam parmaklarıyla karşılaştırılarak yapıldı. Ayar sırasında görmediği eserlerde önerilerin üçte ikiye yakını basılı numarayla aynı, onda dokuzundan fazlası en çok bir parmak farklı çıktı. Parmakta tek doğru yoktur: öneriler mavi, basılı numaralar gri, elle yazılanlar siyah görünür ve hepsi değiştirilebilir.

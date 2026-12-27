@@ -90,6 +90,10 @@ Bölümler (A, B, A′) notadan çıkarılır: ölçüler nota, aktarım ve ezgi
 
 Bugün → Serbest alıştırma → Doğaçlama. Uygulama bir akor döngüsü (ya da çalıştığın parçanın ilk akorlarını) döner, sen üstüne ezgi kurarsın. **Yankı**: uygulama kısa bir ezgi çalar, aynısı tekrarlanır; iki doğruda ışıklar söner ve cümle uzar. **Soru-cevap**: uygulama sorar, kullanıcı kendi cevabını kurar. Akorun notaları tuşlarda yeşil gösterilir; bitince güçlü vuruşlarda kaç notanın akorun kendi notası olduğu söylenir ve kayıt geri dinlenebilir.
 
+## Ritim
+
+Bugün → Serbest alıştırma → Ritim vur. Hazır kalıpların yanında **Parçandan** seçeneği, çalışılan eserin birbirinden farklı ve en çok düşündüren dört ölçüsünün ritmini vurdurur.
+
 ## Ses
 
 `piyano/` klasöründeki kayıtlar: Salamander Grand Piano, Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Dosyalar [@audio-samples/piano-velocity8](https://www.npmjs.com/package/@audio-samples/piano-velocity8) paketinden alındı; kısaltıldı, ses düzeyi ayarlandı ve MP3'e çevrildi.

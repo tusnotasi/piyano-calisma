@@ -30,7 +30,9 @@ Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki n
 
 ## Akorlardan eşlik
 
-Parçalar → Notalarım’da yazılan akor dizisinden (La m Fa Do Sol, Am F C G, ölçü çizgili ya da sözlü akor sayfası) iki elin notası üretilir. On tarz var: uzun akorlardan on altılık arpeje, üçü yalnız sol el. Sağ eldeki akorlar en az hareketle birbirine bağlanır; ton, ses adları ve pedal akorlardan çıkar. Uygulama şarkı akoru içermez; yazılan akorlar cihazda kalır.
+Parçalar → Notalarım’da yazılan akor dizisinden (La m Fa Do Sol, Am F C G, ölçü çizgili ya da sözlü akor sayfası) iki elin notası üretilir. On bir tarz var: uzun akorlardan on altılık arpeje, dördü yalnız sol el. Sağ eldeki akorlar en az hareketle birbirine bağlanır; ton, ses adları ve pedal akorlardan çıkar. Uygulama şarkı akoru içermez; yazılan akorlar cihazda kalır.
+
+“Ezgi yaz”da sol eli uygulama çalar, sağ elle çalınan ezgi notaya dökülür; bir bölüm seçiliyse yalnız orası yeniden yazılır. Uygulamadaki 106 eserin ezgisiyle ve yapay zamanlama sapmasıyla (35 ms) ölçüldü: dakikada 60 vuruşta notaların yaklaşık %99’u, 90 vuruşta %94’ü doğru yere yazıldı. Gerçek bir çalıcıyla ölçülmedi.
 
 ## Pedal
 

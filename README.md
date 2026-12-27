@@ -28,6 +28,10 @@ Eser içinde ölçü değişebilir (4/4, 2/4, 3/4 gibi), kadanslar daha uzun öl
 
 Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki notalara en iyi uyan akoru, değişim bedelini de hesaba katarak arar (Viterbi). Yöntemin ayarı, uzman çözümlemesi yayımlanmış 16 eserle karşılaştırılarak yapıldı; bu çözümlemeler ([DCML](https://github.com/DCMLab)) depoda ya da uygulamada yer almaz. Uygulamanın emin olmadığı akorlar soluk yazılır.
 
+## Kapaklar ve eksik ölçü
+
+Her eserin kapağı kendi ilk notalarından çizilir: yatay eksen zaman, dikey eksen yükseklik; açık renk sağ el, koyu renk sol el. Zemin rengi dönemden gelir. Eksik ölçüyle başlayan 40 eserde baştaki sus kaldırıldı; notaların birbirine göre zamanı değişmedi.
+
 ## Akorlardan eşlik
 
 Parçalar → Notalarım’da yazılan akor dizisinden (La m Fa Do Sol, Am F C G, ölçü çizgili ya da sözlü akor sayfası) iki elin notası üretilir. On bir tarz var: uzun akorlardan on altılık arpeje, dördü yalnız sol el. Sağ eldeki akorlar en az hareketle birbirine bağlanır; ton, ses adları ve pedal akorlardan çıkar. Uygulama şarkı akoru içermez; yazılan akorlar cihazda kalır.

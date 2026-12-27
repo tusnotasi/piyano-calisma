@@ -8,6 +8,18 @@ Kabloyla bağlantı için Web MIDI destekleyen bir tarayıcı gerekir; öbürler
 
 Sıfırdan başlayan 48 kısa ders: klavye, nota okuma, ritim, gamlar ve tonlar, akorlar, anlatım, eser çözme. Metinler, örnekler ve sorular bu uygulama için yazıldı. Derslerde gösterilen kısa alıntılar uygulamadaki tam eserlerden gelir.
 
+## Popüler eserler
+
+Parçalar sekmesi üç raftan oluşur: Popüler, Hepsi, Notalarım. Popüler rafındaki 53 eser elle seçildi: Ay Işığı Sonatı’nın üç bölümü, Chopin noktürnleri ve valsleri, Satie’nin Gnossienne’leri, Liszt’in Aşk Rüyası ve La Campanella’sı, Türkiye’den sevilen ezgiler. Sıralama resmî bir listeden gelmez. Bestecisi yaşayan ya da hakları süren parçaların (River Flows in You, Nuvole Bianche, Interstellar gibi) notaları telifli olduğu için burada yer almaz; uygulama onların yerine hazırlık olacak kamu malı eserleri gösterir.
+
+## Kendi notanı aç
+
+MusicXML (`.musicxml`, `.xml`, `.mxl`) ve MIDI dosyaları cihazda okunur, hiçbir yere gönderilmez ve yalnız o tarayıcıda saklanır. Açılan eser öbürleri gibi çalışılır. Okuyucu, 21 gerçek dosyada bağımsız yazılmış ikinci bir okuyucuyla karşılaştırıldı. PDF ve fotoğraf okunmaz.
+
+## Değişen ölçüler
+
+Eser içinde ölçü değişebilir (4/4, 2/4, 3/4 gibi), kadanslar daha uzun ölçülere yayılabilir. Çizim, metronom vurgusu, çalma çizgisi ve değerlendirme aynı zaman çizelgesini kullanır; kısa ölçü satırda da kısalığı kadar yer tutar.
+
 ## Akor adları
 
 Notanın üstündeki akor adlarını uygulama kendi çıkarır: her vuruştaki notalara en iyi uyan akoru, değişim bedelini de hesaba katarak arar (Viterbi). Yöntemin ayarı, uzman çözümlemesi yayımlanmış 16 eserle karşılaştırılarak yapıldı; bu çözümlemeler ([DCML](https://github.com/DCMLab)) depoda ya da uygulamada yer almaz. Uygulamanın emin olmadığı akorlar soluk yazılır.
@@ -42,4 +54,14 @@ Bölümler (A, B, A′) notadan çıkarılır: ölçüler nota, aktarım ve ezgi
 
 ## Notalar
 
-Uygulamada “tam eser” olarak geçen parçaların notaları [Mutopia Project](https://www.mutopiaproject.org/) arşivindeki kamu malı ve CC0 dizgilerden alındı. Şunların dizgisi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ile paylaşılmıştır: Schumann Op. 15 No. 2, 3, 4, 6 (Ying-Chun Liu); Mendelssohn Op. 19 No. 6, Liszt S. 172 No. 1 ve No. 4 (Ryan Prince). Dizgiler uygulamanın nota biçimine çevrildi. Diğer parçalar bu uygulama için yazılmış kısa ya da sadeleştirilmiş düzenlemelerdir.
+Uygulamada “tam eser” olarak geçen parçaların notalarının çoğu [Mutopia Project](https://www.mutopiaproject.org/) arşivindeki dizgilerden alındı. Eserlerin kendisi kamu malıdır; dizgilerin bir bölümü kamu malı ya da CC0, bir bölümü aşağıdaki lisanslarla paylaşılmıştır. Hepsi uygulamanın nota biçimine çevrildi; bazılarında dizgi yanlışları düzeltildi ve eller porteye göre yeniden ayrıldı.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Schumann Op. 15 No. 2, 3, 4, 6 (Ying-Chun Liu); Mendelssohn Op. 19 No. 6, Liszt S. 172 No. 1, No. 3 ve No. 4 (Ryan Prince).
+
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): Satie Gnossienne No. 1 (Knute Snortum), No. 2 ve No. 3 (Frédéric Duperray); Beethoven Op. 27 No. 2, üç bölüm (Stewart Holmes); Chopin Op. 9 No. 1 ve Op. 72 No. 1 (Benjamin D. Esham), Op. 9 No. 2 (Renato Biolcati Rinaldi); Rahmaninov Op. 3 No. 2 (Petro Kostandy); Mozart K. 545, üç bölüm (Alejandro Sierra); Bach BWV 988 Arya (JD Erickson). Bu eserlerin `index.html` içindeki nota verisi de aynı lisansla, CC BY-SA 4.0 ile paylaşılır.
+
+Beş eserin (Chopin La minör Vals B. 150, Do♯ minör Nokturn Op. posth., Vals Op. 64 No. 2; Liszt Aşk Rüyası No. 3, La Campanella) notası, kendini kamu malı MusicXML arşivi olarak tanıtan [MuseTrainer library](https://github.com/musetrainer/library) deposundan alındı.
+
+Yeni eserlerin çoğu ikinci bir kaynakla nota nota karşılaştırıldı: [Chopin ilk baskıları](https://github.com/pl-wnifc/humdrum-chopin-first-editions), Craig Sapp’in [Mozart](https://github.com/craigsapp/mozart-piano-sonatas) ve [Beethoven](https://github.com/craigsapp/beethoven-piano-sonatas) dosyaları, [DCML](https://github.com/DCMLab), [ASAP](https://github.com/fosfrancesco/asap-dataset). Bu kaynaklar yalnız denetim için kullanıldı, depoda ya da uygulamada yer almaz. Gnossienne No. 2 ve 3, La minör Vals, Teselli No. 3, Aşk Rüyası, Rahmaninov Prelüdü ve Goldberg Aryası için ikinci kaynak bulunamadı.
+
+Sarı Gelin, Üsküdar’a Gider İken, Kimseye Etmem Şikâyet, Fikrimin İnce Gülü, Hatırla Ey Peri, Bella Ciao ve orta düzey Kanon bu uygulama için yazılmış piyano düzenlemeleridir. Türk eserlerinin ezgileri [SymbTr](https://github.com/MTG/SymbTr) ile karşılaştırıldı; ezgiler halk ezgisi ya da hakları sona ermiş eserlerdir. Kalan parçalar da bu uygulama için yazılmış kısa ya da sadeleştirilmiş düzenlemelerdir.

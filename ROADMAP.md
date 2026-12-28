@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 107. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 108. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 106, commit `d3f78d4` (107'den önceki hâl).
+Son sağlam sürüm: 107, commit `919c68c` (108'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -22,6 +22,7 @@ Son sağlam sürüm: 106, commit `d3f78d4` (107'den önceki hâl).
 
 Sıra, faydanın emeğe oranına göredir.
 
+0. **Telefonda, dışarıda, piyanosuz çalışma.** Kısa süreli, sessiz ortamda da anlamlı bir akış: Piyanosuz bölümünü telefonda uçtan uca gözden geçirmek.
 1. **Doğaçlamayı derinleştirme.** Ritim kalıbı önerileri (yalnız nota değil, süre), kaydı nota olarak gör, parçanın istenen bölümünün akorlarını seç.
 2. **Yeni orta düzey eserler.** Önce kütüphanede Türkçe adıyla var mı bakılır. Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
 
@@ -46,7 +47,7 @@ Sıra, faydanın emeğe oranına göredir.
 
 Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıklar:
 
-- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94), nota okuma: süre ve karışan notalar, "Bana göre" alıştırma, İlerleme'de porte kartları (95). "Ritim vur → Parçandan": çalışılan eserin ölçülerinin ritmi (101). Tam ekran iPhone güvenli alanı (saat çubuğu, çentik, alt çizgi) ve eski kısa eserlerde 6/8, 9/8, 12/8 yazımı (102). Dosya açma 162 gerçek MusicXML/MIDI ile bağımsız okuyucuya karşı ölçüldü (161 birebir, 1 eserde %2 eksik), bozuk ve kötü niyetli dosya ve yedek denendi (103). Açılış donması yarıya indi, ritim, doğaçlama ve nota alıştırmaları sıradaki pasajı izliyor, parmak hesabı bitince ekran klavyesindeki işaretin kaybolması düzeldi (104). Arama bilinen öbür adları tanıyor (Träumerei, Pathétique, Moonlight…); açılan eser "Şimdi ne çalalım"da öneriliyor (105). Web MIDI olmayan iPhone ve iPad'de "Piyanoyu bağla" nedenini ve yolları söylüyor (106). Dinlenen ses girişinin adı görünüyor, kablo takılıp çıkınca yeni girişe geçiliyor; "Seni beklerim" sanal piyanistle uçtan uca sınanıyor: temiz koşulda takılma yok, gürültülü odada 30 adımda 1 (107). Bugün'de tek "Şimdi ne çalalım?" kartı, telefonda katlı plan ve küçük bant (96), Çal'da seyrek araçlar "Diğer araçlar" altında (97), doğaçlama: akor döngüleri ya da çalışılan parçanın akorları üstünde serbest ezgi, güçlü vuruş geri bildirimi, kaydı dinleme (98), yankı (kulaktan tekrar, adım adım uzar) ve soru-cevap (99). Güncellemede sesler artık silinmiyor, ana ekrana eklemeden önce yedek uyarısı, kalıcı depolama isteği (100). Bir yıllık veri 325 KB ölçüldü.
+- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94), nota okuma: süre ve karışan notalar, "Bana göre" alıştırma, İlerleme'de porte kartları (95). "Ritim vur → Parçandan": çalışılan eserin ölçülerinin ritmi (101). Tam ekran iPhone güvenli alanı (saat çubuğu, çentik, alt çizgi) ve eski kısa eserlerde 6/8, 9/8, 12/8 yazımı (102). Dosya açma 162 gerçek MusicXML/MIDI ile bağımsız okuyucuya karşı ölçüldü (161 birebir, 1 eserde %2 eksik), bozuk ve kötü niyetli dosya ve yedek denendi (103). Açılış donması yarıya indi, ritim, doğaçlama ve nota alıştırmaları sıradaki pasajı izliyor, parmak hesabı bitince ekran klavyesindeki işaretin kaybolması düzeldi (104). Arama bilinen öbür adları tanıyor (Träumerei, Pathétique, Moonlight…); açılan eser "Şimdi ne çalalım"da öneriliyor (105). Web MIDI olmayan iPhone ve iPad'de "Piyanoyu bağla" nedenini ve yolları söylüyor (106). Dinlenen ses girişinin adı görünüyor, kablo takılıp çıkınca yeni girişe geçiliyor; "Seni beklerim" sanal piyanistle uçtan uca sınanıyor: temiz koşulda takılma yok, gürültülü odada 30 adımda 1 (107). Tablet ve bilgisayarda çalarken sade görünüm: nota büyük, Bitir/Dinle/Geç altta sabit (108). Bugün'de tek "Şimdi ne çalalım?" kartı, telefonda katlı plan ve küçük bant (96), Çal'da seyrek araçlar "Diğer araçlar" altında (97), doğaçlama: akor döngüleri ya da çalışılan parçanın akorları üstünde serbest ezgi, güçlü vuruş geri bildirimi, kaydı dinleme (98), yankı (kulaktan tekrar, adım adım uzar) ve soru-cevap (99). Güncellemede sesler artık silinmiyor, ana ekrana eklemeden önce yedek uyarısı, kalıcı depolama isteği (100). Bir yıllık veri 325 KB ölçüldü.
 - **Çalma:** Seni beklerim (75), cümle molası (76), beklerken dinle ve öbür el eşliği (77), süzülen çizgi (83), ilk notayla başlama (87, 89), keyifle çal, serbest çal, pedal çalış, ezgi yaz, akorlardan eşlik.
 - **Ekran:** nota sayfası, parmak boyu klavye (80), yan telefon düzeni (85, 86), logo ve ana sayfa (78), seçim menüsünün engellenmesi (79).
 - **Ses:** gerçek piyano kayıtları, kendi pedalı ve ezgi dengesi (82).

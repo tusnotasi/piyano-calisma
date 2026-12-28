@@ -1,0 +1,16 @@
+// Metronomla bölüm çalışırken takılınan ölçü sonuç kartından ayrılır, temiz çalınca bütününe dönülür; ölçü numarası bölümden sayılır
+const{chromium,devices}=require('playwright');(async()=>{const V=process.env.CIKTI+'/',b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let kotu=0;const ok=(a,v,x='')=>{if(!v)kotu++;console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};
+// süre sınırı için tablette; hepsi: CIHAZ=ipad,tel
+for(const[n,d]of[['ipad','iPad (gen 7)'],['tel','iPhone 13']].filter(q=>(process.env.CIHAZ||'ipad').split(',').includes(q[0]))){const c=await b.newContext(devices[d]),p=await c.newPage();p.setDefaultTimeout(30000);p.on('pageerror',e=>{kotu++;console.log('HATA',e.message)});await p.goto('file://'+V+'spyB/index.html');await p.waitForTimeout(800);const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);
+ await J(()=>{__D().trial=true;document.querySelector('#nav [data-tab=ekle]').click();document.querySelector('#raf [data-r=hep]').click();document.querySelector('#lib [data-l="'+__lib().findIndex(l=>l[0].startsWith('Arabesk, Op. 100'))+'"]').click()});await bek(600);
+ await J(()=>{__setPart('b',4,7);document.getElementById('kipb').click();document.querySelector('#kipl [data-k=m]').click();const e=document.getElementById('bpm');e.value=80;e.dispatchEvent(new Event('change'))});
+ // atla: penceredeki bu sıradaki ölçüde hiç çalma
+ const cal=async atla=>{await p.waitForFunction(()=>__S()&&__S().mode==='run');await J(async atla=>{const me=__S(),x=__act(),B=60000/me.bpm,M=x.meter;for(const s of x.steps){const t=me.at+__gz(x,s.t)*B;while(performance.now()<t)await new Promise(r=>setTimeout(r,6));if(Math.floor(s.t/M+1e-6)!==atla)for(const q of s.n){__note(q,70,performance.now());setTimeout(()=>__off(q),90)}}},atla);await p.waitForSelector('#ktk');await bek(500);return J(()=>({y:document.querySelector('#ktk p').textContent,d:[...document.querySelectorAll('#ktk .kd button')].map(e=>e.textContent),F:[+document.getElementById('fa').value,+document.getElementById('fb').value]}))};
+ const bas=t=>p.locator('#ktk .kd button',{hasText:t}).click();
+ await p.click('#run');let s=await cal(2);ok(n+' bölümün ölçü numarası doğru',/5–8\. ölçüler/.test(s.y),s);ok(n+' kartta ayırma düğmesi',s.d.includes('7. ölçüyü ayrı çalış'),s);
+ const dok=await J(()=>{const e=[...document.querySelectorAll('#ktk .kd button')].find(e=>/ayrı/.test(e.textContent));e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h===e||e.contains(h)});ok(n+' düğmenin üstü açık',dok);await p.screenshot({path:V+'goruntu/tek-olcu-'+n+'.png'});
+ await bas('ayrı çalış');s=await cal(-1);ok(n+' tek ölçü çalınır ve kart çıkar',s.F[0]===7&&s.F[1]===7&&/7\. ölçü ·/.test(s.y),s);ok(n+' bütününe dönüş düğmesi',s.d.includes('Bütününü çal: 5–8'),s);
+ await bas('Bütününü çal');await p.waitForFunction(()=>__S()&&__S().mode==='run');ok(n+' bölüm geri gelir',await J(()=>+document.getElementById('fa').value===5&&+document.getElementById('fb').value===8));
+ s=await cal(-1);ok(n+' bütününde artık dönüş düğmesi yok',!s.d.some(t=>/Bütününü/.test(t)),s);
+ await c.close()}
+console.log('kötü',kotu);await b.close()})()

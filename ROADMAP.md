@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 132. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 133. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 131, commit `5cc4206` (132'den önceki hâl).
+Son sağlam sürüm: 132, commit `7ab3891` (133'ten önceki hâl).
 
 ## Bugünkü durum
 

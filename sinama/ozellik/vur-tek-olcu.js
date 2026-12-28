@@ -1,0 +1,20 @@
+// Vurma sonucunda takılınan ölçü ayrılır: yalnız o ölçü çalışılır, oturunca bütününe dönülür
+const{chromium,devices}=require('playwright');(async()=>{const V=process.env.CIKTI+'/',b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let kotu=0;const ok=(a,v,x='')=>{if(!v)kotu++;console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};
+// süre sınırı için telefonda; hepsi: CIHAZ=tel,küçük,ipad
+for(const[n,d]of[['tel','iPhone 13'],['küçük','iPhone SE'],['ipad','iPad (gen 7)']].filter(q=>(process.env.CIHAZ||'küçük').split(',').includes(q[0]))){const c=await b.newContext(devices[d]),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{kotu++;console.log('HATA',e.message)});await p.goto('file://'+V+'spyB/index.html');await p.waitForTimeout(800);const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);
+ await J(()=>{__D().trial=true;__D().hy=0;document.querySelector('#nav [data-tab=alistir]').click();document.querySelector('#bgw [data-y=s]').click()});await bek(200);await p.click('#tasks [data-k=hazirlik]');await bek(600);
+ const i=await J(()=>__hz.DR().s.findIndex(z=>z.kad==='İki elle ritim'));await J(i=>__drGit(i),i);await bek(300);
+ const durum=()=>J(()=>{const m=__hz.DR(),z=m.z;return{m:z.m.join('-'),ok:!!m.ok,nv:m.nv,df:document.getElementById('df').textContent,d:[...document.querySelectorAll('#do button')].map(e=>e.textContent),E:m.rt?Object.values(m.rt.E).flat().length:null}});
+ // atla: bu ölçüde (parçanın 0'dan sayılan ölçüsü) hiç vurma
+ const vur=async atla=>{await p.waitForFunction(()=>__hz.DR().rt&&__hz.DR().rt.bek);const sayi=await J(atla=>{const m=__hz.DR(),r=m.rt,M=m.z.X.meter,O=[];for(const h in r.E)for(const q of r.E[h])if(Math.floor(q.t/M+1e-6)!==atla)O.push([(q.t-r.ilk)*r.b,h]);O.sort((a,c)=>a[0]-c[0]);const t0=performance.now()+300;for(const[t,h]of O)setTimeout(()=>document.querySelector('#hzp [data-el="'+h+'"]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true})),t0+t-performance.now());return Object.values(r.E).flat().length},atla);await p.waitForFunction(()=>!__hz.DR().rt,null,{timeout:45000});await bek(300);return sayi};
+ await p.click('#dn');const tum=await vur(1);let s=await durum();const tus=s.d.find(t=>/^Yalnız \d+\. ölçüyü çalış$/.test(t));ok(n+' takılınan ölçü için düğme',!!tus&&!s.ok,s);const no=tus&&+tus.match(/\d+/)[0];
+ const g=await J(()=>{const e=document.querySelector('#do [data-tek]');e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{ust:h===e||e.contains(h),y:r.height}});ok(n+' düğme dokunulabilir',g.ust&&g.y>=36,g);await p.screenshot({path:V+'goruntu/vur-tek.png'});
+ await p.tap('#do [data-tek]');await p.waitForFunction(()=>__hz.DR().rt);s=await durum();ok(n+' yalnız o ölçü: '+no,s.m.split('-')[0]===s.m.split('-')[1]&&s.E>0&&s.E<tum,[s,tum]);const nv=s.nv;
+ // tek ölçüde hiç vurmadan bitmesin diye yalnız ilk notaya vur: yine o ölçüde kalır
+ await p.tap('#hzp [data-el=r]');await p.waitForFunction(()=>!__hz.DR().rt,null,{timeout:30000});await bek(300);s=await durum();ok(n+' kötü deneme: ölçüde kalır, deneme sayılmaz',!s.ok&&s.nv===nv&&s.m.split('-')[0]===s.m.split('-')[1]&&s.d.join('|')==='Bu ölçüyü bir daha|Bütününü çal',s);
+ await p.tap('#do #dvs');await vur(-1);s=await durum();ok(n+' temiz tek ölçü: oturdu, adım henüz geçmez',/ölçü oturdu/.test(s.df)&&!s.ok,s);
+ await p.tap('#do [data-tek=g]');await p.waitForFunction(()=>__hz.DR().rt);s=await durum();ok(n+' bütününe dönülür',s.m.split('-')[0]!==s.m.split('-')[1]&&s.E===tum,[s,tum]);await vur(-1);s=await durum();ok(n+' bütünü temiz: adım geçer',s.ok,s);
+ // ayrılmışken adımdan çıkılırsa bölüm eski hâline döner
+ await J(()=>{const m=__hz.DR();m.ok=false;m.rs[m.i]=undefined;__drGit(m.i)});await p.click('#dn');await vur(1);await p.tap('#do [data-tek]');await p.waitForFunction(()=>__hz.DR().rt);await J(i=>__drGit(0),i);await bek(200);ok(n+' adımdan çıkınca bölüm geri gelir',await J(i=>{const z=__hz.DR().s[i];return!z.tam&&z.m[0]!==z.m[1]},i));
+ await c.close()}
+console.log('kötü',kotu);await b.close()})()

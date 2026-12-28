@@ -61,6 +61,7 @@ Bilinmesi gerekenler:
 - Uygulama iPhone'da ana ekrandan tam ekran da kullanılıyor: yeni üst, yan ve alt kenar öğeleri `env(safe-area-inset-*)` hesaba katmalı (`sinama/ozellik/guvenli-alan.js`).
 - İki kullanım: piyanonun başında iPad (kabloyla bağlı dijital piyano), dışarıda ve piyanosuz telefon. İkisi ayrı ayrı değerlendirilmeli.
 - Uygulama iPad'e kabloyla bağlı dijital piyanoyla da kullanılıyor. iPhone ve iPad'de Web MIDI yoktur; kablo yerine mikrofon kullanılır. Sınamalardaki tarayıcıda MIDI bulunduğu için o hâl `delete Navigator.prototype.requestMIDIAccess` ile denenir.
+- Hoparlöre giden her ses `hop()` düğümünden geçmeli (sessiz çalışma bunu kısar).
 - Nota okuma kaydı `D.nr`: anahtar ve perde başına [kaç kez, ms, hata ağırlığı, yazım, karışan perde, kaç kez].
 - Bütün parçaları gezen hesap ana akışı tutmaz; dilimlere bölünür (`tkBul`), yavaşlatılmış işlemciyle ölçülür.
 - Aynı adla ikinci bir `function` öncekini sessizce ezer; `sinama/denetle.py` yakalar.

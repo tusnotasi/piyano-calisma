@@ -77,6 +77,7 @@ Bilinmesi gerekenler:
    - `python3 sinama/denetle.py` sözdizimi, çakışan ad, sürüm tutarlılığı, gizlilik
    - `node sinama/kos.js ozellik` ve `node sinama/kos.js temel` (uzunsa `--parca 1/3`; tek sınama için ad parçası: `node sinama/kos.js ozellik sonen`)
    - Çizim, klavye, ad ya da kart değiştiyse `node sinama/kos.js tarama`: 189 eserin tamamı
+   - Dokunma, liste, satır ya da düğme stili değiştiyse `python3 sinama/safari.py` (Safari motoru) ve `node sinama/kos.js tarama her-dugme`. Chromium tek başına yetmez: 127'deki düzeltme orada geçmiş, Safari motorunda hata sürmüştü (130).
    - Davranış bilerek değiştiyse sınama güncellenir; geçsin diye gevşetilmez.
 5. `python3 arac/surum.py "Kısa not"` sürümü üç yerde yükseltir. Yalnız belge ya da sınama değiştiyse sürüm yükseltilmez.
 6. `ROADMAP.md`'yi güncelle, commit'le, `main`'e gönder, Pages sonucunu doğrula.

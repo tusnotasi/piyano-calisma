@@ -10,6 +10,6 @@ ok('henüz kutlama yok',await J(()=>!document.getElementById('rzt')));await J(()
 await p.reload();await bek(900);await git('alistir');await bek(500);ok('hedef kalıcı',await J(()=>__D().hedef===10));
 // alıştırma kartları
 const k=await J(()=>[...document.querySelectorAll('#drills .drill')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect(),b=[...e.children].at(-1),q=b.getBoundingClientRect();return{x:Math.round(r.left),w:Math.round(r.width),s:e.scrollWidth<=e.clientWidth+1,b:q.height>=40&&q.right<=r.right+1&&q.bottom<=r.bottom+1,ik:getComputedStyle(e,'::before').backgroundImage.includes('svg')}}));
-const sut=new Set(k.map(x=>x.x)).size;ok('altı kart, simgeli, taşmasız, '+sut+' sütun',k.length===6&&k.every(x=>x.s&&x.b&&x.ik)&&sut===(n==='se'?1:n==='ipad'?3:2),k);await J(()=>document.getElementById('drills').scrollIntoView());await bek(300);await p.screenshot({path:V+'goruntu/kartlar_'+n+'.png'});
+const sut=new Set(k.map(x=>x.x)).size;ok('yedi kart, simgeli, taşmasız, '+sut+' sütun',k.length===7&&k.every(x=>x.s&&x.b&&x.ik)&&sut===(n==='se'?1:n==='ipad'?3:2),k);await J(()=>document.getElementById('drills').scrollIntoView());await bek(300);await p.screenshot({path:V+'goruntu/kartlar_'+n+'.png'});
 await p.click('#qn');await bek(500);ok('karttan alıştırma başlar',await J(()=>document.body.dataset.tab!=='alistir'||document.body.classList.contains('quiz')),await J(()=>[document.body.dataset.tab,document.body.className]));await c.close()}
 console.log('kötü',kotu);await b.close()})()

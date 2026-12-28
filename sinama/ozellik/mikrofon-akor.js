@@ -1,0 +1,17 @@
+// Mikrofonla akor: tek nota basılınca geçmez ve eksik söylenir; tam basılınca geçer; ikinci basışta takılıp kalınmaz; yarım ses yanlış sayılmaz
+const{chromium,devices}=require('playwright'),{sun}=require('../sunucu.cjs');(async()=>{const sv=await sun(process.env.CIKTI+'/spyB'),b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let kotu=0;
+const p=await(await b.newContext(devices['iPad (gen 7)'])).newPage(),ok=(a,v,x='')=>{if(!v)kotu++;console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};p.setDefaultTimeout(9000);p.on('pageerror',e=>{kotu++;console.log('HATA',e.message)});
+await p.addInitScript(()=>{let c,out,B;const hazir=async()=>{c=c||new AudioContext();await c.resume();out=c.createMediaStreamDestination();if(!B){B=new Map();const PN={C:0,Ds:3,Fs:6,A:9};for(let o=1;o<=7;o++)for(const n in PN){const r=await fetch('piyano/'+n+o+'.mp3').catch(()=>null);if(r&&r.ok)B.set(12*(o+1)+PN[n],await c.decodeAudioData(await r.arrayBuffer()))}}return out.stream};
+ window.__cal=P=>{const t=c.currentTime+.02;for(const q of P){let k=null;for(const m of B.keys())if(k==null||Math.abs(m-q)<Math.abs(k-q))k=m;const s=c.createBufferSource(),v=c.createGain();s.buffer=B.get(k);s.playbackRate.value=2**((q-k)/12);v.gain.setValueAtTime(.45,t);v.gain.setTargetAtTime(0,t+.45,.07);s.connect(v).connect(out);s.start(t);s.stop(t+1.1)}};
+ navigator.mediaDevices.getUserMedia=async()=>hazir();navigator.mediaDevices.enumerateDevices=async()=>[{kind:'audioinput',deviceId:'a'}]});
+await p.goto(sv.adres);await p.waitForTimeout(700);const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);
+await J(async()=>{__D().trial=true;__D().hy=0;document.querySelector('#nav [data-tab=ekle]').click();document.querySelector('#raf [data-r=hep]').click();document.querySelector('#lib [data-l="'+__lib().findIndex(l=>l[0].startsWith('Vals, La min'))+'"]').click();await __audio();document.querySelector('#nav [data-tab=cal]').click()});await bek(400);await J(()=>mic.click());await bek(900);await J(()=>run.click());await bek(600);
+const adim=()=>J(()=>__S().i),simdi=()=>J(()=>[...__act().steps[__S().i].n]),not=()=>J(()=>document.getElementById('duym')?.textContent||''),cal=async P=>{await J(P=>__cal(P),P);await bek(1100)};
+// ilk akora (üç ve daha çok notalı) kadar doğru çal
+let n=0;while((await simdi()).length<2&&n++<20)await cal(await simdi());let P=await simdi();ok('akora gelindi',P.length>1,P);const i0=await adim();
+await cal([Math.max(...P)]);ok('yalnız üst nota geçmez',await adim()===i0,[P,await adim(),i0]);ok('eksik nota söylenir: '+await not(),/Duymadığım: .*sol eldeki/.test(await not()),await not());await p.screenshot({path:process.env.CIKTI+'/goruntu/mikrofon-akor.png'});
+await cal(P);ok('tam basınca geçer',await adim()>i0,[i0,await adim()]);
+let z=0;while((await simdi()).length<2&&z++<20)await cal(await simdi());P=await simdi();const i1=await adim();await cal(P.map(q=>q+6));ok('hepsi yanlışken geçmez',await adim()===i1,[P,i1,await adim()]);await cal(P);ok('doğrusu geçer',await adim()>i1);
+z=0;while((await simdi()).length<3&&z++<30)await cal(await simdi());P=await simdi();if(P.length>2){const i2=await adim(),iki=[...P].sort((a,b)=>a-b).slice(-Math.ceil(P.length/2));await cal(iki);const ilk=await adim();await cal(iki);ok('yarısı iki kez basılınca takılıp kalınmaz',(ilk>i2||await adim()>i2)&&ilk<=i2+1,[P,iki,i2,ilk,await adim()])}
+await J(()=>document.getElementById('stop').click());await bek(300);ok('durunca uyarı kalkar',!await not());
+console.log('kötü',kotu);await b.close();sv.kapat()})()

@@ -1,0 +1,26 @@
+// Notaya dokun, "Bu ne?" de: ad, süre, sayma, işaretler ve sesi. Seni beklerken doğrudan açılır; metronomda dokunuş bir şey açmaz
+const{chromium,devices}=require('playwright');(async()=>{const V=process.env.CIKTI+'/',b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let kotu=0;const ok=(a,v,x='')=>{if(!v)kotu++;console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};
+for(const[n,d]of[['tel','iPhone 13'],['ipad','iPad (gen 7)'],['se','iPhone SE']]){const c=await b.newContext(devices[d]),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{kotu++;console.log('HATA',e.message)});await p.goto('file://'+V+'spyB/index.html');await p.waitForTimeout(800);const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);
+ await J(()=>{__D().trial=true;document.querySelector('#nav [data-tab=ekle]').click();document.querySelector('#raf [data-r=hep]').click();document.querySelector('#lib [data-l="'+__lib().findIndex(l=>l[0].startsWith('Arabesk, Op. 100'))+'"]').click()});await bek(900);
+ const dokun=async()=>{await J(()=>document.getElementById('rollbox').scrollIntoView({block:'center'}));await bek(250);const r=await J(()=>{const k=document.getElementById('rollbox').getBoundingClientRect();return[k.left,k.top,k.width,k.height]});await p.touchscreen.tap(r[0]+r[2]*.55,r[1]+r[3]*.62);await bek(300)};
+ const acik=()=>J(()=>!!document.getElementById('merc')?.open),yazi=()=>J(()=>document.getElementById('merc').innerText);
+ ok(n+' ilk ipucu',await J(()=>/Bu ne\?/.test(document.getElementById('detail').textContent)),await J(()=>document.getElementById('detail').textContent));
+ await dokun();ok(n+' dokunuş ölçüyü seçer, mercek kendiliğinden açılmaz',await J(()=>!selbar.hidden&&!selq.hidden)&&!await acik());
+ ok(n+' "Bu ne?" dokunulabilir',await J(()=>{const e=document.getElementById('selq'),r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.right<=innerWidth&&(h===e||e.contains(h))}));await p.tap('#selq');await bek(300);let t=await yazi();
+ ok(n+' mercek: yer, sayma, el, süre',await acik()&&/^\d+\. ölçü, \d+\. vuruş/.test(t)&&/Say:/.test(t)&&/(Sağ|Sol) el/.test(t)&&/vuruş/.test(t)&&/(Do|Re|Mi|Fa|Sol|La|Si)[♯♭]?\d/.test(t),t);
+ ok(n+' pencere ekrana sığar, düğmeleri dokunulabilir',await J(()=>{const m=document.getElementById('merc'),r=m.getBoundingClientRect();m.scrollTop=m.scrollHeight;return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1&&[...m.querySelectorAll('.mkd button,.mu button')].every(e=>{e.scrollIntoView({block:'nearest'});const q=e.getBoundingClientRect(),h=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return h===e||e.contains(h)})}));
+ if(n!=='se')await p.screenshot({path:V+'goruntu/mercek-'+n+'.png'});
+ await p.tap('#merc [data-m=nota]');await bek(500);await p.tap('#merc [data-m=olcu]');await bek(700);ok(n+' dinle düğmeleri, pencere açık kalır',await acik());
+ if(await J(()=>!!document.querySelector('#merc [data-m=akor]'))){await p.tap('#merc [data-m=akor]');await bek(500);ok(n+' akor adı: atölyeye gider',await J(()=>!merc.open&&!!document.getElementById('atl')?.open));await J(()=>atl.close());await bek(200)}else{await p.tap('#merc [data-m=x]');await bek(200)}
+ await J(()=>{if(!selbar.hidden)selx.click()});await dokun();await J(()=>selx.click());ok(n+' kapanınca seçim eskisi gibi çalışır',await J(()=>selbar.hidden));
+ // iki ölçü seçiliyken "Bu ne?" yok
+ await dokun();await J(()=>{const k=document.getElementById('rollw').getBoundingClientRect(),r=rollbox.getBoundingClientRect();rollw.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width*.95,clientY:r.top+r.height*.6}))});await bek(200);ok(n+' aralık seçiliyken Bu ne? gizli',await J(()=>selq.hidden&&!selbar.hidden),await J(()=>selt.textContent));await J(()=>selx.click());
+ // seni beklerken: doğrudan açılır, bekleme sürer
+ await J(()=>run.click());await p.waitForFunction(()=>__S()&&__S().mode==='step');await bek(400);const i0=await J(()=>__S().i);await dokun();ok(n+' beklerken dokununca mercek açılır',await acik());await J(()=>merc.close());await bek(200);ok(n+' bekleme kaldığı yerde',await J(i=>__S()&&__S().mode==='step'&&__S().i===i,i0));await J(()=>document.getElementById('stop').click());await bek(300);
+ // metronom sürerken dokunuş açmaz
+ await J(()=>{document.getElementById('kipb').click();document.querySelector('#kipl [data-k=m]').click();run.click()});await p.waitForFunction(()=>__S()&&__S().mode==='run');await dokun();ok(n+' metronomda açılmaz',!await acik()&&await J(()=>selbar.hidden));await J(()=>document.getElementById('stop').click());await bek(300);
+ // sayfa görünümü
+ await J(()=>{if(__D().view==='serit'&&!vbtn.hidden)vbtn.click()});await bek(900);await J(()=>selbar.hidden||selx.click());await dokun();const s=await J(()=>[__D().view,!selbar.hidden,!selq.hidden]);if(s[1]){await p.tap('#selq');await bek(300);ok(n+' sayfa görünümünde de anlatır ('+s[0]+')',await acik()&&/ölçü/.test(await yazi()),s)}else ok(n+' sayfa görünümünde ölçü seçildi',false,s);
+ await J(()=>{if(document.getElementById('merc').open)merc.close();if(__D().view!=='serit')vbtn.click()});
+ await c.close()}
+console.log('kötü',kotu);await b.close()})()

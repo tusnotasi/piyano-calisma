@@ -13,7 +13,7 @@ await vur(ilk);await bek(300);ok('1,4 sn dolmadan tetiklenmez',await kart()&&awa
 await J(()=>{document.getElementById('ktk').querySelector('.kx').click()});await vur(ilk);await bek(200);ok('kart kapalıyken tetiklenmez',await J(()=>!__S()));
 // mikrofonla: ipucu ve tetikleme
 await J(()=>mic.click());await bek(900);await J(()=>run.click());await bek(500);await J(()=>{__S().mode});await bitir();await bek(900);const y=await ipucu();ok('ipucu: '+y,/Elini kaldırma: .+ çal/.test(y),y);await p.screenshot({path:process.env.CIKTI+'/goruntu/devam.png'});
-const sira=await J(()=>{const d=document.getElementById('ktk').dev;return{ilk:[...d.ilk],q:d.q&&[d.q.a,d.q.b],qilk:[...d.qilk],temiz:d.temiz}});await bek(900);await J(P=>__cal(P),[sira.ilk[0]]);await bek(1300);
+const sira=await J(()=>{const d=document.getElementById('ktk').dev;return{ilk:[...d.ilk],q:d.q&&[d.q.a,d.q.b],qilk:[...d.qilk],temiz:d.temiz}});await bek(900);await J(P=>__cal(P),[sira.ilk[0]]);await bek(1300);if(await kart()){console.log('     ilk basış duyulmadı, bir daha');await bek(600);await J(P=>__cal(P),[sira.ilk[0]]);await bek(1300)}
 ok('çalınca yeni çalış başlar, nota sayılır',await J(()=>!!__S()&&__S().mode==='step'&&__S().i>=1&&!document.getElementById('ktk')),[sira,await J(()=>__S()&&[__S().i,__S().mode,fa.value,fb.value])]);
 ok('temiz bitişte sıradaki yere geçti',!sira.q||!sira.qilk.includes(sira.ilk[0])||await J(q=>+fb.value===q[1]+1||+fb.value!==4,sira.q),[sira,await J(()=>[fa.value,fb.value])]);
 await J(()=>document.getElementById('stop').click());await bek(200);

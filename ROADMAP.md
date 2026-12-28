@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 101. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 102. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 100, commit `26df7e2` (101'den önceki hâl).
+Son sağlam sürüm: 101, commit `72ef4ec` (102'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -25,8 +25,6 @@ Sıra, faydanın emeğe oranına göredir.
 1. **Doğaçlamayı derinleştirme.** Ritim kalıbı önerileri (yalnız nota değil, süre), kaydı nota olarak gör, parçanın istenen bölümünün akorlarını seç.
 2. **Yeni orta düzey eserler.** Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
 
-**Bilinen gösterim eksiği.** Nota kaydı olmayan eski kısa eserlerde (ör. Ay Işığı Sonatı, giriş) üçlemeler dörtlük gibi ve 12/4 olarak çizilir; çalışı etkilemez, yazım yanlıştır.
-
 ## Teknik işler
 
 - Kaynağı modüllere ayırıp tek dosyayı üreten bağımsız, kitaplıksız bir birleştirme adımı. Önce davranışı değiştirmeyen taşıma, bütün taramalar bire bir aynı kalmalı.
@@ -46,7 +44,7 @@ Sıra, faydanın emeğe oranına göredir.
 
 Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıklar:
 
-- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94), nota okuma: süre ve karışan notalar, "Bana göre" alıştırma, İlerleme'de porte kartları (95). "Ritim vur → Parçandan": çalışılan eserin ölçülerinin ritmi (101). Bugün'de tek "Şimdi ne çalalım?" kartı, telefonda katlı plan ve küçük bant (96), Çal'da seyrek araçlar "Diğer araçlar" altında (97), doğaçlama: akor döngüleri ya da çalışılan parçanın akorları üstünde serbest ezgi, güçlü vuruş geri bildirimi, kaydı dinleme (98), yankı (kulaktan tekrar, adım adım uzar) ve soru-cevap (99). Güncellemede sesler artık silinmiyor, ana ekrana eklemeden önce yedek uyarısı, kalıcı depolama isteği (100). Bir yıllık veri 325 KB ölçüldü.
+- **Öğretme:** 48 ders, sözlük, hoca notu, "Bu parçayı öğret", "Bu yeri çöz", günlük program, eserine hazırlan, sönen ipucu (81), öğrenme izi ve "Sıradaki" (84), kart hızları (88), hız yolu: beklerken kendiliğinden artan hız, ölçü ölçü hız, bölümden bütüne (92), kendini dinle: her bekleyen çalışın kaydı, ölçü ölçü tempo, ilk ve son çalış (93), "Unutmadan": bütün parçalardan günlük kısa tekrar turu (94), nota okuma: süre ve karışan notalar, "Bana göre" alıştırma, İlerleme'de porte kartları (95). "Ritim vur → Parçandan": çalışılan eserin ölçülerinin ritmi (101). Tam ekran iPhone güvenli alanı (saat çubuğu, çentik, alt çizgi) ve eski kısa eserlerde 6/8, 9/8, 12/8 yazımı (102). Bugün'de tek "Şimdi ne çalalım?" kartı, telefonda katlı plan ve küçük bant (96), Çal'da seyrek araçlar "Diğer araçlar" altında (97), doğaçlama: akor döngüleri ya da çalışılan parçanın akorları üstünde serbest ezgi, güçlü vuruş geri bildirimi, kaydı dinleme (98), yankı (kulaktan tekrar, adım adım uzar) ve soru-cevap (99). Güncellemede sesler artık silinmiyor, ana ekrana eklemeden önce yedek uyarısı, kalıcı depolama isteği (100). Bir yıllık veri 325 KB ölçüldü.
 - **Çalma:** Seni beklerim (75), cümle molası (76), beklerken dinle ve öbür el eşliği (77), süzülen çizgi (83), ilk notayla başlama (87, 89), keyifle çal, serbest çal, pedal çalış, ezgi yaz, akorlardan eşlik.
 - **Ekran:** nota sayfası, parmak boyu klavye (80), yan telefon düzeni (85, 86), logo ve ana sayfa (78), seçim menüsünün engellenmesi (79).
 - **Ses:** gerçek piyano kayıtları, kendi pedalı ve ezgi dengesi (82).

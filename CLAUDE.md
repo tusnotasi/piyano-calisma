@@ -58,6 +58,7 @@ Bilinmesi gerekenler:
 - Öğrenme izi `x.og`: el ve ölçü başına 0–3. İpucu gecikmesi, İlerleme ve "Sıradaki" buradan beslenir.
 - Tekrar belleği `x.mg`: ölçü başına [son gün, aralık basamağı, geçen sefer unutuldu mu]. Program ve "Unutmadan" turu ortak kullanır.
 - `sw.js`: sayfa sürümlü kopyada (`piyano-N`), piyano sesleri kalıcı kopyada (`piyano-ses-1`); ses dosyalarının içeriği değişirse bu sayı artırılır.
+- Uygulama iPhone'da ana ekrandan tam ekran da kullanılıyor: yeni üst, yan ve alt kenar öğeleri `env(safe-area-inset-*)` hesaba katmalı (`sinama/ozellik/guvenli-alan.js`).
 - Nota okuma kaydı `D.nr`: anahtar ve perde başına [kaç kez, ms, hata ağırlığı, yazım, karışan perde, kaç kez].
 - Bütün parçaları gezen hesap ana akışı tutmaz; dilimlere bölünür (`tkBul`), yavaşlatılmış işlemciyle ölçülür.
 - Aynı adla ikinci bir `function` öncekini sessizce ezer; `sinama/denetle.py` yakalar.

@@ -380,7 +380,7 @@ for(const x of D.items){const m=x.name.match(/^(\S+) (majör gam|armonik minör 
 let name='',ctx,S=null,marks=null,lo=48,hi=84,deleted=null,again;
 const down=new Set();
 const SN={A:9,C:0,Ds:3,Fs:6},SF=['A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7'],bank=new Map();let loading;
-const VER=130,local=location.protocol==='file:';let sndErr='';
+const VER=131,local=location.protocol==='file:';let sndErr='';
 let failAt=-1e9;function loadPiano(){if(loading)return loading;if(performance.now()-failAt<5000)return Promise.resolve();$('snd').textContent='Piyano sesi yükleniyor…';sndErr='';return loading=(async()=>{const mid=n=>Math.abs(+n.slice(-1)-4),q=SF.filter(n=>!bank.has(key(n))).sort((a,b)=>mid(a)-mid(b));
  const dec=(c,a)=>new Promise((ok,no)=>{const z=c.decodeAudioData(a,ok,no);if(z&&z.catch)z.catch(no)});let off=null;try{off=new OfflineAudioContext(2,44100,44100)}catch{}
  const one=async()=>{while(q.length){const n=q.shift();for(let k=0;k<2;k++)try{const a=await fetch('piyano/'+n+'.mp3');if(!a.ok)throw Error('dosya '+a.status);const b=await a.arrayBuffer();let u;try{if(!off)throw 0;u=await dec(off,b.slice(0))}catch(e){if(!ctx)throw e;u=await dec(ctx,b)}bank.set(key(n),u);break}catch(e){sndErr=String(e&&(e.message||e.name)||e).slice(0,80)}}};
@@ -880,7 +880,7 @@ const isGrace=(s,p)=>!!s.gr&&Object.values(s.gr).some(a=>a.some(z=>z[0]===p));
 const FIXED=['Für Elise, ana bölüm (Beethoven)','Mavi Tuna Valsi, tema (Strauss)','Türk Marşı, giriş (Mozart)','Sonat K. 545, giriş (Mozart)'];
 for(const t of JSON.parse($('tamlar').textContent))LIB.push([t[0],t[1],t[2],t[3],null,null,t[5],{u:t[6],full:1},t]);
 // kullanıcının açtığı notalar: {t: nota, z: zorluk}
-let NOT=[];try{NOT=JSON.parse(localStorage.getItem(KEY+'-nota')||'[]').filter(q=>q&&Array.isArray(q.t)&&q.t.length>16&&typeof q.t[14]==='string'&&typeof q.t[0]==='string'&&q.t[16])}catch{}for(const{t}of NOT)LIB.push([t[0],t[1],t[2],t[3],null,null,t[5],{u:t[6],full:1},t]);
+let NOT=[];try{NOT=JSON.parse(localStorage.getItem(KEY+'-nota')||'[]').filter(q=>q&&Array.isArray(q.t)&&q.t.length>16&&typeof q.t[14]==='string'&&typeof q.t[0]==='string'&&q.t[16])}catch{}for(const{t}of NOT)LIB.push([t[0],['başlangıç','orta','ileri'].includes(t[1])?t[1]:'orta',t[2],t[3],null,null,t[5],{u:t[6],full:1},t]);
 // tam eserlerin notaları kayda yazılmaz: kayıtta geçmiş, hız ve değiştirilen parmaklar durur, notalar ilk gerektiğinde kütüphaneden açılır
 // eksik ölçüyle mi başlıyor
 const ekOl=x=>{const i=x.full?libAt(x.name):-1;return i>=0&&LIB[i][8][16].ek?1:0};
@@ -889,7 +889,10 @@ function unfold(x,i){const put=(k,v)=>Object.defineProperty(x,k,{value:v,writabl
 function lean(x){if(!x.full||x.av!==4)return x;const g=(Object.getOwnPropertyDescriptor(x,'steps')||{}).get,b=RAW.get(x);if(!g&&!b)return x;const o={};for(const k in x)if(!HEAVY.includes(k))o[k]=x[k];if(b){const f={};fKey(x.steps).forEach((q,k)=>{if(q!==b[k])f[k]=x.steps[k].f||0});if(Object.keys(f).length)o.fs=f;else delete o.fs}return o}
 const paketle=()=>JSON.stringify({...D,items:D.items.map(lean)});
 // kayıttan gelen eserler: eski biçim çevrilir; bu sürümün tanımadığı eser kenarda saklanır, silinmez
-function wake(d){const A=d.away||[];delete d.away;const far=[];d.items=[...d.items,...A].filter(x=>{if(!x.full)return true;const i=libAt(x.name),had='steps'in x;if(i<0){if(had)return true;far.push(x);return false}if(had){const z=fullOf(i),b=fKey(z.steps),f={};x.steps.forEach((q,k)=>{const w=z.steps[k];if(w&&w.n.join()===q.n.join()&&(q.f?q.f.join()!==b[k]:x.av>2&&b[k]))f[k]=q.f||0});if(Object.keys(f).length)x.fs=f;else delete x.fs;for(const k of HEAVY)delete x[k];x.div=z.div;x.ks=z.ks;x.u=z.u;x.meter=z.meter}x.av=4;unfold(x,i);return true});if(far.length)d.away=far;if(!d.items.length)d.items=[scale(0,'maj','r',1,1)];return d}
+// dışarıdan gelen kayıt (yedek elle değiştirilmiş olabilir): sayı olması gereken alan sayı, gün anahtarı gün olsun; ekrana yazı olarak kod sızmasın
+function suz(d){const o=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},s=v=>Number.isFinite(+v)?+v:0,G=/^\d{4}-\d\d-\d\d$/,gun=(v,f)=>Object.fromEntries(Object.entries(o(v)).filter(([k])=>G.test(k)).map(([k,q])=>[k,f(q)]));
+ if('kus'in d)d.kus=s(d.kus);if(d.days)d.days=gun(d.days,s);if(d.qlog)d.qlog=gun(d.qlog,q=>Object.fromEntries(Object.entries(o(q)).filter(([a,c])=>!/[<>&"']/.test(a)&&Array.isArray(c)).map(([a,c])=>[a,c.map(s)])));return d}
+function wake(d){suz(d);const A=d.away||[];delete d.away;const far=[];d.items=[...d.items,...A].filter(x=>{if(!x.full)return true;const i=libAt(x.name),had='steps'in x;if(i<0){if(had)return true;far.push(x);return false}if(had){const z=fullOf(i),b=fKey(z.steps),f={};x.steps.forEach((q,k)=>{const w=z.steps[k];if(w&&w.n.join()===q.n.join()&&(q.f?q.f.join()!==b[k]:x.av>2&&b[k]))f[k]=q.f||0});if(Object.keys(f).length)x.fs=f;else delete x.fs;for(const k of HEAVY)delete x[k];x.div=z.div;x.ks=z.ks;x.u=z.u;x.meter=z.meter}x.av=4;unfold(x,i);return true});if(far.length)d.away=far;if(!d.items.length)d.items=[scale(0,'maj','r',1,1)];return d}
 function fullOf(i){const l=LIB[i],t=l[8],u=t[6],B=48*u,N=ntOf(l[0]),m=new Map();for(const q of N.P){const z=m.get(q.T)||{t:q.T/B,n:[],h:[],d:[],s:[],f:[]};z.n.push(q.p);z.h.push(HN[q.h]);z.d.push(Math.max(3,Math.round(q.d))/B);z.s.push(q.g);z.f.push(q.f);m.set(q.T,z)}
  const steps=[...m.values()].sort((a,b)=>a.t-b.t),G=N.gr;let gap=1;for(let k=0;k<G.length;k+=4){const h=HN[G[k]],z=steps.find(q=>q.t*B>=G[k+1]-1e-6&&q.h.includes(h)),g=G[k+2],a=G[k+3];if(z){z.gr=z.gr||{};(z.gr[h]=z.gr[h]||[]).push([Math.floor(g/7)*12+NAT[g%7]+a,g,a])}}
  for(const[hi,T,k]of N.ar){const h=HN[hi],z=m.get(T)||(k>4?steps.filter(q=>q.t*B<=T&&q.h.includes(h)).pop():null);if(z){z.a=z.a||{};(z.a[h]=z.a[h]||[]).push(k)}}

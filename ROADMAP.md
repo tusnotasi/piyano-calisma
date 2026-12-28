@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 130. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 131. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 129, commit `8818bc5` (130'dan önceki hâl).
+Son sağlam sürüm: 130, commit `350d35b` (131'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -66,3 +66,9 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - **Doğruluk:** nota ve akor adları bütün eserlerde denetlendi (90), 1746 hazırlık kartı tarandı (90).
 - **Güvenilirlik:** ikinci kopya (kasa), kendiliğinden kurtarma, birleştirerek yükleme ve geri alma, yedek hatırlatma, sorun özeti (91).
 - **Altyapı:** sınamalar, sürüm aracı ve bu belgeler depoya alındı (90 sonrası).
+
+## Ölçülüp karar verilenler (131)
+- Safari motorunda her ekrandaki her düğmeye gerçek dokunuş (telefon ve tablet, ~1500 dokunuş): sorun yok. Düğme stili değişmeden yinelenmesin.
+- Dışarıdan veri: aktarma bağlantısı ve nota dosyası tuzak denemesinden temiz geçti; elle değiştirilmiş yedekteki iki alan süzüldü (`suz`, `sinama/ozellik/kayit-guvenligi.js`).
+- İçerik güvenlik kuralı (CSP) eklenmedi: ses dinleme `blob:` adresinden yüklenir, Safari'de mikrofonu bozma riski buradan sınanamıyor; uygulamada dış kaynak yok.
+- Açılış hızı (işlemci 4 kat yavaş): boyama ~0,3 sn, hazır ~0,6 sn; 40 kayıtlı parçayla ~1,2 sn. Şimdilik iş gerektirmiyor.

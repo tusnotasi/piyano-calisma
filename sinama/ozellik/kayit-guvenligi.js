@@ -1,0 +1,24 @@
+// Dışarıdan gelen kayıt (elle değiştirilmiş yedek): her metin alanına tuzak konur, bütün ekranlar gezilir; hiçbiri çalışmamalı
+const{chromium,devices}=require('playwright');(async()=>{const V=process.env.CIKTI+'/',b=await chromium.launch(),c=await b.newContext(devices['iPad (gen 7)']),p=await c.newPage(),URL_='file://'+V+'spyB/index.html';const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,90)));p.on('dialog',d=>d.dismiss());
+await p.addInitScript(()=>{window.__x=window.__x||[]});const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);await p.goto(URL_);await bek(900);
+const gez=async()=>{const t=s=>J(s=>{try{document.querySelector(s)?.click()}catch{}},s).then(()=>bek(250));
+ for(const tab of['cal','alistir','ilerleme','ders','ekle']){await t('#nav [data-tab='+tab+']');}
+ await t('#nav [data-tab=cal]');const n=await J(()=>document.querySelectorAll('#list [data-s]').length);for(let i=0;i<Math.min(n,6);i++){await J(i=>{document.querySelector('#nav [data-tab=cal]').click();document.querySelectorAll('#list [data-s]')[i]?.click()},i);await bek(250);await t('#aracb');await t('#kipb');await J(()=>document.getElementById('kipd')?.close());await t('#nav [data-tab=ilerleme]')}
+ await t('#nav [data-tab=alistir]');await t('#bgw [data-y=s]');await t('#bgw [data-y=p]');await t('#qa');await J(()=>document.getElementById('atl')?.close());await t('#turk button');await J(()=>document.getElementById('tur')?.close());
+ for(const r of['pop','hep','fav']){await t('#nav [data-tab=ekle]');await t('#raf [data-r='+r+']')}
+ await J(()=>{const e=document.getElementById('lq');e.value='img';e.dispatchEvent(new Event('input'))});await bek(300);await J(()=>{const e=document.getElementById('lq');e.value='';e.dispatchEvent(new Event('input'))});
+ await t('#raf [data-r=hep]');const K=await J(()=>[...document.querySelectorAll('#lib [data-i]')].filter(e=>/onerror|img/.test(e.closest('.item')?.textContent||'')).map(e=>+e.dataset.i).slice(0,3));
+ for(const i of K){await J(i=>document.querySelector('#lib [data-i="'+i+'"]')?.click(),i);await bek(300);await J(()=>document.querySelectorAll('#card details').forEach(d=>d.open=true));await J(()=>document.getElementById('card').close());await J(i=>document.querySelector('#lib [data-l="'+i+'"]')?.click(),i);await bek(400);await t('#hnot');await J(()=>document.getElementById('card').close());await t('#nav [data-tab=ekle]')}
+ await t('#raf [data-r=fav]');await t('#rdb');await t('#rd [data-rd=x]');await t('#ksb');await bek(400)};
+const PAY=id=>'"\'><img src=x onerror="__x.push(\''+id+'\')">';
+{await J(async()=>{__D().trial=true;for(const ad of['Gnossienne','Vals, La min']){document.querySelector('#nav [data-tab=ekle]').click();document.querySelector('#raf [data-r=hep]').click();document.querySelector('#lib [data-l="'+__lib().findIndex(l=>l[0].startsWith(ad))+'"]').click();await new Promise(r=>setTimeout(r,200))}});await bek(1500);
+ const n=await J(PS=>{const PAY=new Function('return '+PS)();const K='piyano-calisma-1',o=JSON.parse(localStorage.getItem(K));const g=new Date(Date.now()-864e5).toISOString().slice(0,10);o.trial=true;
+  o.items.forEach((x,i)=>{x.hist=[{d:g,b:40,ok:true},{d:PAY('hist.d'),b:PAY('hist.b'),ok:true}];x.due=PAY('due');x.last=PAY('last')});const y=JSON.parse(JSON.stringify(o.items[0]));y.id='z1';y.name='Deneme '+PAY('items.name');delete y.full;delete y.av;y.steps=[{t:0,n:[60]},{t:1,n:[62]}];y.hist=[{d:g,b:40,ok:true}];y.due=g;o.items.push(y);
+  o.fav=[PAY('fav'),y.name];o.kus=PAY('kus');o.sight=PAY('sight');o.qw={[PAY('qw.k')]:3};o.nr=PAY('nr');o.mylev=PAY('mylev');o.tema=PAY('tema');o.hedef=PAY('hedef');o.tur={n:PAY('tur.n'),r:PAY('tur.r')};o.days={[g]:600,[PAY('days.k')]:PAY('days.v')};o.qlog={[g]:{[PAY('qlog.k')]:[PAY('qlog.v'),1]}};o.rz=[PAY('rz')];o.away=[{id:'a1',name:PAY('away.name'),full:1,av:4,cur:60,goal:90,hist:[],ok:0,bad:0,iv:0,due:g}];o.ders={bit:{[PAY('ders.bit')]:1},sr:{[PAY('ders.sr')]:PAY('ders.srv')}};
+  localStorage.setItem(K,JSON.stringify(o));
+  // açılan nota: kütüphane demetinin her metni tuzaklı
+  const L=JSON.parse(document.getElementById('tamlar').textContent);const t=JSON.parse(JSON.stringify(L.find(t=>t[16].x&&t[16].x.length)||L[0]));t[0]='Ozel '+PAY('nota.ad');t[1]=PAY('nota.seviye');for(const q of t[16].x||[])q[2]=PAY('nota.soz');Object.assign(t[16],{md:PAY('nota.md'),ho:PAY('nota.ho'),gnm:PAY('nota.gnm')});
+  localStorage.setItem(K+'-nota',JSON.stringify([{t,z:5},{t:[...t.slice(0,16),{...t[16]}],z:PAY('nota.z')}]));Storage.prototype.setItem=function(){};return o.items.length},String(PAY));
+ await p.reload();await bek(1500);await gez()}
+const X=[...new Set(await J(()=>__x))];const ok=(a,v,x)=>{console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};
+ok('kayıttaki hiçbir metin alanı kod çalıştırmıyor',!X.length,X);ok('sayfa hatası yok',!errs.length,errs.slice(0,5));console.log('kötü',(X.length?1:0)+(errs.length?1:0));await b.close()})();

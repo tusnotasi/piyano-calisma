@@ -12,4 +12,10 @@ await J(()=>document.getElementById('stop').click());await bek(2500);ok('durunca
 // metronomda da geçerli, seçim hatırlanır
 await J(()=>{document.getElementById('kipb').click();document.querySelector('#kipl [data-k=m]').click()});await basla();const m=await olc();ok('metronomda da gizli, taşmıyor',m.odak&&!m.klv&&m.tas<=1,m);
 await p.setViewportSize({width:810,height:1080});await bek(900);const d=await olc();ok('dik tutuşta klavye görünür, düğme yok',d.klv&&!d.dug,d);await p.setViewportSize({width:1080,height:810});await bek(900);await p.tap('#klvb');await bek(700);ok('göster: klavye geri',(await olc()).klv);
+// yan tutuşta başlamadan önce yazı alttaki çubuğun arkasında kalmaz; "Bu ne?" iki eli yan yana gösterir, düğmeleri görünür
+await J(()=>document.getElementById('stop').click());await bek(500);await J(()=>{document.getElementById('ktk')?.remove();scrollTo(0,0)});await sec();await bek(900);
+const y=await J(()=>[document.getElementById('msgrow').getBoundingClientRect().bottom,document.getElementById('trans').getBoundingClientRect().top]);ok('başlamadan önce yazı tam görünür',y[0]<=y[1]+1,y);
+await J(()=>{__sel(2,2)});await bek(300);await p.tap('#selq');await bek(500);
+const M=await J(()=>{const m=document.getElementById('merc'),E=[...m.querySelectorAll('.mel')].map(e=>({l:e.classList.contains('l'),x:Math.round(e.getBoundingClientRect().left),y:Math.round(e.getBoundingClientRect().top)}));const d=[...m.querySelectorAll('.mkd button')].every(b=>{const r=b.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h===b||b.contains(h)});return{E,d,yer:document.getElementById('merb').textContent}});
+const sol=M.E.find(e=>e.l),sag=M.E.find(e=>!e.l);ok('mercek: sol el solda, sağ el sağda, aynı hizada',M.E.length===2&&sol.x<sag.x&&Math.abs(sol.y-sag.y)<3,M);ok('mercek: dinle düğmeleri kaydırmadan görünür',M.d,M);await p.screenshot({path:V+'goruntu/yan-mercek.png'});
 console.log('kötü',kotu);await b.close()})()

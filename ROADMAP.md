@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 137. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 138. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 136, commit `bd35a82` (137'den önceki hâl).
+Son sağlam sürüm: 137, commit `e5eaa17` (138'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -72,4 +72,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - Dışarıdan veri: aktarma bağlantısı ve nota dosyası tuzak denemesinden temiz geçti; elle değiştirilmiş yedekteki iki alan süzüldü (`suz`, `sinama/ozellik/kayit-guvenligi.js`).
 - İçerik güvenlik kuralı (CSP) eklenmedi: ses dinleme `blob:` adresinden yüklenir, Safari'de mikrofonu bozma riski buradan sınanamıyor; uygulamada dış kaynak yok.
 - Açılış hızı (işlemci 4 kat yavaş): boyama ~0,3 sn, hazır ~0,6 sn; 40 kayıtlı parçayla ~1,2 sn. Şimdilik iş gerektirmiyor.
-- Tablette mikrofon açıkken çalma görünümü `odak` sınıfıdır, mikrofon kapalıyken ekran klavyeli `elk`: görsel sınamada ikisine de bak (137). Yan iPad piyanoda olası tutuş.
+- Tablette mikrofon açıkken çalma görünümü `odak` sınıfıdır, mikrofon kapalıyken ekran klavyeli `elk`: görsel sınamada ikisine de bak (137). Kullanıcı iPad'i piyanoda **yan** tutuyor (138'de söyledi): görsel denetimde önce yan tableti (1080×810) kullan.

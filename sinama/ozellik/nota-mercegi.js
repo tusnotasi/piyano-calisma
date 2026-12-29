@@ -19,6 +19,9 @@ for(const[n,d]of[['tel','iPhone 13'],['ipad','iPad (gen 7)'],['se','iPhone SE']]
  if(K.length>1){await J(k=>__duy([{p:k+12,v:70,hard:true,s:1}]),K[1]);ok(n+' mikrofonda sekizli farkı sayılır',await J(k=>merc.querySelector('.mkl [data-p="'+k+'"]').classList.contains('ok'),K[1]))}
  for(const k of K)await J(k=>__duy([{p:k,v:70,hard:true,s:1}]),k);ok(n+' hepsi basılınca kutlar',/hepsini bastın/.test(await msen()),await msen());await J(()=>__mikKapat());
  await p.tap('#merc [data-m=nota]');await bek(500);await p.tap('#merc [data-m=olcu]');await bek(700);ok(n+' dinle düğmeleri, pencere açık kalır',await acik());
+ // akor bölümü: notaların akordaki yeri ve akorun tondaki işi; akor dinletilir
+ const ak=await J(()=>merc.querySelector('.mak')?.innerText||'');ok(n+' akorun sesleri, tondaki işi, notaların yeri',/Akor:/.test(ak)&&/Bu parçada \(/.test(ak)&&/akorun (kökü|üçlüsü|beşlisi)/.test(ak),ak);await p.tap('#merc [data-m=akses]');await bek(500);ok(n+' akoru dinle: pencere açık',await acik());
+ const g=await J(()=>{for(let k=0;k<__act().steps.length;k++){const r=__mer(k).rol;if(r&&!r.yak&&r.not.some(v=>/geçit/.test(v[1]))){__merAc(k);return merc.querySelector('.mak').innerText}}return null});ok(n+' geçit notası anlatılır',/akorda yok: geçit notası/.test(g||''),g);
  if(await J(()=>!!document.querySelector('#merc [data-m=akor]'))){await p.tap('#merc [data-m=akor]');await bek(500);ok(n+' akor adı: atölyeye gider',await J(()=>!merc.open&&!!document.getElementById('atl')?.open));await J(()=>atl.close());await bek(200)}else{await p.tap('#merc [data-m=x]');await bek(200)}
  await J(()=>{if(!selbar.hidden)selx.click()});await dokun();await J(()=>selx.click());ok(n+' kapanınca seçim eskisi gibi çalışır',await J(()=>selbar.hidden));
  // iki ölçü seçiliyken "Bu ne?" yok

@@ -1,0 +1,24 @@
+// Yanlış tuş bir işaretle ilgiliyse nedeni söylenir (donanım, ölçü içi işaret, natürel); sonda unutulan işaret özetlenir
+const{chromium,devices}=require('playwright');(async()=>{const V=process.env.CIKTI+'/',b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let kotu=0;const ok=(a,v,x='')=>{if(!v)kotu++;console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};
+const c=await b.newContext(devices['iPad (gen 7) landscape']),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{kotu++;console.log('HATA',e.message)});await p.goto('file://'+V+'spyB/index.html');await p.waitForTimeout(800);const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);await J(()=>{__D().trial=true});
+// istenen türde işaret içeren ilk eseri aç ve seni beklerken o adıma kadar doğru çal
+const ac=tur=>J(async tur=>{const N=[0,2,4,5,7,9,11],L=__lib();for(let i=0;i<L.length;i++){if(!L[i][8]||L[i][5]===0)continue;document.querySelector('#nav [data-tab=ekle]').click();document.querySelector('#raf [data-r=hep]').click();const e=document.querySelector('#lib [data-l="'+i+'"]');if(!e)continue;e.click();const x=__act(),ks=x.ks||0;if(!ks)continue;const don=(ks>0?[3,0,4,1,5,2,6]:[6,2,5,1,4,0,3]).slice(0,Math.abs(ks));
+  const bul=[];for(let k=0;k<Math.min(x.steps.length,60);k++){const s=x.steps[k];if(!s.s||s.n.length!==1||s.gr||s.a)continue;const g=s.s[0],d=((g%7)+7)%7,a=s.n[0]-(Math.floor(g/7)*12+N[d]),sig=don.includes(d)?Math.sign(ks):0,uy=tur==='donanim'?a&&a===sig:tur==='naturel'?!a&&sig:a&&a!==sig;if(uy)bul.push({k,p:tur==='naturel'?s.n[0]+sig:s.n[0]-a,d})}
+  if(bul.length<(tur==='donanim'?2:1))continue;if(tur==='donanim'&&!bul.some((q,j)=>bul.some((w,m)=>m!==j&&w.d===q.d)))continue;return{ad:x.name,bul}}return null},tur);
+const basla=async()=>{await J(()=>{delete __cur().yr;document.getElementById('kipb').click();document.querySelector('#kipl [data-k=b]').click();run.click()});await p.waitForFunction(()=>__S()&&__S().mode==='step');await bek(300)};
+const kadar=k=>J(k=>{while(__S()&&__S().i<k){for(const q of __act().steps[__S().i].n){__note(q,70);__off(q)}}},k);
+const bas=q=>J(q=>{__note(q,70);__off(q)},q),yazi=()=>J(()=>document.getElementById('detail').textContent);
+for(const[tur,re]of[['donanim',/Donanımı unutma: bu parçada her (Do|Re|Mi|Fa|Sol|La|Si) (diyez|bemol), hemen (sağ|sol)daki tuş\./],['naturel',/natürel: donanımdaki (diyez|bemol) bu notada iptal/],['olcu',/ölçü sonuna kadar geçerli|işarete bak/]]){
+ const R=await ac(tur);ok(tur+': uygun eser bulundu',!!R);if(!R)continue;await basla();const q=R.bul[0];await kadar(q.k);await bas(q.p);await bek(300);ok(tur+' nedeni söylenir ('+R.ad.slice(0,28)+')',re.test(await yazi()),await yazi());
+ if(tur==='donanim'){const w=R.bul.find((v,j)=>j&&v.d===q.d)||R.bul[1];await kadar(w.k);await bas(w.p);await bek(200);
+  // aynı hata sürünce çıkan ipucunda da neden kalır
+  await bas(w.p);await bek(200);await bas(w.p);await bek(300);ok('yinelenen yanlışta neden kaybolmaz',/Donanımı unutma/.test(await yazi()),await yazi());
+  // ilgisiz yanlış tuşta eski yönlendirme sürer
+  const z=await J(()=>{const s=__act().steps[__S().i];const y=s.n[0]+5;__note(y,70);__off(y);return 1});await bek(200);ok('ilgisiz yanlışta yer tarifi sürer',/Aradığımız|Kartta|Klavyede pembe/.test(await yazi())&&!/Donanım/.test(await yazi()),await yazi());
+  await J(()=>{for(let k=0;k<3000&&__S()&&__S().mode==='step';k++){for(const q of __act().steps[__S().i].n){__note(q,70);__off(q)}}});await bek(1200);ok('sonda unutulan işaret özetlenir',/(diyezini|bemolünü) 4 kez unuttun: başlamadan önce donanıma bak\./.test(await yazi()),await yazi());await p.screenshot({path:V+'goruntu/isaret.png'})}
+ await J(()=>{if(__S())document.getElementById('stop').click();document.getElementById('ktk')?.remove()});await bek(300)}
+// metronomla da aynı özet
+{const R=await ac('donanim');await J(()=>{delete __cur().yr;__setPart('b',0,7);document.getElementById('kipb').click();document.querySelector('#kipl [data-k=m]').click();const e=document.getElementById('bpm');e.value=90;e.dispatchEvent(new Event('change'));run.click()});await p.waitForFunction(()=>__S()&&__S().mode==='run');
+ await J(async()=>{const me=__S(),x=__act(),B=60000/me.bpm,N=[0,2,4,5,7,9,11],ks=x.ks,don=(ks>0?[3,0,4,1,5,2,6]:[6,2,5,1,4,0,3]).slice(0,Math.abs(ks));for(const s of x.steps){const t=me.at+__gz(x,s.t)*B;while(performance.now()<t)await new Promise(r=>setTimeout(r,6));s.n.forEach((q,j)=>{let v=q;if(s.s){const g=s.s[j],d=((g%7)+7)%7,a=q-(Math.floor(g/7)*12+N[d]);if(a&&don.includes(d)&&Math.sign(ks)===a)v=q-a}__note(v,70,performance.now());setTimeout(()=>__off(v),90)})}});
+ await p.waitForFunction(()=>!__S()||__S().mode!=='run',null,{timeout:40000});await bek(1500);ok('metronomda da unutulan işaret söylenir ('+R.ad.slice(0,28)+')',/(diyezini|bemolünü) \d+ kez unuttun/.test(await yazi()),await yazi())}
+console.log('kötü',kotu);await b.close()})()

@@ -1,4 +1,7 @@
 # yayına yalnız uygulamanın kendisi girer
+.*
 sinama
 arac
 *.md
+wrangler.jsonc
+node_modules

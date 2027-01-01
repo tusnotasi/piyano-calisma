@@ -320,6 +320,27 @@ section[data-raf=pop] #lfw,section[data-raf=pop] #low,section[data-raf=not] #lfi
 section[data-raf=set] :is(#lfil,#lfw,#low,#lob,#kendi,#telif,#kendig){display:none!important}
 #lib.vit .setb{grid-column:1/-1}
 @media(max-width:340px){#raf button{font-size:11.5px;padding:6px 0;letter-spacing:-.01em}}
+#szk{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}#szk[hidden]{display:none}
+#szk button{border:0;border-radius:20px;min-height:40px;padding:6px 14px;background:var(--tint);color:var(--ink);font-weight:600}
+#szk button[aria-pressed=true]{background:var(--fill);color:#fff}
+#szl .szr{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+#szl .szr>button:first-child,#szl .szr>div{all:unset;flex:1;min-width:0;display:block;padding:11px 0;cursor:pointer}
+#szl .szr>div{cursor:default}
+#szl .szr>button:first-child:focus-visible{outline:3px solid var(--red)}
+#szl .szr>button:first-child:hover b{color:var(--red)}
+#szl .szd{flex:none;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:var(--tint);position:relative}
+#szl .szd::before{content:"";position:absolute;left:17px;top:14px;border:8px solid transparent;border-left:13px solid var(--red);border-right:0}
+#szl .szd[data-on]{background:var(--fill)}
+#szl .szd[data-on]::before{left:15px;top:15px;width:14px;height:14px;border:0;border-radius:3px;background:#fff}
+#szl.kart{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+#szl.kart .szc{border:0;border-radius:18px;background:var(--tint);color:var(--ink);padding:16px;text-align:left;display:grid;gap:3px;align-content:start;cursor:pointer}
+#szl.kart .szc i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;margin-bottom:8px;background:var(--fill);color:#fff;font:600 24px/1 var(--serif);font-style:normal}
+#szl.kart .szc:nth-child(6n+2) i{background:#1f6f62}#szl.kart .szc:nth-child(6n+3) i{background:#2f5aa8}#szl.kart .szc:nth-child(6n+4) i{background:#6b3f9e}#szl.kart .szc:nth-child(6n+5) i{background:#a8601f}#szl.kart .szc:nth-child(6n+6) i{background:#8a2a55}
+#szl.kart .szc:nth-child(6) i,#szl.kart .szc:nth-child(7) i{font-size:16px}
+#szl.kart .szc b{font:600 19px/1.2 var(--serif)}#szl.kart .szc span{display:block;font-size:14px;color:var(--soft);line-height:1.4}#szl.kart .szc small{font-weight:700;font-size:13.5px;margin-top:4px}
+#derl{gap:0 20px}#derl>div{min-width:0}
+@media(max-width:700px){#derl{display:flex;flex-direction:column}#derl>div{display:contents}#szl.kart{grid-template-columns:1fr 1fr;gap:10px}#szl.kart .szc{padding:13px;min-width:0}#szl.kart .szc b{font-size:17px}#szl.kart .szc span{font-size:13px;overflow-wrap:anywhere}}
+#szl.kart .szc:nth-child(2) i{font-size:17px}
 </style></head><body>
 <div id="upd" role="status" hidden><span id="updt"></span><button id="updgo">Yenile</button><button id="updx" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <section id="stage" class="band"><div class="in">
@@ -345,7 +366,7 @@ section[data-raf=set] :is(#lfil,#lfw,#low,#lob,#kendi,#telif,#kendig){display:no
 <p class="soft">iPhone ve iPad’de Safari ile Chrome piyanoyu göremez. Kabloyla bağlamak için bu sayfayı Web MIDI destekleyen bir tarayıcı uygulamasında, internet adresi üzerinden açman gerekir. Kablosuz yol: “Mikrofonla dinle” Safari’de de çalışır; piyanonun sesi kulaklığa değil hoparlöre verilmeli. Ses telefonda işlenir, kaydedilmez ve hiçbir yere gönderilmez. Metronomu duymuyorsan sessiz modu kapat, sesin piyanodan çıkıp çıkmadığına da bak.</p></details>
 </div></section>
 <main class="band"><div class="in cols">
-<div><section data-t="ders"><h2>Dersler</h2><div id="dhero"></div><div id="derl"></div><h2>Sözlük</h2><p class="soft">Uygulamada altı noktalı bir terim görürsen dokun, açıklaması çıkar.</p><input id="szq" type="search" placeholder="Terim ara: majör, gam, legato" aria-label="Terim ara" autocomplete="off"><div id="szl"></div></section><section data-t="alistir" class="bgs"><div class="bgb"><div><h2 id="bgs">Bugün</h2><p id="bgt"></p></div><div id="hafta" role="img"></div></div><div id="tkr" hidden></div><div id="smd" hidden></div><div id="yk" role="status" hidden></div><div id="yolk" hidden><div><b>Yolculuk</b><small></small><em></em><i aria-hidden="true"><i></i></i></div><button data-o="oyna">Oyna</button><button data-o="harita">Harita</button></div><details id="neler"><summary><b>Neler yapabilirsin?</b><span>Dokunup dene</span></summary><ul><li><div><b>Notaya sor</b><small>Adı, süresi, sayımı, akordaki yeri</small></div><button data-n="sor">Göster</button></li><li><div><b>Ölçüye bak</b><small>Daha önce geçti mi, eller ne yapıyor</small></div><button data-n="olcu">Göster</button></li><li><div><b>Akorun adı nereden gelir?</b><small>Tuşlara basarak gör</small></div><button data-n="akor">Aç</button></li><li><div><b>Bildiğin parçayı baştan sona çal</b><small>Hız senin, ekranda büyük nota</small></div><button data-n="izle">Hazırla</button></li><li><div><b>Kayıtlarını koru</b><small>Geçmişin yalnız bu cihazda</small></div><button data-n="yedek">Yedek</button></li></ul><p class="soft">Tableti yan tutup çalarken “Klavyeyi gizle” ile nota büyür. Yanlış bastığında nedenini notanın altında okursun.</p></details><div id="bgw" role="group" aria-label="Neredesin?"><button data-y="p">Piyano başında</button><button data-y="s">Piyanosuz</button></div></section><section data-t="alistir" class="today"><div id="resume" hidden><div class="rsx"><div class="hd"><p id="dpe">Bugünün programı</p><select id="total" aria-label="Süre"><option value="10">10 dakika</option><option value="15">15 dakika</option><option value="20">20 dakika</option><option value="30">30 dakika</option><option value="45">45 dakika</option><option value="60">60 dakika</option></select></div><div id="rst"></div><span class="dpz"><span>Eseri değiştir</span><select id="dpx" aria-label="Eseri değiştir"></select></span><div class="mt"><span id="rsp"></span></div><p id="rsi"></p><ol id="dpl"></ol><div class="cb"><button id="dpgo" class="go">Başla</button><button id="rsgo">Eseri aç</button></div><button id="dpac" type="button" aria-expanded="false">Planı göster</button></div><div class="kb" aria-hidden="true"></div></div><div id="keyf" hidden><h3>Keyifle çal</h3><p>Puan yok, hata saymak yok. Yalnız nota ve sen.</p><div id="keyl"></div></div><div class="td"><div class="hd"><h2>Piyanosuz çalışma</h2><div id="dring" role="img"></div></div><p id="streak" class="soft"></p><label id="sslb"><input id="sssz" type="checkbox"><span><b>Sessiz çalışıyorum</b><small>Ses çıkmaz, çalan müziğin kesilmez. Duymayı gerektiren işler listeden kalkar.</small></span></label><ul id="tasks"></ul><button id="tnow" class="go">Başla</button><label style="margin-top:18px;color:var(--soft)">Seviyem <select id="mylev"><option value="">Kendim seçerim</option><option value="1">Başlangıç</option><option value="2">Orta</option><option value="3">İleri</option></select></label></div></section>
+<div><section data-t="ders"><h2>Dersler</h2><div id="dhero"></div><div id="derl"></div><h2>Sözlük</h2><p class="soft">Uygulamada altı noktalı bir terim görürsen dokun, açıklaması çıkar.</p><input id="szq" type="search" placeholder="Terim ara: majör, gam, legato" aria-label="Terim ara" autocomplete="off"><div id="szk" role="group" aria-label="Sözlük konuları" hidden></div><div id="szl"></div></section><section data-t="alistir" class="bgs"><div class="bgb"><div><h2 id="bgs">Bugün</h2><p id="bgt"></p></div><div id="hafta" role="img"></div></div><div id="tkr" hidden></div><div id="smd" hidden></div><div id="yk" role="status" hidden></div><div id="yolk" hidden><div><b>Yolculuk</b><small></small><em></em><i aria-hidden="true"><i></i></i></div><button data-o="oyna">Oyna</button><button data-o="harita">Harita</button></div><details id="neler"><summary><b>Neler yapabilirsin?</b><span>Dokunup dene</span></summary><ul><li><div><b>Notaya sor</b><small>Adı, süresi, sayımı, akordaki yeri</small></div><button data-n="sor">Göster</button></li><li><div><b>Ölçüye bak</b><small>Daha önce geçti mi, eller ne yapıyor</small></div><button data-n="olcu">Göster</button></li><li><div><b>Akorun adı nereden gelir?</b><small>Tuşlara basarak gör</small></div><button data-n="akor">Aç</button></li><li><div><b>Bildiğin parçayı baştan sona çal</b><small>Hız senin, ekranda büyük nota</small></div><button data-n="izle">Hazırla</button></li><li><div><b>Kayıtlarını koru</b><small>Geçmişin yalnız bu cihazda</small></div><button data-n="yedek">Yedek</button></li></ul><p class="soft">Tableti yan tutup çalarken “Klavyeyi gizle” ile nota büyür. Yanlış bastığında nedenini notanın altında okursun.</p></details><div id="bgw" role="group" aria-label="Neredesin?"><button data-y="p">Piyano başında</button><button data-y="s">Piyanosuz</button></div></section><section data-t="alistir" class="today"><div id="resume" hidden><div class="rsx"><div class="hd"><p id="dpe">Bugünün programı</p><select id="total" aria-label="Süre"><option value="10">10 dakika</option><option value="15">15 dakika</option><option value="20">20 dakika</option><option value="30">30 dakika</option><option value="45">45 dakika</option><option value="60">60 dakika</option></select></div><div id="rst"></div><span class="dpz"><span>Eseri değiştir</span><select id="dpx" aria-label="Eseri değiştir"></select></span><div class="mt"><span id="rsp"></span></div><p id="rsi"></p><ol id="dpl"></ol><div class="cb"><button id="dpgo" class="go">Başla</button><button id="rsgo">Eseri aç</button></div><button id="dpac" type="button" aria-expanded="false">Planı göster</button></div><div class="kb" aria-hidden="true"></div></div><div id="keyf" hidden><h3>Keyifle çal</h3><p>Puan yok, hata saymak yok. Yalnız nota ve sen.</p><div id="keyl"></div></div><div class="td"><div class="hd"><h2>Piyanosuz çalışma</h2><div id="dring" role="img"></div></div><p id="streak" class="soft"></p><label id="sslb"><input id="sssz" type="checkbox"><span><b>Sessiz çalışıyorum</b><small>Ses çıkmaz, çalan müziğin kesilmez. Duymayı gerektiren işler listeden kalkar.</small></span></label><ul id="tasks"></ul><button id="tnow" class="go">Başla</button><label style="margin-top:18px;color:var(--soft)">Seviyem <select id="mylev"><option value="">Kendim seçerim</option><option value="1">Başlangıç</option><option value="2">Orta</option><option value="3">İleri</option></select></label></div></section>
 <section data-t="cal"><h2>Çalıştıkların</h2><p id="lhint">Birine dokun, yukarıda açılsın.</p><div id="list"></div><p id="undo" hidden><button id="undob">Silmeyi geri al</button></p></section>
 
 <section data-t="ilerleme"><h2>İlerleme</h2><div id="pnew" hidden><p>Burası çaldıkça dolacak: hızının yükselişi, çalıştığın günler ve parçaların.</p><button class="go" id="pgo">İlk çalışına başla</button></div><div id="kpi"></div><div id="iz" hidden></div><div id="nro" hidden></div><div class="pg"><div><h3 id="ptitle"></h3><div id="prog"></div><div id="takes" class="row" style="margin:12px 0" hidden><button id="tfirst"></button><button id="tlast"></button></div></div><div><h3>Son 14 gün</h3><div id="cal" role="img"></div><p id="caln" class="soft"></p><p id="days" class="soft"></p><p id="weakn"></p></div></div><div id="repw" hidden><h3>Repertuvarın</h3><div id="rep"></div></div>
@@ -420,7 +441,7 @@ for(const x of D.items){const m=x.name.match(/^(\S+) (majör gam|armonik minör 
 let name='',ctx,S=null,marks=null,lo=48,hi=84,deleted=null,again;
 const down=new Set();
 const SN={A:9,C:0,Ds:3,Fs:6},SF=['A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6','Fs6','A6','C7'],bank=new Map();let loading;
-const VER=146,local=location.protocol==='file:';let sndErr='';
+const VER=147,local=location.protocol==='file:';let sndErr='';
 let failAt=-1e9;function loadPiano(){if(loading)return loading;if(performance.now()-failAt<5000)return Promise.resolve();$('snd').textContent='Piyano sesi yükleniyor…';sndErr='';return loading=(async()=>{const mid=n=>Math.abs(+n.slice(-1)-4),q=SF.filter(n=>!bank.has(key(n))).sort((a,b)=>mid(a)-mid(b));
  const dec=(c,a)=>new Promise((ok,no)=>{const z=c.decodeAudioData(a,ok,no);if(z&&z.catch)z.catch(no)});let off=null;try{off=new OfflineAudioContext(2,44100,44100)}catch{}
  const one=async()=>{while(q.length){const n=q.shift();for(let k=0;k<2;k++)try{const a=await fetch('piyano/'+n+'.mp3');if(!a.ok)throw Error('dosya '+a.status);const b=await a.arrayBuffer();let u;try{if(!off)throw 0;u=await dec(off,b.slice(0))}catch(e){if(!ctx)throw e;u=await dec(ctx,b)}bank.set(key(n),u);break}catch(e){sndErr=String(e&&(e.message||e.name)||e).slice(0,80)}}};
@@ -1800,100 +1821,100 @@ oz:['Parmak, kulak, göz, akıl','Başlangıç noktaları koy','Deşifrede durma
 const SZL=[
 ['Akor','Birlikte duyulan en az üç nota. En yalın hâli kök, üçlü ve beşlidir: Do, Mi, Sol.','akor','T72 C4 E4 G4 C4+E4+G4:3',{k:'C4 E4 G4',l:'Do Mi Sol'}],
 ['Alberti bası','Sol elde akorun notalarını Do Sol Mi Sol sırasıyla kırarak çalmak.','arpej','T84 C3:.5 G3:.5 E3:.5 G3:.5 C3:.5 G3:.5 E3:.5 G3:.5'],
-['Alt çeken','Gamın dördüncü derecesi (subdominant). Evden çıkıp yola koyulma hissi verir.','ucakor'],
+['Alt çeken','Gamın dördüncü derecesi (subdominant). Evden çıkıp yola koyulma hissi verir.','ucakor',"T66 C4+E4+G4 C4+F4+A4:2 C4+E4+G4:3"],
 ['Anahtar','Portenin başındaki işaret. Hangi çizginin hangi nota olduğunu söyler: sol anahtarı, fa anahtarı.','porte'],
 ['Aralık','İki nota arasındaki uzaklık. İki uç da sayılır: Do’dan Mi’ye üçlü.','aralik','T72 C4 E4 C4+E4:2'],
-['Arıza','Donanımda olmayan, notanın önüne sonradan konan diyez, bemol ya da natürel. Ölçünün sonuna kadar geçerlidir.','ariza'],
+['Arıza','Donanımda olmayan, notanın önüne sonradan konan diyez, bemol ya da natürel. Ölçünün sonuna kadar geçerlidir.','ariza',"T80 F4 F#4:2 F4:2"],
 ['Armonik minör','Yedinci notası yarım ses yükseltilmiş minör gam. Eve çekimi güçlendirir: La minörde Sol♯.','harmonik','T116 A3 B3 C4 D4 E4 F4 G#4 A4:2',{k:'A3 B3 C4 D4 E4 F4 G#4 A4',r:'A3 A4'}],
 ['Arpej','Akorun notalarını birlikte değil, sırayla ve genişçe çalmak.','arpej','T100 C4 E4 G4 C5 G4 E4 C4:2',{k:'C4 E4 G4 C5'}],
-['Artikülasyon','Notaların birbirine nasıl bağlandığı: bağlı (legato), kesik (staccato), vurgulu.','dokunus'],
+['Artikülasyon','Notaların birbirine nasıl bağlandığı: bağlı (legato), kesik (staccato), vurgulu.','dokunus',"T96 C4=1.1 D4=1.1 E4=1.1 F4=1.1 G4:2 - C4' D4' E4' F4' G4'"],
 ['Artmış akor','İki kez 4 yarım ses: Do, Mi, Sol♯. Havada asılı duyulur.','eksilmis','T60 C4+E4+G#4:3',{k:'C4 E4 G#4'}],
-['Bas','En kalın ses. Piyanoda genelde sol elin en alttaki notasıdır.','eslik'],
-['Bekar','Natürelin öbür adı.','diyez'],
+['Bas','En kalın ses. Piyanoda genelde sol elin en alttaki notasıdır.','eslik',"T72 C2 E4+G4 G2 E4+G4 C2:2"],
+['Bekar','Natürelin öbür adı.','diyez',"T80 F#4:2 F4:2"],
 ['Bemol (♭)','Notayı yarım ses kalınlaştırır. Si♭, Si’nin hemen solundaki tuştur.','diyez','T76 B4 Bb4:2',{k:'Bb4',l:'Si♭'}],
 ['Beşliler çemberi','On iki tonu, komşuları birbirine en yakın olacak şekilde dizen çember. Sağa her adımda bir diyez eklenir.','besli'],
-['Biçim','Parçanın planı. En yaygını A B A: başla, uzaklaş, eve dön.','bicim'],
-['Birlik','Dört vuruş süren nota. İçi boştur, sapı yoktur.','deger'],
+['Biçim','Parçanın planı. En yaygını A B A: başla, uzaklaş, eve dön.','bicim',"T100 E4 F4 G4:2 G4 A4 B4:2 E4 F4 G4:2"],
+['Birlik','Dört vuruş süren nota. İçi boştur, sapı yoktur.','deger',"T88 X x x x | C5:4"],
 ['BPM','Dakikadaki vuruş sayısı. 60: saniyede bir vuruş.','vurus','T60 X x x x'],
-['Cümle bağı','Farklı notaların üstündeki uzun yay. Hepsini tek nefeste, bağlı çal der.','cumle'],
+['Cümle bağı','Farklı notaların üstündeki uzun yay. Hepsini tek nefeste, bağlı çal der.','cumle',"T84 E4=1.1 F4=1.1 G4:2 - D4=1.1 E4=1.1 C4:2"],
 ['Crescendo (cresc.)','Giderek güçlen. Açılan bir çatalla da gösterilir.','nuans','T120 @30 C4 @45 D4 @65 E4 @90 F4 @120 G4 @155 A4:2'],
 ['Çarpma notası','Ana notanın hemen önüne sıkıştırılan küçük nota. Sayıma girmez.','susleme','T72 (B4)C5:2 (D5)E5:2'],
-['Çeken','Dominantın Türkçe adı: gamın beşinci derecesi.','ev'],
+['Çeken','Dominantın Türkçe adı: gamın beşinci derecesi.','ev',"T66 C4+E4+G4 B3+D4+G4:2 C4+E4+G4:3"],
 ['Çevrim','Aynı akorun notalarını başka sıraya dizmek: Mi Sol Do da Do majördür.','cevrim','T72 C4+E4+G4:2 E4+G4+C5:2 G4+C5+E5:2'],
 ['Da capo (D.C.)','Baştan. “D.C. al Fine”: başa dön, Fine yazan yerde bitir.','bicim'],
-['Derece','Gamın her notasının sıra numarası. Do majörde Do 1, Sol 5’tir.','ev'],
+['Derece','Gamın her notasının sıra numarası. Do majörde Do 1, Sol 5’tir.','ev',"T80 C4 D4 E4 F4 G4 A4 B4 C5:2"],
 ['Deşifre','İlk kez gördüğün bir notayı durmadan çalmak.','ezber'],
 ['Diminuendo (dim.)','Giderek hafifle. Kapanan bir çatalla da gösterilir; decrescendo ile aynı anlamdadır.','nuans','T120 @155 A4 @120 G4 @90 F4 @65 E4 @45 D4 @30 C4:2'],
 ['Diyez (♯)','Notayı yarım ses inceltir. Fa♯, Fa’nın hemen sağındaki tuştur.','diyez','T76 F4 F#4:2',{k:'F#4',l:'Fa♯'}],
-['Dizi','Gamın öbür adı.','gam'],
+['Dizi','Gamın öbür adı.','gam',"T100 C4 D4 E4 F4 G4 A4 B4 C5:2"],
 ['Dolap','Tekrar çizgisinden önceki 1. ve 2. köşeli ayraç. İlk seferde birincisi, ikincide ikincisi çalınır.','bicim'],
 ['Dominant','Gamın beşinci derecesi ve onun üstündeki akor. Eve dönmek isteyen gerilimi kurar.','ev','T60 G3+B3+D4+F4:2 C3+G3+C4+E4:3'],
 ['Donanım','Satır başındaki diyezler ya da bemoller. Bütün parça boyunca geçerlidir.','donanim',null,{n:'G4 A4 B4 G4',ks:1}],
-['Dörtlük','Bir vuruş süren nota. İçi dolu, saplı, kuyruksuz.','deger'],
-['Durak (fermata)','Notanın üstündeki yarım daire ve nokta. O notayı içinden geldiği kadar uzat.','cumle'],
+['Dörtlük','Bir vuruş süren nota. İçi dolu, saplı, kuyruksuz.','deger',"T88 X x x x | C5 C5 C5 C5"],
+['Durak (fermata)','Notanın üstündeki yarım daire ve nokta. O notayı içinden geldiği kadar uzat.','cumle',"T84 C5 D5 E5:3 - D5 C5:2"],
 ['Ek çizgi','Porteye sığmayan notalar için çizilen küçük çizgi.','ekcizgi',null,{n:'A5:2 C6:2',nt:1,l:'La Do'}],
-['Eksen','Toniğin Türkçe adı: gamın birinci derecesi, ev.','ev'],
+['Eksen','Toniğin Türkçe adı: gamın birinci derecesi, ev.','ev',"T72 C4+E4+G4 B3+D4+G4 C4+E4+G4:3"],
 ['Eksik ölçü','Parçanın başındaki, ilk güçlü vuruşa hazırlayan yarım ölçü.','eksik','T100 X x x X x x X x x | -:2 G4:.75 G4:.25 A4 G4 C5 B4:2 -'],
 ['Eksilmiş akor','İki kez 3 yarım ses: Si, Re, Fa. Dar ve gergin duyulur.','eksilmis','T60 B3+D4+F4:3',{k:'B3 D4 F4',r:'B3 B4'}],
-['Eşlik','Ezginin altındaki destek. Ezgiden daha hafif çalınır.','eslik'],
+['Eşlik','Ezginin altındaki destek. Ezgiden daha hafif çalınır.','eslik',"T100 E4 E4 F4 G4 G4 F4 E4 D4 | @55 C3+E3+G3:4 C3+E3+G3:2 B2+D3+G3:2"],
 ['Etüt','Belirli bir tekniği çalıştırmak için yazılmış parça.'],
-['Ezgi (melodi)','Parçanın şarkı gibi söyleyebileceğin sesi. Genelde sağ elin en üst notasıdır.','eslik'],
+['Ezgi (melodi)','Parçanın şarkı gibi söyleyebileceğin sesi. Genelde sağ elin en üst notasıdır.','eslik',"T100 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2"],
 ['Fa anahtarı','Genelde sol elin anahtarı. İki noktası, Fa’nın durduğu dördüncü çizgiyi gösterir.','porte',null,{L:'F3:4',nt:1,l:'Fa'}],
 ['Fine','Son. D.C. al Fine yazan parçalarda bitiş yeri.','bicim'],
 ['Forte (f)','Kuvvetli. ff çok kuvvetli, mf orta kuvvetli.','nuans','T80 @150 C4+E4+G4:2'],
 ['Gam','Parçanın kullandığı yedi notanın kalından inceye sıralanmışı. İlk nota evdir.','gam','T120 C4 D4 E4 F4 G4 A4 B4 C5:2',{k:'C4 D4 E4 F4 G4 A4 B4 C5',l:'Do Re Mi Fa Sol La Si Do'}],
-['Geçki (modülasyon)','Parçanın ortada başka bir tona geçmesi. Genelde sonunda eve döner.','besli'],
+['Geçki (modülasyon)','Parçanın ortada başka bir tona geçmesi. Genelde sonunda eve döner.','besli',"T72 C4+E4+G4 C4+E4+A4 C4+D4+F#4 B3+D4+G4:3"],
 ['Grupetto','Notanın çevresinde küçük bir tur: üstteki, nota, alttaki, nota.','susleme','T60 D5:.18 C5:.18 B4:.18 C5:1.8'],
-['Hece bağı','Uzatma bağının öbür adı.','sus'],
-['İkilik','İki vuruş süren nota. İçi boş, saplı.','deger'],
+['Hece bağı','Uzatma bağının öbür adı.','sus',"T80 X x x x | C5:3 D5"],
+['İkilik','İki vuruş süren nota. İçi boş, saplı.','deger',"T88 X x x x | C5:2 C5:2"],
 ['İlgili minör','Aynı donanımı paylaşan minör ton. Majörden üç yarım ses aşağıdadır: Do majör ile La minör.','tonbul','T76 C4+E4+G4:2 A3+C4+E4:3'],
-['İnvansiyon','Bach’ın iki elin eşit konuştuğu kısa parçaları.','eslik'],
+['İnvansiyon','Bach’ın iki elin eşit konuştuğu kısa parçaları.','eslik',"T76 -:.25 C5:.25 D5:.25 E5:.25 F5:.25 D5:.25 E5:.25 C5:.25 G5:.5 C6:.5 B5:.5 C6:.5 | -:2 -:.25 C3:.25 D3:.25 E3:.25 F3:.25 D3:.25 E3:.25 C3:.25"],
 ['Kadans','Cümlenin kapanışı. V’ten I’e varırsa nokta, V’te durursa virgül gibidir.','yedili','T56 G3+B3+D4+F4:2 C3+C4+E4+G4:3'],
 ['Kırık akor','Akorun notalarını sırayla çalmak.','arpej','T84 C4:.5 E4:.5 G4:.5 E4:.5 C4:.5 E4:.5 G4:.5 E4:.5'],
 ['Kiriş','Yan yana kısa notaları birleştiren kalın çizgi. Tek çizgi sekizlik, çift çizgi onaltılık.','deger',null,{n:'C5:.5 C5:.5 C5:.25 C5:.25 C5:.25 C5:.25 C5:2'}],
-['Kök','Akorun adını aldığı temel nota. Do majör akorunun kökü Do’dur.','akor'],
+['Kök','Akorun adını aldığı temel nota. Do majör akorunun kökü Do’dur.','akor',"T72 C4:2 - C4+E4+G4:3"],
 ['Legato','Bağlı çal: bir parmak kalkarken öbürü basar.','dokunus','T96 E4=1.12 F4=1.12 G4=1.12 E4=1.12 D4=1.12 C4:2'],
 ['Majör','Açık ve parlak duyulan ton ya da akor. Üçüncü notası kökten 4 yarım ses yukarıdadır.','minor','T72 C4 E4 G4 C4+E4+G4:3',{k:'C4 E4 G4',st:'4 3'}],
 ['Melodik minör','Çıkarken 6. ve 7. notaları yükselen, inerken eski hâline dönen minör gam.','harmonik','T120 A3 B3 C4 D4 E4 F#4 G#4 A4 G4 F4 E4 D4 C4 B3 A3:2'],
-['Menuet','Üç vuruşlu, zarif bir saray dansı.','olcu'],
+['Menuet','Üç vuruşlu, zarif bir saray dansı.','olcu',"T120 D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4"],
 ['Metronom','Vuruşları düzenli tıklatan araç. Hızı BPM ile ayarlanır.','vurus','T92 X x x x X x x x'],
-['Mezzo (m)','Orta. mp orta hafif, mf orta kuvvetli.','nuans'],
+['Mezzo (m)','Orta. mp orta hafif, mf orta kuvvetli.','nuans',"T96 @55 C4 E4 G4:2 - @100 C4 E4 G4:2"],
 ['Minör','Koyu ve içli duyulan ton ya da akor. Üçüncü notası kökten 3 yarım ses yukarıdadır.','minor','T72 C4 Eb4 G4 C4+Eb4+G4:3',{k:'C4 Eb4 G4',st:'3 4'}],
 ['Mordent','Nota, altındaki, nota: kısacık bir süs.','susleme','T60 C5:.12 B4:.12 C5:1.6'],
-['Natürel (♮)','Diyezi ya da bemolü kaldırır, notayı düz hâline döndürür.','diyez'],
-['Noktalı nota','Yanındaki nokta süresini yarısı kadar uzatır. Noktalı ikilik 3 vuruştur.','sus'],
+['Natürel (♮)','Diyezi ya da bemolü kaldırır, notayı düz hâline döndürür.','diyez',"T80 F#4:2 F4:2"],
+['Noktalı nota','Yanındaki nokta süresini yarısı kadar uzatır. Noktalı ikilik 3 vuruştur.','sus',"T80 X x x x | C5:1.5 C5:.5 C5:2"],
 ['Nüans','Sesin hafifliği ve kuvveti: p, mf, f, cresc. gibi.','nuans','T100 @30 C4 @60 E4 @100 G4 @155 C5:2'],
 ['Oktav','Aynı adı taşıyan iki komşu nota arasındaki uzaklık: sekizli.','oktav','T72 C4 C5 C4+C5:2',{k:'C4 C5',l:'Do Do'}],
-['Onaltılık','Çeyrek vuruş süren nota. Bir vuruşa dört tane sığar, iki kuyruğu vardır.','deger'],
+['Onaltılık','Çeyrek vuruş süren nota. Bir vuruşa dört tane sığar, iki kuyruğu vardır.','deger',"T66 X x x x | C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25 C5:.25"],
 ['Op. (opus)','Bestecinin eser numarası. Op. 15 No. 7: on beşinci eserin yedinci parçası. BWV Bach’ın, K. Mozart’ın listesidir.'],
 ['Orta Do','Klavyenin ortasındaki Do. İki portenin arasındaki küçük çizgide yazılır.','oktav','C4:2',{k:'C4',l:'Do'}],
-['Ölçü','İki dikey çizginin arası. Her ölçüde aynı sayıda vuruş vardır.','olcu'],
-['Ölçü sayısı','Baştaki iki rakam: üstteki ölçüde kaç vuruş olduğunu, alttaki neyin bir vuruş sayıldığını söyler.','olcu'],
+['Ölçü','İki dikey çizginin arası. Her ölçüde aynı sayıda vuruş vardır.','olcu',"T100 X x x x X x x x | C4 D4 E4 F4 G4:4"],
+['Ölçü sayısı','Baştaki iki rakam: üstteki ölçüde kaç vuruş olduğunu, alttaki neyin bir vuruş sayıldığını söyler.','olcu',"T112 X x x X x x - X x x x X x x x"],
 ['Parmak geçişi','El kayarken başparmağın alttan, öbür parmakların üstten geçmesi.','gampar'],
 ['Parmak numarası','Başparmak 1, serçe parmak 5. İki elde de böyledir.','otur'],
-['Pedal','Sağdaki, sesi sürdürür. Notada Ped. yazar; akor değişince değiştirilir.','pedal'],
+['Pedal','Sağdaki, sesi sürdürür. Notada Ped. yazar; akor değişince değiştirilir.','pedal',"T96 C4' E4' G4' C5' - C4=4 E4=3 G4=2 C5:2"],
 ['Pes','Kalın ses. Klavyede sol taraf.','oktav','T64 C3:2'],
 ['Piano (p)','Hafif. pp çok hafif, mp orta hafif. Çalgının adı da “hafif-kuvvetli” sözünden gelir.','nuans','T80 @35 C4+E4+G4:2'],
-['Polonez','Üç vuruşlu, ağırbaşlı bir Polonya dansı.','olcu'],
+['Polonez','Üç vuruşlu, ağırbaşlı bir Polonya dansı.','olcu',"T88 C5:.5 C5:.25 C5:.25 C5:.5 C5:.5 C5:.5 C5:.5 C5:.5 C5:.25 C5:.25 C5:.5 C5:.5 C5:.5 C5:.5"],
 ['Porte','Notaların yazıldığı beş çizgi.','porte'],
-['Prelüd','Kısa, serbest bir parça. Eskiden asıl eserden önce çalınırdı.'],
-['Ragtime','Sol eli düz vuruşta, sağ eli senkoplu Amerikan piyano tarzı.','eksik'],
+['Prelüd','Kısa, serbest bir parça. Eskiden asıl eserden önce çalınırdı.',null,"T66 C4:.25 E4:.25 G4:.25 C5:.25 E5:.25 G4:.25 C5:.25 E5:.25 C4:.25 E4:.25 G4:.25 C5:.25 E5:.25 G4:.25 C5:.25 E5:.25"],
+['Ragtime','Sol eli düz vuruşta, sağ eli senkoplu Amerikan piyano tarzı.','eksik',"T88 D4:.25 D#4:.25 E4:.25 C5:.5 E4:.25 C5:.5 E4:.25 C5:1.75 | @60 C3 E3+G3+C4 G2 E3+G3+C4"],
 ['Ritardando (rit.)','Giderek yavaşla.','soz','T112 G4 F4 E4 D4:1.25 C4:1.6 B3:2.1 C4:3'],
-['Sekizlik','Yarım vuruş süren nota. Bir vuruşa iki tane sığar.','deger'],
-['Ritimli çalışma','Hızlı bir yeri uzun, kısa ve kısa, uzun çalarak çözmek.','calisma'],
+['Sekizlik','Yarım vuruş süren nota. Bir vuruşa iki tane sığar.','deger',"T88 X x x x | C5:.5 C5:.5 C5:.5 C5:.5 C5:.5 C5:.5 C5:.5 C5:.5"],
+['Ritimli çalışma','Hızlı bir yeri uzun, kısa ve kısa, uzun çalarak çözmek.','calisma',"T96 C4:.75 D4:.25 E4:.75 F4:.25 G4:2 - C4:.25 D4:.75 E4:.25 F4:.75 G4:2"],
 ['Senkop','Ağırlığın vuruşun arasına kayması.','eksik','T88 X x x x | C5:.5 ^C5 C5:.5 C5 C5'],
 ['Sol anahtarı','Genelde sağ elin anahtarı. Kıvrımı, Sol’ün durduğu ikinci çizgiyi sarar.','porte',null,{n:'G4:4',nt:1,l:'Sol'}],
 ['Sonat, sonatin','Birkaç bölümlü çalgı eseri. Sonatin daha kısa ve kolay olanıdır.','bicim'],
 ['Staccato','Kesik çal: notanın üstünde ya da altında nokta vardır.','dokunus',"T100 C4' D4' E4' F4' G4'"],
-['Sus','Sessizlik işareti. Parmağını kaldır, saymayı sürdür.','sus'],
-['Süsleme','Tril, mordent, grupetto, çarpma gibi küçük ekler.','susleme'],
+['Sus','Sessizlik işareti. Parmağını kaldır, saymayı sürdür.','sus',"T88 X x x x | C5 - C5 -"],
+['Süsleme','Tril, mordent, grupetto, çarpma gibi küçük ekler.','susleme',"T96 C5 (D5)C5 E5 (F5)E5 G5:2"],
 ['Tam ses','İki yarım ses. Do’dan Re’ye.','yarim','T80 C4 D4:2',{k:'C4 D4',st:'tam'}],
-['Tempo','Parçanın hızı.','vurus'],
-['Tenuto','Notanın üstündeki kısa çizgi: süresini tam ver, hafifçe yaslan.','dokunus'],
+['Tempo','Parçanın hızı.','vurus',"T90 C4:1.5 D4:1.5 E4:1.5 - C4:.5 D4:.5 E4:.5 F4:.5 G4"],
+['Tenuto','Notanın üstündeki kısa çizgi: süresini tam ver, hafifçe yaslan.','dokunus',"T80 E4' E4' ^E4=1 - E4' E4' ^E4=1"],
 ['Tiz','İnce ses. Klavyede sağ taraf.','oktav','T64 C6:2'],
-['Ton','Parçanın mahallesi ve evi: hangi yedi notayı kullandığı ve hangisine döndüğü. “Fa majör” bir tondur.','tonbul'],
+['Ton','Parçanın mahallesi ve evi: hangi yedi notayı kullandığı ve hangisine döndüğü. “Fa majör” bir tondur.','tonbul',"T88 C4 D4 E4 F4 G4 A4 B4 C5:2 - C4+E4+G4:3"],
 ['Tonik','Gamın birinci derecesi: ev. Müzik oraya varınca dinlenir.','ev','T76 G3+B3+D4:2 C4+E4+G4:3'],
-['Transpoze','Bir parçayı aynı hâliyle başka bir tondan çalmak.','ucakor'],
+['Transpoze','Bir parçayı aynı hâliyle başka bir tondan çalmak.','ucakor',"T100 C4 D4 E4 C4 - D4 E4 F#4 D4"],
 ['Tril (tr)','Notayla bir üstündekinin hızla değişmesi.','susleme','T60 D5:1/8 E5:1/8 D5:1/8 E5:1/8 D5:1/8 E5:1/8 D5:1/8 E5:1/8 D5:1.2'],
 ['Uzatma bağı','Aynı iki notayı birleştiren yay. İkincisine yeniden basılmaz.','sus','T84 E5 F5 G5 A5:3 G5:2'],
 ['Üçleme','Bir vuruşa sığdırılan üç eşit nota. Üstünde 3 yazar.','ucleme','T63 X x x x | C5:1/3 D5:1/3 E5:1/3 F5 E5:1/3 D5:1/3 C5:1/3 D5'],
@@ -1904,7 +1925,7 @@ const SZL=[
 ['Yeden','Gamın yedinci notası. Eve yarım ses uzakta durur ve oraya çekilir.','ev','T60 B4:2 C5:3',{k:'B4 C5',l:'Si Do',r:'C4 C5'}],
 ['Yedili akor','Akora bir üçlü daha eklenmiş hâli: Sol Si Re Fa. Çözülmek ister.','yedili','T60 G3+B3+D4+F4:2 C4+E4+G4:3',{k:'G3 B3 D4 F4',r:'G3 G4'}],
 ['6/8','Altı sekizlik, iki büyük vuruş: BİR iki üç DÖRT beş altı.','alti','T170 ^C4 E4 G4 ^C5 G4 E4 ^C4 E4 G4 ^C5 G4 E4'],
-['8va','Yazılandan bir oktav yukarıdan çal. 8vb bir oktav aşağıdan.','ekcizgi']];
+['8va','Yazılandan bir oktav yukarıdan çal. 8vb bir oktav aşağıdan.','ekcizgi',"T96 C4 E4 G4:2 C5 E5 G5:2"]];
 // ---- her ders için yeni soru üretir: tekrar ve seviye bulma bunları kullanır
 const rnd=a=>a[Math.random()*a.length|0],mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const drUret=(()=>{const S=(x,ok,bad,w,z={})=>({t:'s',x,o:[ok,...mix([...new Set(bad)].filter(b=>b!==ok)).slice(0,z.n||2)],c:0,w,...z}),F=(x,o,c,w,z)=>({t:'s',x,o,c,w,fix:1,...z}),C=(x,g,z)=>({t:'c',x,g:String(g),h:0,...z}),BE=['C','D','E','F','G','A','B'],AB={Do:'Do’dan',Re:'Re’den',Mi:'Mi’den',Fa:'Fa’dan',Sol:'Sol’den',La:'La’dan',Si:'Si’den'},SH=['Fa','Do','Sol','Re','La','Mi','Si'],FL=[...SH].reverse(),wh=(a,b)=>{const o=[];for(let i=a;i<=b;i++)if(!black(i))o.push(i);return o},tok=p=>['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'][p%12]+(Math.floor(p/12)-1);
@@ -2075,10 +2096,30 @@ function dliste(){const z=drIz(),A=drAll(),bit=A.filter(l=>z.bit[l.id]).length,n
  H.innerHTML=yeni&&!y?`<div><p>${DERS.length} başlık, ${A.length} kısa ders</p><div class="nt"><b>Piyano çalmak için bilmen gerekenler</b></div><p class="dh2">Terim bilmen gerekmiyor. Her derste önce dinler, tuşta görür, sonra kendin çalarsın. Bir ders üç beş dakika sürer.</p></div><button data-d="${nx.id}" class="go">İlk derse başla</button><button data-lv="1">Bildiklerimi atla</button>`
  :`<div><p>${nx?y?'Kaldığın ders':'Sıradaki ders':'Bütün dersler tamam'}</p><div class="nt"><b>${nx?esc(nx.ad):'Artık adını da biliyorsun'}</b></div><p class="dh2">${nx?esc(nx.n):'Tekrarlar bilgiyi taze tutar. İstediğin dersi yeniden açabilirsin.'}</p></div>${nx?`<button data-d="${nx.id}" class="go">${y?'Devam et':'Başla'}</button>`:''}${B||!nx?`<button data-tk="1"${nx?'':' class="go"'}>${B?'Tekrar et: '+Math.min(8,B)+' soru':'Karışık tekrar'}</button>`:z.sv||bit>5?'':'<button data-lv="1">Bildiklerimi atla</button>'}<div class="mt" role="img" aria-label="${A.length} dersten ${bit} tamam"><span style="width:${bit/A.length*100}%"></span></div><p class="dh3">${bit} / ${A.length} ders</p>`;
  $('derl').innerHTML=yolHtml(z,nx);sozListe()}
-function sozListe(){const q=plain($('szq').value.trim());const L=SZL.map((z,i)=>[z,i]).filter(([z])=>!q||plain(z[0]).includes(q)||q.length>2&&plain(z[1]).includes(q)).sort((a,b)=>(q?plain(b[0][0]).startsWith(q)-plain(a[0][0]).startsWith(q):0)||a[0][0].localeCompare(b[0][0],'tr')),I=SOZ.filter(z=>q&&(plain(z[0]).includes(q)||z[1].test(' '+$('szq').value.trim())));
- $('szl').innerHTML=L.map(([z,i])=>`<button data-sz="${i}"><b>${esc(z[0])}</b><span>${esc(z[1])}</span></button>`).join('')+I.filter(z=>!L.some(([s])=>plain(s[0]).includes(plain(z[0]).slice(0,5)))).map(z=>`<div><b><em>${esc(z[0])}</em></b><span>${esc(z[2][0].toLocaleUpperCase('tr')+z[2].slice(1))}.</span></div>`).join('')||'<p class="soft">Bu terim sözlükte yok.</p>'}
+// ---- sözlük: konulara ayrılır; sesi olan terim listeden dinlenir
+const SZK=[['nota','Nota ve porte','♯','Anahtar|Arıza|Bas|Bekar|Bemol (♭)|Diyez (♯)|Donanım|Ek çizgi|Fa anahtarı|Natürel (♮)|Oktav|Orta Do|Pes|Porte|Sol anahtarı|Tam ses|Tiz|Yarım ses|8va|Aralık'],
+ ['ritim','Ritim','4/4','Birlik|İkilik|Dörtlük|Sekizlik|Onaltılık|Noktalı nota|Sus|Ölçü|Ölçü sayısı|Vuruş|Tempo|BPM|Metronom|Senkop|Üçleme|6/8|Uzatma bağı|Hece bağı|Kiriş|Eksik ölçü|Ritardando (rit.)|Durak (fermata)'],
+ ['akor','Akorlar','♫','Akor|Artmış akor|Eksilmiş akor|Yedili akor|Çevrim|Kök|Kırık akor|Arpej|Alberti bası|Kadans|Majör|Minör'],
+ ['ton','Ton ve gam','♭','Gam|Dizi|Derece|Eksen|Tonik|Çeken|Dominant|Alt çeken|Yeden|Ton|İlgili minör|Armonik minör|Melodik minör|Beşliler çemberi|Geçki (modülasyon)|Transpoze'],
+ ['anlatim','Çalış ve anlatım','f','Nüans|Forte (f)|Piano (p)|Mezzo (m)|Crescendo (cresc.)|Diminuendo (dim.)|Legato|Staccato|Tenuto|Vurgu (>)|Artikülasyon|Cümle bağı|Pedal|Süsleme|Tril (tr)|Mordent|Grupetto|Çarpma notası|Ezgi (melodi)|Eşlik|Deşifre|Parmak numarası|Parmak geçişi|Ritimli çalışma'],
+ ['tur','Biçim ve türler','ABA','Biçim|Da capo (D.C.)|Dolap|Fine|Menuet|Polonez|Prelüd|Ragtime|Vals|Sonat, sonatin|İnvansiyon|Etüt|Op. (opus)']].map(([id,ad,im,t])=>({id,ad,im,t:t.split('|')}));
+let szK='',szO=null,szTm=[];
+function szSus(){szTm.forEach(clearTimeout);szTm=[];if(szO){hush(szO);szO.disconnect();szO=null}for(const b of document.querySelectorAll('#szl [data-duy][data-on]')){delete b.dataset.on;b.setAttribute('aria-pressed','false')}}
+async function szDuy(b){const ayni=b.dataset.on;szSus();if(ayni)return;const z=SZL[+b.dataset.duy];b.dataset.on=1;b.setAttribute('aria-pressed','true');await audio();if(!b.isConnected||!b.dataset.on||szO)return;const q=drSeq(z[3]),out=szO=ctx.createGain(),t0=ctx.currentTime+.09;out.connect(master());
+ for(const e of q.ev){const at=e.t*q.b-(e.g||0);if(e.c){const o=D.clk;D.clk=o==='0'?'1':o;click(t0+at,e.c==='X',out);D.clk=o;continue}for(const p of e.p)piano(p,t0+at,Math.max(.05,e.g?.1:e.s*q.b),e.v,out)}
+ szTm.push(setTimeout(szSus,q.len*q.b*1000+700))}
+const szSatir=([z,i])=>`<div class="szr"><button data-sz="${i}"><b>${esc(z[0])}</b><span>${esc(z[1])}</span></button>${z[3]?`<button class="szd" data-duy="${i}" aria-pressed="false" aria-label="${esc(z[0])}: sesini duy"></button>`:''}</div>`;
+function sozListe(){szSus();const ham=$('szq').value.trim(),q=plain(ham),K=SZK.find(k=>k.id===szK),HEPSI=SZL.map((z,i)=>[z,i]),sira=(a,b)=>a[0][0].localeCompare(b[0][0],'tr');
+ const L=q?HEPSI.filter(([z])=>plain(z[0]).includes(q)||q.length>2&&plain(z[1]).includes(q)).sort((a,b)=>plain(b[0][0]).startsWith(q)-plain(a[0][0]).startsWith(q)||sira(a,b)):szK==='hep'?HEPSI.sort(sira):K?HEPSI.filter(([z])=>K.t.includes(z[0])).sort(sira):[],I=SOZ.filter(z=>q&&(plain(z[0]).includes(q)||z[1].test(' '+ham)));
+ const kart=!q&&!K&&szK!=='hep';
+ $('szk').hidden=!!q||kart;$('szk').innerHTML=[['','‹ Konular'],...SZK.map(k=>[k.id,k.ad]),['hep','Hepsi']].map(([id,ad])=>`<button data-szk="${id}" aria-pressed="${id===szK}">${ad}</button>`).join('');
+ $('szl').classList.toggle('kart',kart);
+ if(kart){$('szl').innerHTML=SZK.map(k=>`<button class="szc" data-szk="${k.id}"><i aria-hidden="true">${k.im}</i><b>${k.ad}</b><span>${k.t.slice(0,3).map(t=>esc(t.replace(/ \(.*/,''))).join(', ')}…</span><small>${k.t.length} terim</small></button>`).join('')+`<button class="szc" data-szk="hep"><i aria-hidden="true">A–Z</i><b>Hepsi</b><span>Bütün terimler alfabetik.</span><small>${SZL.length} terim</small></button>`;return}
+ $('szl').innerHTML=L.map(szSatir).join('')+I.filter(z=>!L.some(([s])=>plain(s[0]).includes(plain(z[0]).slice(0,5)))).map(z=>`<div class="szr"><div><b><em>${esc(z[0])}</em></b><span>${esc(z[2][0].toLocaleUpperCase('tr')+z[2].slice(1))}.</span></div></div>`).join('')||'<p class="soft">Bu terim sözlükte yok.</p>'}
+$('szl').addEventListener('click',e=>{const d=e.target.closest('[data-duy]'),k=e.target.closest('[data-szk]');if(d)szDuy(d);else if(k){szK=k.dataset.szk;sozListe()}});
+$('szk').onclick=e=>{const b=e.target.closest('[data-szk]');if(b){szK=b.dataset.szk;sozListe();if(!szK)$('szq').scrollIntoView({block:'start'})}};
 $('szq').oninput=sozListe;
-document.querySelector('[data-t=ders]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;if(q.d)drAc(q.d);else if(q.tk)drTekrar();else if(q.lv)drSeviye();else if(q.sz!=null)drTerim(+q.sz)});
+document.querySelector('[data-t=ders]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;if(q.d)drAc(q.d);else if(q.tk)drTekrar();else if(q.lv)drSeviye();else if(q.sz!=null){szSus();drTerim(+q.sz)}});
 // bir terimin açıklaması: ders ekranının tek adımlık hâli
 function drTerim(i){const z=SZL[i];if(!z||S&&S.mode==='run')return;const m={mod:'soz',ad:'Sözlük',s:[{t:'a',x:'**'+z[0]+'**\n'+z[1],v:z[4]||(z[3]&&/[A-G][#b]?\d/.test(z[3])&&!/\|.*\|/.test(z[3])?null:null),a:z[3]||''}],l:z[2]?drOf(z[2]):null};drSus();DR=m;const e=$('ders');if(!e.open)e.showModal();audio();drGit(0);drMic();$('dt').innerHTML='<h2>'+esc(z[0])+'</h2><p>'+esc(z[1])+'</p>';if(m.l)$('do').innerHTML='<button data-d="'+m.l.id+'">Dersi aç: '+esc(m.l.ad)+'</button>'}
 // uygulamanın yazılarında geçen terimlere dokununca açıklaması çıkar
@@ -3102,7 +3143,7 @@ function mkGec(me){if(mkMazur(me))return true;const ad=mkAd(me);if(me.vurI!==me.
 const mkSon=me=>(me.duyma||0)>=2?me.duyma+' akorda bazı notaları duyamadan geçtim. O sesleri biraz daha güçlü çal ya da cihazı piyanoya yaklaştır.':'';
 // ---- Dersler yolu: açılır bölüm kartları; sıradaki dersin bölümü açık gelir
 const DAC=new Map();
-function yolHtml(z,nx){return DERS.map((u,k)=>{const n=u.L.filter(l=>z.bit[l.id]).length,tam=n===u.L.length,ac=DAC.has(k)?DAC.get(k):!!nx&&u.L.includes(nx);return`<details class="dun${tam?' tam':''}" data-u="${k}"${ac?' open':''}><summary><i style="--v:${Math.round(n/u.L.length*100)}">${tam?drTik:k+1}</i><div><h3>${esc(u.ad)}</h3><small>${tam?'Bölüm tamam':n+' / '+u.L.length+' ders'}</small></div></summary><p class="soft">${esc(u.oz)}</p><ul>${u.L.map(l=>{const b=z.bit[l.id];return`<li class="${b?b==='b'?'bl':'ok':l===nx?'nx':''}"><i>${b?drTik:''}</i><button data-d="${l.id}">${esc(l.ad)}</button>${b==='b'?'<span>biliyorsun</span>':l===nx?'<span>sıradaki</span>':''}</li>`}).join('')}</ul></details>`}).join('')}
+function yolHtml(z,nx){const H=DERS.map((u,k)=>{const n=u.L.filter(l=>z.bit[l.id]).length,tam=n===u.L.length,ac=DAC.has(k)?DAC.get(k):!!nx&&u.L.includes(nx);return`<details class="dun${tam?' tam':''}" data-u="${k}"${ac?' open':''}><summary><i style="--v:${Math.round(n/u.L.length*100)}">${tam?drTik:k+1}</i><div><h3>${esc(u.ad)}</h3><small>${tam?'Bölüm tamam':n+' / '+u.L.length+' ders'}</small></div></summary><p class="soft">${esc(u.oz)}</p><ul>${u.L.map(l=>{const b=z.bit[l.id];return`<li class="${b?b==='b'?'bl':'ok':l===nx?'nx':''}"><i>${b?drTik:''}</i><button data-d="${l.id}">${esc(l.ad)}</button>${b==='b'?'<span>biliyorsun</span>':l===nx?'<span>sıradaki</span>':''}</li>`}).join('')}</ul></details>`}),K=H.map((h,k)=>h.replace('<details ','<details style="order:'+k+'" '));return[0,1].map(c=>'<div>'+K.filter((_,k)=>k%2===c).join('')+'</div>').join('')}
 $('derl').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.u!=null)DAC.set(+d.dataset.u,d.open)},true);
 // ---- kutlama ve yeni rozet bildirimi
 function kutla(yer){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const e=document.createElement('div');e.className='kfti';e.setAttribute('aria-hidden','true');for(let i=0;i<34;i++){const s=document.createElement('i');s.style.cssText='left:'+Math.random()*100+'%;background:'+['#ffcf5c','#5fd0b8','#e2546b','#9b86ea'][i%4]+';--x:'+Math.round(Math.random()*90-45)+'px;animation-delay:'+(Math.random()*.3).toFixed(2)+'s;animation-duration:'+(1.1+Math.random()*.8).toFixed(2)+'s';e.append(s)}(yer||document.body).append(e);setTimeout(()=>e.remove(),2500)}

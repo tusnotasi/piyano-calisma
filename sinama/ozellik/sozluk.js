@@ -1,0 +1,21 @@
+// Sözlük: konu kartları, süzme, arama, listeden dinleme; her ses kalıbı çözülür
+const{chromium,devices}=require('playwright');(async()=>{const V=process.env.CIKTI+'/',b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let kotu=0;const ok=(a,v,x='')=>{if(!v)kotu++;console.log(v?'ok  ':'HATA',a,v?'':JSON.stringify(x))};
+for(const[n,d]of[['ipad','iPad (gen 7) landscape'],['tel','iPhone 13']]){const c=await b.newContext(devices[d]),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>{kotu++;console.log('HATA',e.message)});await p.goto('file://'+V+'spyB/index.html');await p.waitForTimeout(800);const J=(f,a)=>p.evaluate(f,a),bek=t=>p.waitForTimeout(t);
+await J(()=>{__D().trial=true;document.querySelector('#nav [data-tab=ders]').click()});await bek(400);
+const S=await J(()=>{const L=__SZL(),K=[...document.querySelectorAll('#szl .szc')].map(e=>e.dataset.szk);return{n:L.length,K}});
+ok(n+' açılışta terim duvarı yok, altı konu ve Hepsi kartı',S.K.length===7&&await J(()=>!document.querySelector('#szl .szr')),S.K);
+const T=[];for(const k of S.K.slice(0,-1)){await J(k=>{document.querySelector('#szl .szc[data-szk="'+k+'"]')?.click()||document.querySelector('#szk [data-szk="'+k+'"]').click()},k);T.push(...await J(()=>[...document.querySelectorAll('#szl .szr>button[data-sz] b')].map(e=>e.textContent)))}
+ok(n+' her terim tam bir konuda',T.length===S.n&&new Set(T).size===S.n,[T.length,new Set(T).size,S.n,await J(T=>__SZL().map(z=>z[0]).filter(a=>T.filter(x=>x===a).length!==1),T)]);
+const bozuk=await J(()=>__SZL().filter(z=>z[3]).filter(z=>{try{const q=__drSeq(z[3]);return!q.ev.length||!(q.len>0&&q.len<40)||q.ev.some(e=>!e.c&&e.p.some(m=>!(m>=24&&m<=100))||!Number.isFinite(e.t))}catch(e){return true}}).map(z=>z[0]));
+ok(n+' bütün ses örnekleri çözülür (en az 85 terim sesli)',!bozuk.length&&await J(()=>__SZL().filter(z=>z[3]).length>=85),bozuk);
+await J(()=>document.querySelector('#szk [data-szk=ritim]').click());const ilk=p.locator('#szl [data-duy]').first();await ilk.scrollIntoViewIfNeeded();await ilk.tap();await bek(300);
+ok(n+' listeden dinleme başlar, düğme durdur olur',await J(()=>document.querySelectorAll('#szl [data-duy][data-on]').length===1&&!document.getElementById('ders').open));
+await p.locator('#szl [data-duy]').nth(1).tap();await bek(200);ok(n+' başka terime geçince yalnız o çalar',await J(()=>{const A=[...document.querySelectorAll('#szl [data-duy]')];return A.filter(a=>a.dataset.on).length===1&&!!A[1].dataset.on}));
+await p.locator('#szl [data-duy]').nth(1).tap();await bek(200);ok(n+' yeniden dokununca susar',await J(()=>!document.querySelector('#szl [data-duy][data-on]')));
+ok(n+' düğme en az 44 piksel, taşma yok',await J(()=>{const r=document.querySelector('#szl .szd').getBoundingClientRect();return r.width>=44&&r.height>=44&&document.documentElement.scrollWidth<=innerWidth}));
+await p.locator('#szl button[data-sz]').first().tap();await bek(600);ok(n+' terime dokununca açıklaması açılır',await J(()=>document.getElementById('ders').open));await J(()=>document.getElementById('dx').click());await bek(300);
+await p.fill('#szq','minör');await bek(200);ok(n+' arama bütün konularda arar',await J(()=>document.querySelectorAll('#szl .szr').length>=4&&document.getElementById('szk').hidden));await p.fill('#szq','');await bek(200);
+await J(()=>document.querySelector('#szk [data-szk=""]').click());await bek(200);ok(n+' "Konular" kartlara döner',await J(()=>document.querySelectorAll('#szl .szc').length===7));
+ok(n+' yedi ders başlığı ekranda sırayla okunur',await J(()=>[...document.querySelectorAll('#derl details.dun')].map(e=>{const r=e.getBoundingClientRect();return[+e.dataset.u,Math.round(r.left),r.top]}).sort((a,b)=>innerWidth>700?a[0]-b[0]:a[2]-b[2]).every((q,i,A)=>q[0]===i&&(innerWidth<=700||!i||(i%2?q[1]>A[i-1][1]:q[1]<A[i-1][1])))),await J(()=>[...document.querySelectorAll('#derl details.dun')].map(e=>[e.dataset.u,Math.round(e.getBoundingClientRect().top)])));
+await J(()=>document.getElementById('szq').scrollIntoView({block:'start'}));await p.screenshot({path:V+'goruntu/sozluk-'+n+'.png'});await J(()=>scrollTo(0,0));await p.screenshot({path:V+'goruntu/dersler-'+n+'.png'});await c.close()}
+console.log('kötü',kotu);await b.close()})()

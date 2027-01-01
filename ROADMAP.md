@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 144. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 145. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 143, commit `3ab024c` (144'ten önceki hâl).
+Son sağlam sürüm: 144, commit `d59a62f` (145'ten önceki hâl).
 
 ## Bugünkü durum
 
@@ -76,3 +76,5 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - 142: yan tablette "Seni izlerim" de `odak` görünümünde. Yan tutuşta atölye, hızlı tur, ritim pedleri ve metronom denetlendi, sorun yok. Yedek hatırlatması yeterli bulundu (Apple'da 2 çalışma günü, sonra her 4; "Sonra" erteler).
 - 143: Bugün'de "Neler yapabilirsin?" (`#neler`, `nelerAc`). Kullanıcıya görünen yeni bir özellik eklenince oraya bir satır eklemeyi düşün; 5-6 satırı geçirme.
 - 144: "Yolculuk" (oyun hissi; kullanıcı "sen karar ver" dedi, deneme sürümü). `yolPlan/yolHal/yolBasla/yolBitti`, kayıt `D.yol[ad][durak]=0..3`. Kilit yalnız bölümler arası; yıldız temiz çalışa, hıza değil. Geri bildirim gelmeden büyütme (harita süsü, puan, ritim oyunu ekleme).
+- 145: mikrofon aynı sesi bir anda iki kez bildirince ikincisi sıradaki adıma yanlış yazılıyordu (`sinama/ozellik/mikrofon-cift.js`). Yolculuk durakları örnek sesle ölçüldü (Gymnopédie, Gnossienne, Menuet, Arabesk, Für Elise: kusursuz çalışa 3 yıldız). "Çınlayan sesi yok say" kuralı gerekmedi, ekleme. Gymnopédie'de kalın sesin üstündeki akor bazen ikinci basışta duyuluyor (algılayıcı; değiştirilmedi).
+- Taşıma: kullanıcı depoyu gizli istiyor. Cloudflare hazırlığı depoda (`wrangler.jsonc`, `.assetsignore`, `_headers`); kullanıcı GitHub iznini verdi, uygulamayı oluşturmayı sonraya bıraktı. Depo, yeni adres doğrulanmadan gizlenmemeli.

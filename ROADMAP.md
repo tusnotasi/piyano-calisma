@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 147. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 148. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 146, commit `a21b9c9` (147'den önceki hâl).
+Son sağlam sürüm: 147, commit `2304c26` (148'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -80,3 +80,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - Taşıma: kullanıcı depoyu gizli istiyor. Cloudflare hazırlığı depoda (`wrangler.jsonc`, `.assetsignore`, `_headers`); kullanıcı GitHub iznini verdi, uygulamayı oluşturmayı sonraya bıraktı. Depo, yeni adres doğrulanmadan gizlenmemeli.
 - 146: 20 yeni eser (Schumann Op. 68 No. 3–7 ve 11–14, Bach küçük prelüdler BWV 933–943; Mutopia, CC BY-SA 4.0), kaynağın MIDI'siyle nota nota uyuşuyor. Zorluk tahminle değil `zorla()` hesabıyla. Parçalar'da "Setler" rafı (`SETLER`, `setCiz`, `sinama/ozellik/setler.js`). BWV 926 kütüphanede zaten vardı: yeni eser eklemeden önce `tamlar` içinde BWV/opus numarasını ara.
 - 147: Sözlük altı konuya ayrıldı (`SZK`, `sozListe`); sesi olan terim listeden ▶ ile dinlenir (`szDuy`), 107 terimin 90'ında ses var. Yeni terim eklerken `SZK`'da bir konuya yaz (`sinama/ozellik/sozluk.js` denetler). Ders başlıkları iki bağımsız sütun (açılınca boşluk kalmaz).
+- 148: parça kartında "Bu notada karşına çıkacaklar" (`imBul`, `IMLER`, `sinama/ozellik/isaretler.js`): işaret, geçtiği ölçüler, o ölçüyü dinle/çalış. Yalnız veride yazılı olan gösterilir; nokta ve üçleme dizgiden (`ntOf().E`) okunur. Dikkat: notasyon kaydındaki `p` pedal değil arpejdir ([porte, zaman]).

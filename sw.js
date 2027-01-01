@@ -1,5 +1,5 @@
 // Sayfa: önce ağ, olmazsa kopya. Ses dosyaları: önce kopya; sürüm değişince silinmez.
-const C='piyano-149';
+const C='piyano-150';
 const SES='piyano-ses-1'; // piyano/ altındaki dosyaların içeriği değişirse sayıyı artır
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','simge.png','simge.svg','simge-180.png','simge-192.png','yazi/piyano-nota.woff2',...['figtree','bodoni-moda'].flatMap(f=>['latin','latin-ext'].map(k=>'yazi/'+f+'-'+k+'.woff2'))].map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const s=await caches.open(SES);for(const k of await caches.keys()){if(!k.startsWith('piyano-')||k===C||k===SES)continue;

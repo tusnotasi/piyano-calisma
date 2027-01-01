@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 145. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 146. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 144, commit `d59a62f` (145'ten önceki hâl).
+Son sağlam sürüm: 145, commit `e90c46c` (146'dan önceki hâl).
 
 ## Bugünkü durum
 
@@ -78,3 +78,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - 144: "Yolculuk" (oyun hissi; kullanıcı "sen karar ver" dedi, deneme sürümü). `yolPlan/yolHal/yolBasla/yolBitti`, kayıt `D.yol[ad][durak]=0..3`. Kilit yalnız bölümler arası; yıldız temiz çalışa, hıza değil. Geri bildirim gelmeden büyütme (harita süsü, puan, ritim oyunu ekleme).
 - 145: mikrofon aynı sesi bir anda iki kez bildirince ikincisi sıradaki adıma yanlış yazılıyordu (`sinama/ozellik/mikrofon-cift.js`). Yolculuk durakları örnek sesle ölçüldü (Gymnopédie, Gnossienne, Menuet, Arabesk, Für Elise: kusursuz çalışa 3 yıldız). "Çınlayan sesi yok say" kuralı gerekmedi, ekleme. Gymnopédie'de kalın sesin üstündeki akor bazen ikinci basışta duyuluyor (algılayıcı; değiştirilmedi).
 - Taşıma: kullanıcı depoyu gizli istiyor. Cloudflare hazırlığı depoda (`wrangler.jsonc`, `.assetsignore`, `_headers`); kullanıcı GitHub iznini verdi, uygulamayı oluşturmayı sonraya bıraktı. Depo, yeni adres doğrulanmadan gizlenmemeli.
+- 146: 20 yeni eser (Schumann Op. 68 No. 3–7 ve 11–14, Bach küçük prelüdler BWV 933–943; Mutopia, CC BY-SA 4.0), kaynağın MIDI'siyle nota nota uyuşuyor. Zorluk tahminle değil `zorla()` hesabıyla. Parçalar'da "Setler" rafı (`SETLER`, `setCiz`, `sinama/ozellik/setler.js`). BWV 926 kütüphanede zaten vardı: yeni eser eklemeden önce `tamlar` içinde BWV/opus numarasını ara.

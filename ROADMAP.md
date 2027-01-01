@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 150. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 151. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 149, commit `09b3d2d` (150'den önceki hâl).
+Son sağlam sürüm: 150, commit `c23eaae` (151'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -83,3 +83,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - 148: parça kartında "Bu notada karşına çıkacaklar" (`imBul`, `IMLER`, `sinama/ozellik/isaretler.js`): işaret, geçtiği ölçüler, o ölçüyü dinle/çalış. Yalnız veride yazılı olan gösterilir; nokta ve üçleme dizgiden (`ntOf().E`) okunur. Dikkat: notasyon kaydındaki `p` pedal değil arpejdir ([porte, zaman]).
 - 149 (kullanıcının gerçek cihazından hata): iPad USB kabloyla bağlıyken Safari tuşları okuyamıyor, mikrofon kapalıyken çalışma sessizce ekran tuşlarını bekliyordu. Kullanıcı KABLODAN okunmasını istiyor (kalıcı istek). Yapılan: tablette `#giris` uyarısı (seçim `D.giris`), Safari'de `kabloAnlat` adımları (MIDIWeb Browser, App Store id6757226617, iPadOS 17.6+, adres kayıtlarla kopyalanır), Web MIDI'li tarayıcıda kendiliğinden bağlanma, piyano görününce mikrofon kapanır (`sinama/ozellik/giris.js`). Piyano SoundMae, USB-B kablo + USB-C dönüştürücü. DOĞRULANMADI: MIDIWeb Browser'ın bu piyanoyla çalışması. Olmazsa sıradaki yol: Swift Playgrounds ile CoreMIDI köprülü küçük bir uygulama (WKWebView).
 - 150: kablo yolu sağlamlaştırıldı: MIDI davul kanalı (10) tuş sayılmaz, 30 ms içinde aynı tuş bir kez sayılır (çift kanal/giriş), bağlanınca `#mdt` onayı ve ilk tuşta "Duyuyorum" (`sinama/ozellik/kablo-midi.js`). Hepsi sahte MIDI ile sınandı; gerçek piyano ve MIDIWeb Browser hâlâ doğrulanmadı.
+- 151: Bugün yatay tablette (≥1000px) iki sütun (`.bgs`/`.today` ızgarası), programın "Başla"sı adım listesinin üstünde; "Bugünün işareti" kartı (`gblCiz`, `#gbl`): çalışılan eserden bir işaret, o ölçünün sesi, oradan çal; yoksa sözlükten sesli terim (`sinama/ozellik/bugun.js`).

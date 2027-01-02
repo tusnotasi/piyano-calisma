@@ -2,7 +2,7 @@
 
 Dijital piyanoya MIDI ile bağlanan, çalışı dinleyip nota, ritim ve dokunuş geri bildirimi veren tek sayfalık çalışma aracı.
 
-Kabloyla bağlantı için Web MIDI destekleyen bir tarayıcı gerekir; öbürlerinde mikrofon ya da ekrandaki tuşlar kullanılır. Kayıtlar yalnızca kullanılan cihazda durur.
+Kabloyla bağlantı için Web MIDI destekleyen bir tarayıcı gerekir (iPad’de Safari desteklemez; “MIDIWeb Browser” gibi ayrı bir tarayıcı gerekir, o uygulama burada sınanmadı); öbürlerinde mikrofon ya da ekrandaki tuşlar kullanılır. Kayıtlar yalnızca kullanılan cihazda durur.
 
 ## Dersler
 
@@ -10,7 +10,7 @@ Sıfırdan başlayan 48 kısa ders: klavye, nota okuma, ritim, gamlar ve tonlar,
 
 ## Popüler eserler
 
-Parçalar sekmesi üç raftan oluşur: Popüler, Hepsi, Notalarım. Popüler rafındaki 53 eser elle seçildi: Ay Işığı Sonatı’nın üç bölümü, Chopin noktürnleri ve valsleri, Satie’nin Gnossienne’leri, Liszt’in Aşk Rüyası ve La Campanella’sı, Türkiye’den sevilen ezgiler. Sıralama resmî bir listeden gelmez. Bestecisi yaşayan ya da hakları süren parçaların (River Flows in You, Nuvole Bianche, Interstellar gibi) notaları telifli olduğu için burada yer almaz; uygulama onların yerine hazırlık olacak kamu malı eserleri gösterir.
+Parçalar sekmesinde Popüler, Setler (koleksiyonlar), Hepsi, Notalarım ve Favoriler rafları vardır. Popüler rafındaki 53 eser elle seçildi: Ay Işığı Sonatı’nın üç bölümü, Chopin noktürnleri ve valsleri, Satie’nin Gnossienne’leri, Liszt’in Aşk Rüyası ve La Campanella’sı, Türkiye’den sevilen ezgiler. Sıralama resmî bir listeden gelmez. Bestecisi yaşayan ya da hakları süren parçaların (River Flows in You, Nuvole Bianche, Interstellar gibi) notaları telifli olduğu için burada yer almaz; uygulama onların yerine hazırlık olacak kamu malı eserleri gösterir.
 
 ## Kendi notanı aç
 
@@ -100,11 +100,13 @@ Bugün → Serbest alıştırma → Ritim vur. Hazır kalıpların yanında **Pa
 
 ## Notalar
 
+Hanon’un “Usta Piyanist” kitabındaki (1873, kamu malı) ilk beş egzersiz uygulamada kalıptan üretilir ve kitaptakinden bir oktav yukarıda yazılır. Kalıplar ve parmak numaraları, [LibreAria/hanon](https://github.com/LibreAria/hanon) deposundaki basılı nota taramasından okundu; o deponun kodu ya da dosyaları kullanılmadı.
+
 Uygulamada “tam eser” olarak geçen parçaların notalarının çoğu [Mutopia Project](https://www.mutopiaproject.org/) arşivindeki dizgilerden alındı. Eserlerin kendisi kamu malıdır; dizgilerin bir bölümü kamu malı ya da CC0, bir bölümü aşağıdaki lisanslarla paylaşılmıştır. Hepsi uygulamanın nota biçimine çevrildi; bazılarında dizgi yanlışları düzeltildi ve eller porteye göre yeniden ayrıldı.
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Schumann Op. 15 No. 2, 3, 4, 6 (Ying-Chun Liu); Mendelssohn Op. 19 No. 6, Liszt S. 172 No. 1, No. 3 ve No. 4 (Ryan Prince).
 
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): Satie Gnossienne No. 1 (Knute Snortum), No. 2 ve No. 3 (Frédéric Duperray); Beethoven Op. 27 No. 2, üç bölüm (Stewart Holmes); Chopin Op. 9 No. 1 ve Op. 72 No. 1 (Benjamin D. Esham), Op. 9 No. 2 (Renato Biolcati Rinaldi); Rahmaninov Op. 3 No. 2 (Petro Kostandy); Mozart K. 545, üç bölüm (Alejandro Sierra); Bach BWV 988 Arya (JD Erickson); Schumann Op. 68 No. 1, 2, 8, 9, 10, 16, 18 (Philippe Hézaine); Field Nokturn No. 5 (Alex Schreiber). Bu eserlerin `index.html` içindeki nota verisi de aynı lisansla, CC BY-SA 4.0 ile paylaşılır.
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): Satie Gnossienne No. 1 (Knute Snortum), No. 2 ve No. 3 (Frédéric Duperray); Beethoven Op. 27 No. 2, üç bölüm (Stewart Holmes); Chopin Op. 9 No. 1 ve Op. 72 No. 1 (Benjamin D. Esham), Op. 9 No. 2 (Renato Biolcati Rinaldi); Rahmaninov Op. 3 No. 2 (Petro Kostandy); Mozart K. 545, üç bölüm (Alejandro Sierra); Bach BWV 988 Arya (JD Erickson); Schumann Op. 68 No. 1, 2, 8, 9, 10, 16, 18 (Philippe Hézaine); Field Nokturn No. 5 (Alex Schreiber); Schumann Op. 68 No. 3–7 ve 11–14 (Philippe Hézaine); Bach Küçük Prelüdler BWV 933–943 (Hajo Dezelski). Bu eserlerin `index.html` içindeki nota verisi de aynı lisansla, CC BY-SA 4.0 ile paylaşılır.
 
 Beş eserin (Chopin La minör Vals B. 150, Do♯ minör Nokturn Op. posth., Vals Op. 64 No. 2; Liszt Aşk Rüyası No. 3, La Campanella) notası, kendini kamu malı MusicXML arşivi olarak tanıtan [MuseTrainer library](https://github.com/musetrainer/library) deposundan alındı.
 

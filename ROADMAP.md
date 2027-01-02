@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 152. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 153. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 151, commit `8ddbeb5` (152'den önceki hâl).
+Son sağlam sürüm: 152, commit `bdc261c` (153'ten önceki hâl).
 
 ## Bugünkü durum
 
@@ -85,3 +85,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - 150: kablo yolu sağlamlaştırıldı: MIDI davul kanalı (10) tuş sayılmaz, 30 ms içinde aynı tuş bir kez sayılır (çift kanal/giriş), bağlanınca `#mdt` onayı ve ilk tuşta "Duyuyorum" (`sinama/ozellik/kablo-midi.js`). Hepsi sahte MIDI ile sınandı; gerçek piyano ve MIDIWeb Browser hâlâ doğrulanmadı.
 - 151: Bugün yatay tablette (≥1000px) iki sütun (`.bgs`/`.today` ızgarası), programın "Başla"sı adım listesinin üstünde; "Bugünün işareti" kartı (`gblCiz`, `#gbl`): çalışılan eserden bir işaret, o ölçünün sesi, oradan çal; yoksa sözlükten sesli terim (`sinama/ozellik/bugun.js`).
 - 152: Hanon 1-5 (`HN5`, kalıptan üretilir; kalıp ve parmaklar basılı notanın taramasından okundu, RH C4 / LH C3 yani kitaptan bir oktav yukarıda), "Isınma: Hanon" seti, akor adı gösterilmez, öneriye girmez (`sinama/ozellik/hanon.js`). 6-20 aynı yolla eklenebilir. Takvimde hedef yazısı sütunların üstüne alındı.
+- 153: çalma anı karşılığı: doğru notada tuştan ışıltı (`isilti`, `#isk`), 5'ten sonra "art arda" sayacı (`#ard`), 10/25/50 kutlaması, eser rekoru `D.rek`; yanlış ve "Geç" sessizce sıfırlar; İlerleme'den kapatılır (`D.efk`), az hareket ayarında ışıltı yok (`sinama/ozellik/art-arda.js`). Yalnız "Seni beklerim" kipinde (yolculuk dahil). `D.rek` yedek birleştirme ve cihaz taşımada (`rekKat`). Kimlik çakışmasını `denetle.py` yakalar. Açık: 145-152'de README kaynakları atlanmıştı, bu sürümde tamamlandı; `D.giris` ve `D.efk` cihaza özel, taşınmaz.

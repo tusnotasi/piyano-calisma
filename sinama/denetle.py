@@ -8,6 +8,8 @@ r=subprocess.run(['node','--check',f.name],capture_output=True,text=True);os.unl
 if r.returncode:H.append('sözdizimi: '+r.stderr[:400])
 # aynı adla ikinci işlev öncekini sessizce ezer
 C=collections.Counter(re.findall(r'(?:^|[;}])\s*(?:async )?function (\w+)\(',js,re.M));H+=['çakışan işlev: '+k for k,v in C.items() if v>1]
+# sayfada duran bir kimliği kod ikinci kez yaratırsa biri öbürünü siler (153: ışıltı katmanı, temiz bitiş parlamasıyla aynı adı almıştı)
+sayfa=set(re.findall(r'<[a-z][^<>]* id="([A-Za-z][\w-]*)"',re.sub(r'<script[^>]*>.*?</script>','',s,flags=re.S)));H+=['aynı kimlik hem sayfada hem kodda yaratılıyor: '+k for k in sorted(sayfa&set(re.findall(r"\.id='([A-Za-z][\w-]*)'",js)))]
 v=re.search(r'const VER=(\d+)',s)[1];sj=str(json.load(open(P+'/surum.json',encoding='utf-8'))['v']);sw=re.search(r"C='piyano-(\d+)'",open(P+'/sw.js',encoding='utf-8').read())[1]
 if len({v,sj,sw})>1:H.append(f'sürümler tutmuyor: index {v}, surum.json {sj}, sw.js {sw}')
 # herkese açık depo: kişisel bilgi, geçici yol, anahtar girmesin

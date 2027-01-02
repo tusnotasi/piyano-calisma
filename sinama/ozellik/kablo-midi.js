@@ -14,6 +14,7 @@ let i0=(await durum()).i,n=await sira();
 await gonder([0xf8],[0xfe],[0x99,36,100],[0x99,38,90]);await bek(150);let s=await durum();ok('saat sinyali ve davul kanalı sayılmaz',s.i===i0&&s.w===0,s);
 await gonder([0x90,n,90],[0x91,n,90]);await bek(250);s=await durum();ok('iki kanaldan gelen aynı tuş bir kez sayılır',s.i===i0+1&&s.w===0,s);
 ok('ilk tuşta "duyuyorum" der',/Duyuyorum: /.test(await onay()),await onay());
+ok('kablo düzeninde ışıltı çalınan tuştan çıkar',await J(n=>{const k=[...document.querySelectorAll('#keys [data-p="'+n+'"],#elk [data-p="'+n+'"]')].find(e=>e.getClientRects().length),i=document.querySelector('#isl i');if(!k||!i)return false;const r=k.getBoundingClientRect();return Math.abs(parseFloat(i.style.left)-(r.left+r.width/2))<2},n),await J(()=>[document.querySelectorAll('#isl i').length,document.body.className]));
 await gonder([0x80,n,0],[0x81,n,0]);await bek(200);n=await sira();await gonder([0x90,n,90]);await bek(200);s=await durum();ok('sonraki tuş normal ilerler',s.i===i0+2&&s.w===0,s);
 await gonder([0x90,(await sira())+1,80]);await bek(200);s=await durum();ok('gerçek yanlış yine sayılır',s.w===1,s);
 await bek(3000);ok('onay kendiliğinden kalkar',await onay()==='',await onay());

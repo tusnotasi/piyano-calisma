@@ -42,6 +42,8 @@ Telefonda ve tablette, piyano ya da mikrofon bağlı değilken çalmaya başlay�
 - **Seni izlerim**: çalan kendi hızında gider, çizgi onu izler.
 - **Metronom**: sabit hız; parça oturduktan sonra, isteyene.
 
+Tablette piyano başındayken (kablo ya da mikrofon) **Şelale görünümü** seçilebilir: notalar ekran klavyesinin üstüne çubuk olarak iner ve çalınana kadar çizgide bekler.
+
 Kip her eser için ayrı hatırlanır. Günlük program, öğretme ve çözme adımları da seçilen kipte yürür.
 
 ## Kapaklar ve eksik ölçü

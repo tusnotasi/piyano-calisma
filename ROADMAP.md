@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 155. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 156. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 154, commit `29840d8` (155'ten önceki hâl).
+Son sağlam sürüm: 155, commit `c413eca` (156'dan önceki hâl).
 
 ## Bugünkü durum
 
@@ -23,7 +23,7 @@ Son sağlam sürüm: 154, commit `29840d8` (155'ten önceki hâl).
 Sıra, faydanın emeğe oranına göredir.
 
 0. **Telefonda, dışarıda, piyanosuz çalışma.** Sessiz kip (109), hızlı tur (114) ve derslerdeki sesli soruların sessizde ele alınması (122) yapıldı.
-1. **Doğaçlamayı derinleştirme.** Ritim kalıbı önerileri (yalnız nota değil, süre), kaydı nota olarak gör, parçanın istenen bölümünün akorlarını seç.
+1. **Doğaçlamayı derinleştirme.** Ritim kalıbı önerileri (yalnız nota değil, süre), parçanın istenen bölümünün akorlarını seç. (Kaydı nota olarak görme 156'da yapıldı.)
 2. **Yeni orta düzey eserler.** Önce kütüphanede Türkçe adıyla var mı bakılır. Kamu malı, ikinci kaynakla doğrulanmış; seviyeler arasındaki boşluğu dolduranlar öncelikli.
 
 **Hız (işlemci 4 kat yavaşlatılmış taklitte, 104).** Sekmeler 30-150 ms, açılışta menü ~1 sn. Büyük eser açmak ~0,5 sn: kalan yük nota çizimi ve akor çözümlemesi.
@@ -88,3 +88,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - 153: çalma anı karşılığı: doğru notada tuştan ışıltı (`isilti`, `#isk`), 5'ten sonra "art arda" sayacı (`#ard`), 10/25/50 kutlaması, eser rekoru `D.rek`; yanlış ve "Geç" sessizce sıfırlar; İlerleme'den kapatılır (`D.efk`), az hareket ayarında ışıltı yok (`sinama/ozellik/art-arda.js`). Yalnız "Seni beklerim" kipinde (yolculuk dahil). `D.rek` yedek birleştirme ve cihaz taşımada (`rekKat`). Kimlik çakışmasını `denetle.py` yakalar. Açık: 145-152'de README kaynakları atlanmıştı, bu sürümde tamamlandı; `D.giris` ve `D.efk` cihaza özel, taşınmaz.
 - 154: şelale görünümü (`yagCiz`, `#yag`, `D.selale`; `sinama/ozellik/selale.js`): yalnız piyano başındaki odak düzeninde (kablo ya da mikrofon, tablet), "Seni beklerim"de; yer ve parmak ekran klavyesinden okunur, nota alanı kaydığından tuval `scrollLeft` ile sabitlenir. 153'teki ikinci sayaç kaldırıldı: üst üste sayacı zaten `ktSeriYaz` ile vardı; 10/25/50 büyümesi, ışıltı ve rekor ona bağlandı. Yeni bir gösterge eklemeden önce `ktSeriYaz`, `parla`, `kutla` gibi var olanları ara. Açık: şelale metronom kipinde yok.
 - 155: Dersler'de "Müzik zaman şeridi" (`DONEM`, `zmCiz`, `#zmn`; `sinama/ozellik/zaman.js`): besteciler dönem dönem, ortak 1640-1950 ekseninde, dönemin çalınışı ve sesli örneği, bestecinin parçalarına geçiş. Bilgi `BES`'ten; tarihi olmayan Türk bestecileri çubuksuz. Yeni besteci eklenince `DONEM.kim` listesine yaz. Dönem renkleri renk körlüğü denetiminden geçti. Şelale metronom kipinde de çalışır.
+- 156: doğaçlama durunca çalınanın resmi (`jmResim`: akor notası yeşil, geçiş pembe) ve "Notaya dök ve sakla" (`jmDok`): ezgi sağ elde, döngünün akorları sol elde, `midNota` ile basılı notaya; Notalarım'a kaydedilir (`t[16].jam`). En yakın sekizliğe yuvarlar, en çok 32 ölçü (`sinama/ozellik/notaya-dok.js`). Açık: gerçek çalışta yuvarlamanın ne kadar doğru durduğu bilinmiyor.

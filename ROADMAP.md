@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 157. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 158. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 156, commit `62a5f21` (157'den önceki hâl).
+Son sağlam sürüm: 157, commit `f3492b5` (158'den önceki hâl).
 
 ## Bugünkü durum
 
@@ -90,3 +90,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - 155: Dersler'de "Müzik zaman şeridi" (`DONEM`, `zmCiz`, `#zmn`; `sinama/ozellik/zaman.js`): besteciler dönem dönem, ortak 1640-1950 ekseninde, dönemin çalınışı ve sesli örneği, bestecinin parçalarına geçiş. Bilgi `BES`'ten; tarihi olmayan Türk bestecileri çubuksuz. Yeni besteci eklenince `DONEM.kim` listesine yaz. Dönem renkleri renk körlüğü denetiminden geçti. Şelale metronom kipinde de çalışır.
 - 156: doğaçlama durunca çalınanın resmi (`jmResim`: akor notası yeşil, geçiş pembe) ve "Notaya dök ve sakla" (`jmDok`): ezgi sağ elde, döngünün akorları sol elde, `midNota` ile basılı notaya; Notalarım'a kaydedilir (`t[16].jam`). En yakın sekizliğe yuvarlar, en çok 32 ölçü (`sinama/ozellik/notaya-dok.js`). Açık: gerçek çalışta yuvarlamanın ne kadar doğru durduğu bilinmiyor.
 - 157: doğaçlama görevleri (`GOREV`, `gvOlc`, `D.dog`; `sinama/ozellik/gorev.js`): kök, yalnız akor notası, uzun-kısa-kısa, cümle tekrarı, komşudan akora; durunca kayıttan 1-3 yıldız. Yalnız serbest kipte, en az dört ölçü. Yıldız yedek birleştirme ve taşımada (`gvKat`). Dikkat: açılışta kayıt temizlerken çağrılan işlevler `const` olamaz (sınama yakaladı). Açık: ölçütlerin gerçek çalışta ne kadar adil olduğu bilinmiyor.
+- 158: Bugün'ün tepesinde beş kısayol kutusu (`kkCiz`, `#kesf`; `sinama/ozellik/kisayol.js`): ısınma (sıradaki Hanon), doğaçlama (sıradaki görev), hızlı tur, günün bestecisi (zaman şeridinde açılır), setler. 145-157'de eklenenler sayfa dibinde kalıyordu. Yeni özellik eklerken yeni kart yerine önce kutuya bağlanıp bağlanamayacağına bak. Dikkat: yeni üst düzey ad vermeden önce `grep`; `denetle.py` çıktısının tamamını oku (çakışan `const` sözdizimi hatası olarak üst satırda yazılır). Açık: kullanıcı hangi özellikleri kullandığını henüz söylemedi.

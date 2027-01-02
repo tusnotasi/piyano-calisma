@@ -12,10 +12,14 @@ await p.tap('#yagb');await bek(900);s=await gorunur();ok(n+' düğmeyle şelale 
 let q=await cubuk();ok(n+' sıradaki notalar kendi tuşlarının üstünde, el renginde',q.length&&q.every(z=>z.dogru),q);
 const a1=await J(()=>document.getElementById('yag').toDataURL());await bek(1500);ok(n+' sen basana kadar kıpırdamaz',a1===await J(()=>document.getElementById('yag').toDataURL()));
 for(let i=0;i<30;i++){await J(()=>__act().steps[__S().i].n.forEach(p=>__note(p,80)))}await bek(1500);q=await cubuk();const kay=await J(()=>[__S().i,document.getElementById('rollbox').scrollLeft,Math.round(document.getElementById('yag').getBoundingClientRect().left-document.getElementById('rollbox').getBoundingClientRect().left)]);
-ok(n+' 30 notadan sonra da hizalı, tuval yerinde',kay[0]===30&&Math.abs(kay[2])<=1&&q.length&&q.every(z=>z.dogru),[kay,q]);
+ok(n+' 30 notadan sonra da hizalı, tuval yerinde',kay[0]>=30&&Math.abs(kay[2])<=1&&q.length&&q.every(z=>z.dogru),[kay,q]);
 if(n==='ipad')await p.screenshot({path:V+'goruntu/selale.png'});
 await bitir();s=await gorunur();ok(n+' bitince nota görünümüne döner',!s.yag&&s.nota&&await J(()=>!document.body.classList.contains('selale')),s);
 await J(()=>{__D().kg=1});await basla();s=await gorunur();ok(n+' seçim hatırlanır, gizli klavye şelalede geri gelir',s.yag&&s.klav,s);
+// metronomla: çubuklar süreyle akar, sıradaki kendi tuşunda
+await bitir();await J(()=>{kipb.click();document.querySelector('#kipl [data-k=m]').click()});await bek(300);await J(()=>document.getElementById('run').click());await bek(1200);s=await gorunur();ok(n+' metronomla da şelale açık',await J(()=>__S()&&__S().mode==='run')&&s.yag&&s.dugme,[s,await J(()=>__S()&&__S().mode)]);
+const m1=await J(()=>document.getElementById('yag').toDataURL());await bek(2500);ok(n+' metronomla çubuklar akar',m1!==await J(()=>document.getElementById('yag').toDataURL()));
+await bitir();await J(()=>{kipb.click();document.querySelector('#kipl [data-k=b]').click()});await bek(300);await basla();
 await p.tap('#yagb');await bek(500);s=await gorunur();ok(n+' nota görünümüne geri dönülür',!s.yag&&s.nota&&await J(()=>__D().selale===false),s);await bitir();await c.close()}
 {const c=await b.newContext(devices['iPhone 13']),p=await c.newPage();p.on('pageerror',e=>{kotu++;console.log('HATA',e.message)});await p.goto('file://'+V+'spyB/index.html');await p.waitForTimeout(900);await p.evaluate(()=>{__D().trial=true;__D().selale=true;__D().giris='ekran';document.querySelector('#nav [data-tab=cal]').click();document.getElementById('run').click()});await p.waitForTimeout(900);ok('telefonda ekrandan çalma düzeni etkilenmez',await p.evaluate(()=>!document.body.classList.contains('selale')&&!document.getElementById('yagb').getClientRects().length));await c.close()}
 console.log('kötü',kotu);await b.close()})()

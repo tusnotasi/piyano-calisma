@@ -1,8 +1,8 @@
 # Yol haritası
 
-Son güncelleme: sürüm 154. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
+Son güncelleme: sürüm 155. Her geliştirme turunda güncellenir: biten iş "Yapılanlar"a taşınır, öncelikler yeniden tartılır.
 
-Son sağlam sürüm: 153, commit `9989790` (154'ten önceki hâl).
+Son sağlam sürüm: 154, commit `29840d8` (155'ten önceki hâl).
 
 ## Bugünkü durum
 
@@ -87,3 +87,4 @@ Ayrıntı commit geçmişinde. Aynı iş yeniden yapılmasın diye ana başlıkl
 - 152: Hanon 1-5 (`HN5`, kalıptan üretilir; kalıp ve parmaklar basılı notanın taramasından okundu, RH C4 / LH C3 yani kitaptan bir oktav yukarıda), "Isınma: Hanon" seti, akor adı gösterilmez, öneriye girmez (`sinama/ozellik/hanon.js`). 6-20 aynı yolla eklenebilir. Takvimde hedef yazısı sütunların üstüne alındı.
 - 153: çalma anı karşılığı: doğru notada tuştan ışıltı (`isilti`, `#isk`), 5'ten sonra "art arda" sayacı (`#ard`), 10/25/50 kutlaması, eser rekoru `D.rek`; yanlış ve "Geç" sessizce sıfırlar; İlerleme'den kapatılır (`D.efk`), az hareket ayarında ışıltı yok (`sinama/ozellik/art-arda.js`). Yalnız "Seni beklerim" kipinde (yolculuk dahil). `D.rek` yedek birleştirme ve cihaz taşımada (`rekKat`). Kimlik çakışmasını `denetle.py` yakalar. Açık: 145-152'de README kaynakları atlanmıştı, bu sürümde tamamlandı; `D.giris` ve `D.efk` cihaza özel, taşınmaz.
 - 154: şelale görünümü (`yagCiz`, `#yag`, `D.selale`; `sinama/ozellik/selale.js`): yalnız piyano başındaki odak düzeninde (kablo ya da mikrofon, tablet), "Seni beklerim"de; yer ve parmak ekran klavyesinden okunur, nota alanı kaydığından tuval `scrollLeft` ile sabitlenir. 153'teki ikinci sayaç kaldırıldı: üst üste sayacı zaten `ktSeriYaz` ile vardı; 10/25/50 büyümesi, ışıltı ve rekor ona bağlandı. Yeni bir gösterge eklemeden önce `ktSeriYaz`, `parla`, `kutla` gibi var olanları ara. Açık: şelale metronom kipinde yok.
+- 155: Dersler'de "Müzik zaman şeridi" (`DONEM`, `zmCiz`, `#zmn`; `sinama/ozellik/zaman.js`): besteciler dönem dönem, ortak 1640-1950 ekseninde, dönemin çalınışı ve sesli örneği, bestecinin parçalarına geçiş. Bilgi `BES`'ten; tarihi olmayan Türk bestecileri çubuksuz. Yeni besteci eklenince `DONEM.kim` listesine yaz. Dönem renkleri renk körlüğü denetiminden geçti. Şelale metronom kipinde de çalışır.

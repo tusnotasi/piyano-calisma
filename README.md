@@ -8,6 +8,8 @@ Kabloyla bağlantı için Web MIDI destekleyen bir tarayıcı gerekir (iPad’de
 
 Sıfırdan başlayan 48 kısa ders: klavye, nota okuma, ritim, gamlar ve tonlar, akorlar, anlatım, eser çözme. Metinler, örnekler ve sorular bu uygulama için yazıldı. Derslerde gösterilen kısa alıntılar uygulamadaki tam eserlerden gelir.
 
+Dersler sayfasındaki **Müzik zaman şeridi** uygulamadaki bestecileri Barok’tan 20. yüzyıla dönem dönem gösterir; her dönemin nasıl çalındığı ve kısa bir sesli örneği vardır.
+
 ## Popüler eserler
 
 Parçalar sekmesinde Popüler, Setler (koleksiyonlar), Hepsi, Notalarım ve Favoriler rafları vardır. Popüler rafındaki 53 eser elle seçildi: Ay Işığı Sonatı’nın üç bölümü, Chopin noktürnleri ve valsleri, Satie’nin Gnossienne’leri, Liszt’in Aşk Rüyası ve La Campanella’sı, Türkiye’den sevilen ezgiler. Sıralama resmî bir listeden gelmez. Bestecisi yaşayan ya da hakları süren parçaların (River Flows in You, Nuvole Bianche, Interstellar gibi) notaları telifli olduğu için burada yer almaz; uygulama onların yerine hazırlık olacak kamu malı eserleri gösterir.

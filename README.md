@@ -92,6 +92,8 @@ Bölümler (A, B, A′) notadan çıkarılır: ölçüler nota, aktarım ve ezgi
 
 ## Doğaçlama
 
+**Görevler:** her turda tek hedef (kökten başla, yalnız akor notaları, uzun-kısa-kısa, cümleni tekrarla, komşudan akora); durdurunca kayıttan ölçülüp yıldız verilir.
+
 Durdurunca çaldığın ezginin resmi çıkar (akorun kendi notaları yeşil, geçiş notaları pembe). **Notaya dök ve sakla** ezgini sağ elde, döngünün akorlarını sol elde basılı notaya çevirip Notalarım’a koyar; süreler en yakın sekizliğe yuvarlanır.
 
 Bugün → Serbest alıştırma → Doğaçlama. Uygulama bir akor döngüsü (ya da çalıştığın parçanın ilk akorlarını) döner, sen üstüne ezgi kurarsın. **Yankı**: uygulama kısa bir ezgi çalar, aynısı tekrarlanır; iki doğruda ışıklar söner ve cümle uzar. **Soru-cevap**: uygulama sorar, kullanıcı kendi cevabını kurar. Akorun notaları tuşlarda yeşil gösterilir; bitince güçlü vuruşlarda kaç notanın akorun kendi notası olduğu söylenir ve kayıt geri dinlenebilir.
